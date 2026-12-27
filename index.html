@@ -198,7 +198,7 @@ button.sure{background:var(--coral);color:#33100a}
 <p id="smsg" role="status"></p>
 <div id="slist"></div>
 <h3>Als Datei</h3>
-<p>Eine Datei bleibt erhalten, auch wenn du Browserdaten löschst oder den Rechner wechselst.</p>
+<p>Diese Liste gilt nur für diesen Browser und diese Seite. Das Spiel in Claude und das auf der Webseite haben getrennte Listen. Mit einer Datei nimmst du einen Spielstand mit.</p>
 <div class="row"><button id="fsave" hidden>Spielstand als Datei sichern</button><button id="fopen">Spielstand-Datei öffnen</button><button id="snew">Neues Spiel beginnen</button></div>
 <input type="file" id="ffile" accept=".json,application/json" hidden>
 </div></div>
@@ -576,27 +576,31 @@ let strip=false,sk='';try{strip=localStorage.getItem('salzwind-leiste')==='1'}ca
 const KS=[[['W','S'],'Segel'],[['A','D'],'Ruder'],[['Strg'],'+ A, D: Segel drehen'],[['C'],'Segel automatisch'],[['F'],'Flicken'],[['Q','E'],'Breitseite'],[['Leertaste'],'Auto-Breitseite']],KF=[[['W','A','S','D'],'Laufen'],[['1','0'],'Werkzeug'],[['Maus halten'],'Benutzen']],KA=[[['Tab'],'Inventar'],[['B'],'Bauen'],[['H'],'Hilfe'],[['P'],'Spielstände'],[['T'],'Leiste ausblenden']];
 const drawStrip=()=>{const k=strip+'|'+!!foot;if(k===sk)return;sk=k;$('strip').hidden=!strip;$('stg').textContent='Tastenleiste: '+(strip?'an':'aus');$('stg').setAttribute('aria-pressed',strip);$('strip').innerHTML=[...(foot?KF:KS),...KA].map(([a,t])=>`<div>${a.map(x=>`<kbd>${x}</kbd>`).join(' ')} ${t}</div>`).join('')};
 const flipStrip=()=>{strip=!strip;try{localStorage.setItem('salzwind-leiste',strip?'1':'0')}catch(e){}drawStrip()};$('stg').onclick=flipStrip;
-const SK='salzwind-staende',readS=()=>{try{const a=JSON.parse(localStorage.getItem(SK)||'[]');return Array.isArray(a)?a.filter(x=>x&&x.s&&x.s.res):[]}catch(e){return[]}},writeS=a=>{try{localStorage.setItem(SK,JSON.stringify(a));return true}catch(e){return false}};
+const SK='salzwind-staende';let memS=[],stOK=true;try{localStorage.setItem('salzwind-probe','1');stOK=localStorage.getItem('salzwind-probe')==='1';localStorage.removeItem('salzwind-probe')}catch(e){stOK=false}
+const okS=a=>Array.isArray(a)?a.filter(x=>x&&x.s&&x.s.res):[];
+const readS=()=>{if(!stOK)return okS(memS);try{return okS(JSON.parse(localStorage.getItem(SK)||'[]'))}catch(e){return okS(memS)}},writeS=a=>{memS=a;if(!stOK)return false;try{const t=JSON.stringify(a);localStorage.setItem(SK,t);return localStorage.getItem(SK)===t}catch(e){stOK=false;return false}};
+// Vor jedem Laden wird das laufende Spiel gesichert, deshalb genügt ein Klick
+const loadNow=(d,n)=>{if(!d?.res||typeof d.res!=='object'){say('Dieser Spielstand ist beschädigt.');return}if(mode==='play'){const l=readS().filter(x=>x.id!=='vorher');l.push({id:'vorher',n:'Automatisch vor dem Laden',t:Date.now(),s:snap()});writeS(l)}try{if(!start(d,'Geladen: '+n))say('Dieser Spielstand ist beschädigt.')}catch(e){console.error(e);say('Beim Laden ist ein Fehler aufgetreten: '+e.message)}};
 const say=m=>{$('smsg').textContent=m},snap=()=>JSON.parse(JSON.stringify(save())),when=t=>new Date(t).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'});
 const nameNow=()=>P?`${near(P.x,P.z).i.n}, Auftrag ${S.q+1}`:'Spielstand';
 // Zweiter Klick bestätigt, damit nichts versehentlich verloren geht
 const sure=(b,q,f)=>{if(b.dataset.s){f();return}const t=b.textContent;b.dataset.s=1;b.textContent=q;b.classList.add('sure');setTimeout(()=>{delete b.dataset.s;b.textContent=t;b.classList.remove('sure')},3500)};
 function start(d,m){if(!load(d))return false;reset();grass.at[0]=1e9;shut();begin();first=true;save();toast(m,2.6);return true}
-function openS(){if(NET.cl){toast('Als Gast speichert der Gastgeber die Welt.',3);return}show('saves');say('');const m=mode==='menu';$('sform').hidden=m;$('snew').hidden=m;$('fsave').hidden=m||!DLS;$('sname').value=nameNow();listS()}
-function listS(){const L=$('slist'),a=readS().sort((x,y)=>y.t-x.t);L.textContent='';if(!a.length){const p=document.createElement('p');p.textContent=mode==='menu'?'Noch keine Spielstände. Speichern kannst du im Spiel.':'Noch keine Spielstände. Gib oben einen Namen ein und speichere.';L.append(p);return}
+function openS(){if(NET.cl){toast('Als Gast speichert der Gastgeber die Welt.',3);return}show('saves');say('');const m=mode==='menu';$('sform').hidden=m;$('snew').hidden=m;$('fsave').hidden=m||!DLS;$('sname').value=nameNow();listS();if(!stOK)say('Achtung: Dieser Browser erlaubt hier kein dauerhaftes Speichern. Sichere Spielstände als Datei.')}
+function listS(){const L=$('slist'),a=readS().sort((x,y)=>y.t-x.t);L.textContent='';if(!a.length){const p=document.createElement('p');p.textContent=mode==='menu'?'Hier sind noch keine Spielstände. Speichern kannst du im Spiel. Hast du woanders gespeichert, sichere den Stand dort als Datei und öffne ihn hier.':'Noch keine Spielstände. Gib oben einen Namen ein und speichere.';L.append(p);return}
  for(const e of a){const d=document.createElement('div'),i=document.createElement('div'),b=document.createElement('b'),z=document.createElement('small'),w=document.createElement('div');d.className='sv';w.className='row';b.textContent=String(e.n).slice(0,40);
   z.textContent=`${when(+e.t||0)}. Auftrag ${clamp(+e.s.q||0,0,Q.length-1)+1} von ${Q.length}, ${floor(+e.s.res.gold||0)} Gold`;i.append(b,z);
   const bt=(t,f)=>{const q=document.createElement('button');q.textContent=t;q.setAttribute('aria-label',t+': '+b.textContent);q.onclick=()=>f(q);w.append(q)};
-  bt('Laden',q=>{const go=()=>{if(!start(e.s,'Geladen: '+b.textContent))say('Dieser Spielstand ist beschädigt.')};mode==='menu'?go():sure(q,'Aktuelles Spiel verlassen?',go)});
+  bt('Laden',()=>loadNow(e.s,b.textContent));
   if(mode!=='menu')bt('Überschreiben',q=>sure(q,'Wirklich überschreiben?',()=>{const l=readS(),k=l.find(x=>x.id===e.id);if(!k)return listS();k.s=snap();k.t=Date.now();say(writeS(l)?'Gespeichert: '+k.n:FAIL);listS()}));
   bt('Löschen',q=>sure(q,'Wirklich löschen?',()=>{writeS(readS().filter(x=>x.id!==e.id));say('Gelöscht: '+b.textContent);listS()}));d.append(i,w);L.append(d)}}
-const FAIL='Der Browser konnte nicht speichern. Sichere den Spielstand besser als Datei.';
+const FAIL='Nur bis zum Schließen gemerkt: Dieser Browser erlaubt hier kein dauerhaftes Speichern. Sichere den Spielstand als Datei.';
 $('sform').onsubmit=e=>{e.preventDefault();const n=$('sname').value.trim()||nameNow(),l=readS();if(l.length>=20){say('Es sind schon 20 Spielstände. Lösche oder überschreibe einen.');return}l.push({id:Date.now().toString(36)+floor(rnd(1e6)).toString(36),n,t:Date.now(),s:snap()});say(writeS(l)?'Gespeichert: '+n:FAIL);listS()};
 $('snew').onclick=e=>sure(e.target,'Aktuelles Spiel verlassen?',()=>start(blank(),'Neues Spiel'));
 let DLS=window.claude?.use?null:{save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}};window.claude?.use?.('downloads')?.then?.(d=>{DLS=d;if(!$('saves').hidden)$('fsave').hidden=mode==='menu'||!d},()=>{});
 $('fsave').onclick=async()=>{const n=$('sname').value.trim()||nameNow(),d=new Date,p=v=>String(v).padStart(2,'0');try{await DLS.save({filename:`salzwind-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.json`,data:JSON.stringify({spiel:'salzwind',v:1,n,t:Date.now(),s:snap()},null,1)});say('Datei gesichert.')}catch(e){say('Die Datei wurde nicht gesichert.')}};
 $('fopen').onclick=()=>$('ffile').click();
-$('ffile').onchange=async()=>{const f=$('ffile').files[0];$('ffile').value='';if(!f)return;try{if(f.size>3e5)throw 0;const d=JSON.parse(await f.text());if(d?.spiel!=='salzwind'||!d.s?.res)throw 0;const n=String(d.n||'Aus Datei').slice(0,40),l=readS();if(l.length<20){l.push({id:Date.now().toString(36)+'f',n,t:+d.t||Date.now(),s:d.s});if(writeS(l)){listS();say(`„${n}“ steht jetzt in der Liste. Mit Laden spielst du dort weiter.`);return}}if(mode==='menu')start(d.s,'Geladen: '+n);else say('Kein Platz in der Liste. Lösche zuerst einen Spielstand.')}catch(e){say('Das ist keine gültige Salzwind-Datei.')}};
+$('ffile').onchange=async()=>{const f=$('ffile').files[0];$('ffile').value='';if(!f)return;try{if(f.size>3e5)throw 0;const d=JSON.parse(await f.text());if(d?.spiel!=='salzwind'||!d.s?.res)throw 0;const n=String(d.n||'Aus Datei').slice(0,40),l=readS();if(l.length<20&&!l.some(x=>x.n===n&&x.t===+d.t)){l.push({id:Date.now().toString(36)+'f',n,t:+d.t||Date.now(),s:d.s});writeS(l)}loadNow(d.s,n)}catch(e){say('Das ist keine gültige Salzwind-Datei.')}};
 $('bbtn').onclick=()=>{openP();$('bbtn').blur()};
 $('snd').onclick=()=>{snd=!snd;$('snd').textContent=snd?'Ton an':'Ton aus';$('snd').setAttribute('aria-pressed',snd);if(AC)snd?AC.resume():AC.suspend();};
 
@@ -875,8 +879,8 @@ const openC=()=>{show('coop');$('cname').value=myName;drawCoop();cs('')};$('kbtn
 addEventListener('pagehide',()=>{try{NET.peer?.destroy()}catch(e){}});
 
 const hot=window.claude?.hot;
-const boot=(d={})=>{had=load(d?.s);if(!had)try{had=load(JSON.parse(localStorage.getItem(KEY)))}catch(e){}reset();$('play').disabled=$('ssaves').disabled=$('scoop').disabled=$('shelp').disabled=false;$('play').textContent=had?'Weitersegeln':'In See stechen';$('fresh').hidden=!had;requestAnimationFrame(frame);const kc=/^#koop-([A-Z0-9]{6})$/i.exec(location.hash);if(kc&&canCoop){openC();$('ccode').value=kc[1].toUpperCase();cs('Du bist eingeladen. Gib deinen Namen ein und tritt bei.')}};
-hot?.snapshot?.(()=>({s:save()}));
+const boot=(d={})=>{if(d?.l&&!readS().length&&okS(d.l).length)writeS(okS(d.l));had=load(d?.s);if(!had)try{had=load(JSON.parse(localStorage.getItem(KEY)))}catch(e){}reset();$('play').disabled=$('ssaves').disabled=$('scoop').disabled=$('shelp').disabled=false;$('play').textContent=had?'Weitersegeln':'In See stechen';$('fresh').hidden=!had;requestAnimationFrame(frame);const kc=/^#koop-([A-Z0-9]{6})$/i.exec(location.hash);if(kc&&canCoop){openC();$('ccode').value=kc[1].toUpperCase();cs('Du bist eingeladen. Gib deinen Namen ein und tritt bei.')}};
+hot?.snapshot?.(()=>({s:save(),l:readS()}));
 if(hot?.ready)hot.ready(boot);else boot(hot?.data??{});
 window.salzwind={get S(){return S},get P(){return P},get foot(){return foot},get foes(){return foes},get nodes(){return nodes},blds:()=>blds,chests:()=>chests,NET,REM,loot:()=>loot,crabs:()=>crabs,get mode(){return mode},get trim(){return [trim,tAuto]},trimQ,eat,wear,addItem,pickS,step,view,hud,held,once,near,land,wind,draw(){daylight(S.day);view(1);render()},q(n){gq=n;gAuto=false;size()},set cam(v){[cy,cp,cd]=v}};
 }
