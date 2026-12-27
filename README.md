@@ -8,10 +8,6 @@ Ein Piraten-Survival-Spiel für den Browser: Segle mit dem Wind, plündere Insel
 
 > **Hinweis: Dieses Spiel ist KI-generiert.** Code, Grafik und Texte wurden von Claude (Anthropic) nach Vorgaben von Elpoka erstellt.
 
-## Kaffee spendieren
-
-Gefällt dir das Spiel? Dann freue ich mich über einen Kaffee: **[ko-fi.com/elpoka](https://ko-fi.com/elpoka)**
-
 ## Koop für 2 bis 4 Spieler
 
 1. Einer klickt auf **Koop** und dann auf **Runde eröffnen**. Er bekommt einen Code und einen Einladungslink.
@@ -88,3 +84,7 @@ Das Spiel ist ein Prototyp für einen Spieler oder Koop mit bis zu vier Spielern
 - [Three.js](https://threejs.org/) 0.159.0, MIT-Lizenz (`lib/LICENSE-three.txt`)
 - [PeerJS](https://peerjs.com/) 1.5.4, MIT-Lizenz (`lib/LICENSE-peerjs.txt`)
 - Schriften Alegreya Sans und Grenze Gotisch, SIL Open Font License (`fonts/`)
+
+## Kaffee spendieren
+
+Gefällt dir das Spiel? Dann freue ich mich über einen Kaffee: **[ko-fi.com/elpoka](https://ko-fi.com/elpoka)**
