@@ -30,16 +30,31 @@ Die Welt gehört dem Gastgeber und wird bei ihm gespeichert, samt Schiff und Vor
 | `A` `D` | Steuern |
 | `Q` `E` | Breitseite links, rechts |
 | Leertaste | Breitseite zum nächsten Gegner |
-| Mausklick | An Land oder an Bord gehen, Truhe öffnen, kochen |
-| Maustaste halten | Fällen, brechen, pflücken, zuschlagen |
-| Maus ziehen, Mausrad | Umsehen, Abstand ändern |
+| Mausklick | An Land oder an Bord gehen, Truhe öffnen, essen, braten |
+| Maustaste halten | Gewähltes Werkzeug benutzen, pflücken, angeln |
+| Maus bewegen, Mausrad | Umsehen, Abstand ändern |
+| `1` bis `0` | Platz der Werkzeugleiste wählen |
+| `Tab` | Inventar, reparieren, herstellen |
 | `B` | Bauen und Schiff verbessern |
 | `H` | Hilfe und Einstellungen |
 | `P` | Spielstände |
 | `K` | Koop |
+| `Esc` | Fenster schließen, Mauszeiger freigeben |
 | `T` | Tastenleiste ein- und ausblenden |
 
 An Land läufst du mit `W` `A` `S` `D`. Auf Touch-Geräten erscheinen Regler und Knöpfe auf dem Bildschirm.
+
+## Werkzeuge und Essen
+
+| Werkzeug | Wofür |
+| --- | --- |
+| Axt | Palmen fällen |
+| Spitzhacke | Felsen brechen |
+| Säbel | Krabben schlagen |
+| Hammer | Nötig zum Bauen, muss nur im Inventar liegen |
+| Angel | Fische fangen, am Ufer oder vom stehenden Schiff |
+
+Werkzeuge nutzen sich ab: Axt, Spitzhacke und Säbel sind nach 100 Schlägen kaputt. Im Inventar lassen sie sich zum halben Preis reparieren oder neu herstellen. Dort ordnest du auch Werkzeuge und Essen auf den Plätzen an. Rohen Fisch und Krabbenfleisch brätst du am Lagerfeuer.
 
 ## Lokal starten
 
