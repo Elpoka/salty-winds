@@ -31,6 +31,8 @@ Die Welt gehört dem Gastgeber und wird bei ihm gespeichert, samt Schiff und Vor
 | `Strg` + `A` `D` oder `Y` `X` | Segel nach links, rechts drehen, je bis 105 Grad |
 | `C` | Mannschaft stellt die Segel wieder selbst |
 | `F` halten | Rumpf mit Holz flicken, auch während der Fahrt |
+| `G` | Essen |
+| `M` | Große Seekarte |
 | `Q` `E` | Breitseite links, rechts |
 | Leertaste | Breitseite zum nächsten Gegner |
 | Mausklick | An Land oder an Bord gehen, Truhe öffnen, essen, braten |
@@ -45,7 +47,7 @@ Die Welt gehört dem Gastgeber und wird bei ihm gespeichert, samt Schiff und Vor
 | `Esc` | Fenster schließen, Mauszeiger freigeben |
 | `T` | Tastenleiste ein- und ausblenden |
 
-An Land läufst du mit `W` `A` `S` `D`. Auf Touch-Geräten erscheinen Regler und Knöpfe auf dem Bildschirm.
+An Land läufst du mit `W` `A` `S` `D`, mit `Umschalt` rennst du. Auf Touch-Geräten erscheinen Regler und Knöpfe auf dem Bildschirm.
 
 ## Segeln
 
@@ -63,7 +65,15 @@ Der Wind drückt senkrecht aufs Tuch, vorwärts zählt nur der Anteil in Fahrtri
 | Hammer | Nötig zum Bauen, muss nur im Inventar liegen |
 | Angel | Fische fangen, am Ufer oder vom stehenden Schiff |
 
-Werkzeuge nutzen sich ab: Axt, Spitzhacke und Säbel sind nach 100 Schlägen kaputt. Im Inventar lassen sie sich zum halben Preis reparieren oder neu herstellen. Dort ordnest du auch Werkzeuge und Essen auf den Plätzen an. Rohen Fisch und Krabbenfleisch brätst du am Lagerfeuer.
+Werkzeuge nutzen sich ab: Axt, Spitzhacke und Säbel sind nach 100 Schlägen kaputt. Im Inventar lassen sie sich zum halben Preis reparieren oder neu herstellen. Dort ordnest du auch Werkzeuge und Essen auf den Plätzen an.
+
+Iss regelmäßig, sonst verlierst du Leben. `G` isst etwas aus dem Inventar oder eine Ration aus dem Proviant. Gebratenes sättigt am meisten. Rohen Fisch und Krabbenfleisch brätst du am Lagerfeuer.
+
+## Inseln und Flicken
+
+In den Einstellungen (Hilfe, `H`) wählst du 8 bis 24 Inseln, voreingestellt sind 14. Mehr Inseln kommen sofort in die laufende Welt, weniger gelten erst für ein neues Spiel.
+
+Flicken auf See kostet etwa dreimal so viel Holz wie nahe einer Werft.
 
 ## Lokal starten
 
