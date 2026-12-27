@@ -85,6 +85,17 @@ Das Spiel ist ein Prototyp für einen Spieler oder Koop mit bis zu vier Spielern
 - [PeerJS](https://peerjs.com/) 1.5.4, MIT-Lizenz (`lib/LICENSE-peerjs.txt`)
 - Schriften Alegreya Sans und Grenze Gotisch, SIL Open Font License (`fonts/`)
 
+## Lizenz
+
+© 2026 [Elpoka](https://github.com/Elpoka), lizenziert unter [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.de) (vollständiger Text in [`LICENSE`](LICENSE)).
+
+- **Erlaubt:** nutzen, kopieren, verändern und weitergeben, solange es nicht kommerziell ist.
+- **Bedingung:** Nenne den Ausgangsautor, verlinke Original und Lizenz und gib an, ob du etwas verändert hast.
+
+Vorschlag für die Nennung: „Salzwind“ von Elpoka, https://github.com/Elpoka/salzwind, CC BY-NC 4.0
+
+Ausgenommen sind die oben genannten Bausteine. Für sie gelten die Lizenzen in `lib/` und `fonts/`.
+
 ## Kaffee spendieren
 
 Gefällt dir das Spiel? Dann freue ich mich über einen Kaffee: **[ko-fi.com/elpoka](https://ko-fi.com/elpoka)**
