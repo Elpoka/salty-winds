@@ -49,7 +49,7 @@ An Land läufst du mit `W` `A` `S` `D`. Auf Touch-Geräten erscheinen Regler und
 
 ## Segeln
 
-Der Wind drückt senkrecht aufs Tuch, vorwärts zählt nur der Anteil in Fahrtrichtung. Am meisten Zug gibt es, wenn das Segel halb so weit gedreht ist, wie der Wind von hinten abweicht. Die Anzeige „Stellung“ zeigt diese Lage als roten Ring. Die Mannschaft holt selbst 85 % heraus, von Hand sind 100 % möglich. Ein falsch gestelltes Segel bremst oder schiebt das Schiff rückwärts.
+Der Wind drückt senkrecht aufs Tuch, vorwärts zählt nur der Anteil in Fahrtrichtung. Am meisten Zug gibt es, wenn das Segel halb so weit gedreht ist, wie der Wind von hinten abweicht. Die Anzeige „Stellung“ zeigt diese Lage als roten Ring. Die Mannschaft holt selbst 85 % heraus, von Hand sind 100 % möglich. Ein falsch gestelltes Segel flattert schlaff und zieht nicht.
 
 `Strg` + `W` schließt im Browser den Tab. Lass `W` also los, solange du `Strg` hältst, oder dreh die Segel mit `Y` und `X`.
 
