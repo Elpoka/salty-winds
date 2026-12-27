@@ -28,6 +28,9 @@ Die Welt gehört dem Gastgeber und wird bei ihm gespeichert, samt Schiff und Vor
 | --- | --- |
 | `W` `S` | Segel setzen, reffen |
 | `A` `D` | Steuern |
+| `Strg` + `A` `D` oder `Y` `X` | Segel nach links, rechts drehen, je bis 105 Grad |
+| `C` | Mannschaft stellt die Segel wieder selbst |
+| `F` halten | Rumpf mit Holz flicken, auch während der Fahrt |
 | `Q` `E` | Breitseite links, rechts |
 | Leertaste | Breitseite zum nächsten Gegner |
 | Mausklick | An Land oder an Bord gehen, Truhe öffnen, essen, braten |
@@ -43,6 +46,12 @@ Die Welt gehört dem Gastgeber und wird bei ihm gespeichert, samt Schiff und Vor
 | `T` | Tastenleiste ein- und ausblenden |
 
 An Land läufst du mit `W` `A` `S` `D`. Auf Touch-Geräten erscheinen Regler und Knöpfe auf dem Bildschirm.
+
+## Segeln
+
+Der Wind drückt senkrecht aufs Tuch, vorwärts zählt nur der Anteil in Fahrtrichtung. Am meisten Zug gibt es, wenn das Segel halb so weit gedreht ist, wie der Wind von hinten abweicht. Die Anzeige „Stellung“ zeigt diese Lage als roten Ring. Die Mannschaft holt selbst 85 % heraus, von Hand sind 100 % möglich. Ein falsch gestelltes Segel bremst oder schiebt das Schiff rückwärts.
+
+`Strg` + `W` schließt im Browser den Tab. Lass `W` also los, solange du `Strg` hältst, oder dreh die Segel mit `Y` und `X`.
 
 ## Werkzeuge und Essen
 

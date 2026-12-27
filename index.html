@@ -42,7 +42,8 @@ h1{font:700 clamp(56px,12vw,104px)/.9 "Grenze Gotisch",Georgia,serif;margin:0 0 
 <div class="row"><button class="go" id="play" disabled>Wird geladen …</button><button id="fresh" hidden>Neu beginnen</button><button id="scoop" disabled>Koop</button><button id="ssaves" disabled>Spielstände</button><button id="shelp" disabled>Steuerung und Hilfe</button></div>
 <ul id="keys">
 <li><kbd>W</kbd> <kbd>S</kbd> Segel setzen, reffen</li>
-<li><kbd>A</kbd> <kbd>D</kbd> Ruder</li>
+<li><kbd>A</kbd> <kbd>D</kbd> Ruder, mit <kbd>Strg</kbd> Segel drehen</li>
+<li><kbd>F</kbd> halten: Schiff flicken</li>
 <li><kbd>Q</kbd> <kbd>E</kbd> Breitseite links, rechts</li>
 <li><kbd>Linke Maustaste</kbd> Landen, Werkzeug benutzen, essen</li>
 <li><kbd>1</kbd> bis <kbd>0</kbd> Werkzeug wählen, <kbd>Tab</kbd> Inventar</li>
@@ -78,23 +79,27 @@ button.slot{position:relative;aspect-ratio:1;min-height:0;padding:0;border-radiu
 .ci{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center}.ci svg{width:44px;height:44px}
 @media(max-width:560px){#igrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 #bot{position:absolute;left:50%;bottom:84px;transform:translateX(-50%);width:min(460px,calc(100% - 28px));background:var(--panel);border-radius:14px;padding:10px 14px}
-.bar{display:grid;grid-template-columns:74px 1fr 62px;gap:10px;align-items:center;font-size:15px}
+.bar{display:grid;grid-template-columns:78px 1fr 72px;gap:10px;align-items:center;font-size:15px}
 .bar i{display:block;height:10px;border-radius:5px;background:#062a32;overflow:hidden}
 .bar i u{display:block;height:100%;background:var(--sea);width:0}
 .bar span:last-child{text-align:right}#hpu{background:var(--coral)}
+#trk{position:relative;height:16px}#trk::before{content:"";position:absolute;left:0;right:0;top:6px;height:4px;border-radius:2px;background:#062a32}
+#trk s{position:absolute;left:50%;top:2px;width:2px;height:12px;margin-left:-1px;background:#fff1d666}#tbest{position:absolute;top:2px;width:12px;height:12px;margin-left:-6px;border-radius:50%;border:3px solid var(--coral)}#tnow{position:absolute;top:0;width:6px;height:16px;margin-left:-3px;border-radius:3px;background:var(--sail)}
+.bar kbd{font-size:13px;padding:0 5px;margin-left:3px}.touch .bar kbd{display:none}
 #guns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px;font-size:14px}
 #guns i{display:block;height:6px;border-radius:3px;background:#062a32;overflow:hidden}#guns i u{display:block;height:100%;background:var(--sail)}
 #guns span:last-child{text-align:right}
-#prompt{position:absolute;left:50%;bottom:196px;transform:translateX(-50%);background:var(--sail);color:#12353c;font-weight:800;border-radius:12px;padding:8px 16px;white-space:nowrap}
+#prompt{position:absolute;left:50%;bottom:220px;transform:translateX(-50%);background:var(--sail);color:#12353c;font-weight:800;border-radius:12px;padding:8px 16px;white-space:nowrap}
 #toast{position:absolute;left:50%;top:24%;transform:translateX(-50%);text-align:center;font-weight:800;font-size:20px;width:min(520px,90%);text-shadow:0 2px 0 #0b3f4a,0 0 12px #0b3f4a}
 #hurt{position:absolute;inset:0;box-shadow:inset 0 0 120px #ff3a1a;opacity:0}
 #touch{display:none}
 .touch #touch{display:block}.touch #keys{display:none}
-#stick{position:absolute;left:18px;bottom:194px;width:124px;height:124px;border-radius:50%;background:#0b3f4a99;border:3px solid #fff1d666;pointer-events:auto;touch-action:none}
+#stick{position:absolute;left:18px;bottom:218px;width:124px;height:124px;border-radius:50%;background:#0b3f4a99;border:3px solid #fff1d666;pointer-events:auto;touch-action:none}
 #knob{position:absolute;left:35px;top:35px;width:48px;height:48px;border-radius:50%;background:var(--sail)}
-#pad{position:absolute;right:14px;bottom:194px;display:grid;grid-template-columns:1fr 1fr;gap:8px;width:152px}
+#pad2{position:absolute;left:14px;bottom:352px;display:flex;gap:6px}#pad2 button{min-height:46px;padding:4px 9px;font-size:14px;line-height:1.1;touch-action:none}
+#pad{position:absolute;right:14px;bottom:218px;display:grid;grid-template-columns:1fr 1fr;gap:8px;width:152px}
 #pad button{min-height:56px;padding:4px;touch-action:none}#pad .go{grid-column:1/3}
-.touch #prompt{bottom:338px}
+.touch #prompt{bottom:410px}
 @media(max-width:520px){#tl{width:calc(100% - 136px);left:10px;top:10px}#tr{right:10px;top:10px;width:106px}#map{width:106px;height:106px}#res{padding:6px 10px;gap:2px 9px;font-size:14px}#res b{font-size:16px}#quest{font-size:14px;padding:7px 10px}#toast{top:36%}#mbs button{font-size:14px;padding:4px 6px}#bar{gap:2px;padding:4px}#bar s{display:none}}
 </style>
 <div id="hud" hidden>
@@ -107,10 +112,12 @@ button.slot{position:relative;aspect-ratio:1;min-height:0;padding:0;border-radiu
 <div id="toast" role="status"></div>
 <div id="prompt" hidden></div>
 <div id="touch"><div id="stick"><div id="knob"></div></div>
+<div id="pad2" class="sg"><button data-k="TrimL">Segel<br>links</button><button data-k="TrimR">Segel<br>rechts</button><button data-k="Fix">Flicken</button></div>
 <div id="pad"><button class="go" data-k="KeyF">Aktion</button><button data-k="KeyQ" class="sg">Feuer links</button><button data-k="KeyE" class="sg">Feuer rechts</button></div></div>
 <div id="bot">
 <div class="bar"><span id="hpl">Rumpf</span><i><u id="hpu"></u></i><span id="hpt"></span></div>
 <div class="bar"><span id="sll">Segel</span><i><u id="slu"></u></i><span id="slt"></span></div>
+<div class="bar" id="trow"><span>Stellung</span><div id="trk"><s></s><em id="tbest"></em><b id="tnow"></b></div><span id="trt"></span></div>
 <div id="guns"><i><u id="gl"></u></i><i><u id="gr"></u></i><span>Backbord</span><span>Steuerbord</span></div>
 </div></div>
 
@@ -137,7 +144,7 @@ button.slot{position:relative;aspect-ratio:1;min-height:0;padding:0;border-radiu
 .touch .mk,body:not(.touch) .tk{display:none}
 #strip{position:absolute;left:14px;bottom:16px;background:var(--panel);border-radius:12px;padding:8px 12px;font-size:15px;line-height:1.75}
 #strip div{white-space:nowrap}
-@media(max-width:1010px){#strip{bottom:200px}}.touch #strip{display:none}
+@media(max-width:1010px){#strip{bottom:224px}}.touch #strip{display:none}
 .sv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:12px 0;border-top:1px solid #fff1d633}
 .sv b{font-weight:800;overflow-wrap:anywhere}.sv small{display:block;font-size:15px}.sv .row{gap:6px}.sv button{padding:6px 12px}
 @media(max-width:560px){.sv{grid-template-columns:minmax(0,1fr)}}
@@ -149,17 +156,18 @@ button.sure{background:var(--coral);color:#33100a}
 <div class="dlg" id="help" hidden role="dialog" aria-modal="true" aria-labelledby="hh"><div>
 <div class="hd"><h2 id="hh">Steuerung und Hilfe</h2><button data-x>Schließen</button></div>
 <div class="cols mk">
-<div><h3>Auf dem Schiff</h3><dl><dt><kbd>W</kbd> <kbd>S</kbd></dt><dd>Segel setzen, reffen</dd><dt><kbd>A</kbd> <kbd>D</kbd></dt><dd>Nach links, rechts steuern</dd><dt><kbd>Q</kbd></dt><dd>Breitseite links</dd><dt><kbd>E</kbd></dt><dd>Breitseite rechts</dd><dt><kbd>Leertaste</kbd></dt><dd>Breitseite zum nächsten Gegner</dd><dt><kbd>Mausklick</kbd></dt><dd>An Land gehen, wenn du nah und langsam bist</dd></dl></div>
+<div><h3>Auf dem Schiff</h3><dl><dt><kbd>W</kbd> <kbd>S</kbd></dt><dd>Segel setzen, reffen</dd><dt><kbd>A</kbd> <kbd>D</kbd></dt><dd>Nach links, rechts steuern</dd><dt><kbd>Strg</kbd> + <kbd>A</kbd> <kbd>D</kbd></dt><dd>Segel nach links, rechts drehen, je bis 105 Grad. Auch mit <kbd>Y</kbd> <kbd>X</kbd></dd><dt><kbd>C</kbd></dt><dd>Mannschaft stellt die Segel wieder selbst</dd><dt><kbd>F</kbd> halten</dt><dd>Rumpf flicken, auch während der Fahrt</dd><dt><kbd>Q</kbd></dt><dd>Breitseite links</dd><dt><kbd>E</kbd></dt><dd>Breitseite rechts</dd><dt><kbd>Leertaste</kbd></dt><dd>Breitseite zum nächsten Gegner</dd><dt><kbd>Mausklick</kbd></dt><dd>An Land gehen, wenn du nah und langsam bist</dd></dl></div>
 <div><h3>An Land</h3><dl><dt><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></dt><dd>Laufen</dd><dt><kbd>Maus halten</kbd></dt><dd>Gewähltes Werkzeug benutzen, pflücken, angeln</dd><dt><kbd>Mausklick</kbd></dt><dd>Essen, Truhe öffnen, kochen, an Bord gehen</dd><dt><kbd>1</kbd> bis <kbd>0</kbd></dt><dd>Platz der Leiste wählen, nochmal drücken legt weg</dd></dl></div>
 <div><h3>Kamera</h3><dl><dt><kbd>Maus bewegen</kbd></dt><dd>Umsehen</dd><dt><kbd>Mausrad</kbd></dt><dd>Näher heran, weiter weg</dd></dl></div>
 <div><h3>Menüs</h3><dl><dt><kbd>Tab</kbd></dt><dd>Inventar, reparieren, herstellen</dd><dt><kbd>B</kbd></dt><dd>Bauen und Schiff verbessern</dd><dt><kbd>H</kbd></dt><dd>Diese Hilfe</dd><dt><kbd>P</kbd></dt><dd>Spielstände</dd><dt class="ck"><kbd>K</kbd></dt><dd class="ck">Koop</dd><dt><kbd>T</kbd></dt><dd>Tastenleiste ein- und ausblenden</dd><dt><kbd>Esc</kbd></dt><dd>Fenster schließen, Mauszeiger freigeben</dd></dl></div>
 </div>
-<div class="tk"><h3>Touch-Steuerung</h3><p>Der runde Regler links steuert Schiff und Figur, nach oben setzt du Segel, nach unten reffst du. „Aktion“ landet und benutzt das gewählte Werkzeug; zum Sammeln gedrückt halten. Tippe unten in der Leiste auf ein Werkzeug. Wische übers Bild, um dich umzusehen.</p></div>
+<div class="tk"><h3>Touch-Steuerung</h3><p>Der runde Regler links steuert Schiff und Figur, nach oben setzt du Segel, nach unten reffst du. Segel drehen und Flicken haben eigene Knöpfe. „Aktion“ landet und benutzt das gewählte Werkzeug; zum Sammeln gedrückt halten. Tippe unten in der Leiste auf ein Werkzeug. Wische übers Bild, um dich umzusehen.</p></div>
 <h3>Gut zu wissen</h3>
 <p>Der rote Pfeil am Kartenrand zeigt, wohin der Wind weht. Quer zum Wind segelst du am schnellsten, direkt dagegen kaum. Der gelbe Kreis markiert dein Ziel.</p>
+<p>Der Wind drückt senkrecht aufs Tuch. Am meisten Zug hast du, wenn das Segel genau halb so weit gedreht ist, wie der Wind von hinten abweicht. In der Anzeige „Stellung“ ist das der rote Ring, der helle Strich ist dein Segel. Die Mannschaft holt selbst 85 % heraus, von Hand schaffst du 100 %. Steht das Segel falsch, bremst es oder schiebt dich rückwärts. Lass <kbd>W</kbd> los, solange du <kbd>Strg</kbd> hältst, denn <kbd>Strg</kbd> + <kbd>W</kbd> schließt im Browser den Tab.</p>
 <p>Die Axt fällt Palmen, die Spitzhacke bricht Felsen, der Säbel hilft gegen Krabben. Jeder Schlag nutzt ein Werkzeug ab, nach 100 Schlägen ist es kaputt. Im Inventar reparierst du es zum halben Preis oder stellst ein neues her. Ohne brauchbares Werkzeug sammelst du langsam mit der Hand.</p>
 <p>Zum Bauen brauchst du einen Hammer. Mit der Angel fängst du Fische, am Lagerfeuer brätst du sie.</p>
-<p>Halte Proviant vorrätig, sonst wird die Mannschaft langsam. Essen aus dem Inventar und Treibgut füllen ihn auf. Flicken kannst du den Rumpf überall mit Holz, ausbauen nur nahe einer Werft.</p>
+<p>Halte Proviant vorrätig, sonst wird die Mannschaft langsam. Essen aus dem Inventar und Treibgut füllen ihn auf. Flicken kannst du den Rumpf auf See mit <kbd>F</kbd> und Holz, ausbauen nur nahe einer Werft.</p>
 <h3>Einstellungen</h3>
 <div class="row"><button id="stg" class="mk" aria-pressed="false">Tastenleiste: aus</button><button id="snd" aria-pressed="true">Ton an</button><button id="gfx">Grafik: Auto</button></div>
 </div></div>
@@ -565,7 +573,7 @@ const show=i=>{back=document.activeElement;DL.forEach(k=>$(k).hidden=k!==i);$('h
 document.querySelectorAll('.dlg').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))shut()}));
 $('hbtn').onclick=$('shelp').onclick=()=>show('help');$('vbtn').onclick=$('ssaves').onclick=()=>openS();
 let strip=false,sk='';try{strip=localStorage.getItem('salzwind-leiste')==='1'}catch(e){}
-const KS=[[['W','S'],'Segel'],[['A','D'],'Ruder'],[['Q','E'],'Breitseite'],[['Leertaste'],'Auto-Breitseite']],KF=[[['W','A','S','D'],'Laufen'],[['1','0'],'Werkzeug'],[['Maus halten'],'Benutzen']],KA=[[['Tab'],'Inventar'],[['B'],'Bauen'],[['H'],'Hilfe'],[['P'],'Spielstände'],[['T'],'Leiste ausblenden']];
+const KS=[[['W','S'],'Segel'],[['A','D'],'Ruder'],[['Strg'],'+ A, D: Segel drehen'],[['C'],'Segel automatisch'],[['F'],'Flicken'],[['Q','E'],'Breitseite'],[['Leertaste'],'Auto-Breitseite']],KF=[[['W','A','S','D'],'Laufen'],[['1','0'],'Werkzeug'],[['Maus halten'],'Benutzen']],KA=[[['Tab'],'Inventar'],[['B'],'Bauen'],[['H'],'Hilfe'],[['P'],'Spielstände'],[['T'],'Leiste ausblenden']];
 const drawStrip=()=>{const k=strip+'|'+!!foot;if(k===sk)return;sk=k;$('strip').hidden=!strip;$('stg').textContent='Tastenleiste: '+(strip?'an':'aus');$('stg').setAttribute('aria-pressed',strip);$('strip').innerHTML=[...(foot?KF:KS),...KA].map(([a,t])=>`<div>${a.map(x=>`<kbd>${x}</kbd>`).join(' ')} ${t}</div>`).join('')};
 const flipStrip=()=>{strip=!strip;try{localStorage.setItem('salzwind-leiste',strip?'1':'0')}catch(e){}drawStrip()};$('stg').onclick=flipStrip;
 const SK='salzwind-staende',readS=()=>{try{const a=JSON.parse(localStorage.getItem(SK)||'[]');return Array.isArray(a)?a.filter(x=>x&&x.s&&x.s.res):[]}catch(e){return[]}},writeS=a=>{try{localStorage.setItem(SK,JSON.stringify(a));return true}catch(e){return false}};
@@ -595,10 +603,10 @@ $('snd').onclick=()=>{snd=!snd;$('snd').textContent=snd?'Ton an':'Ton aus';$('sn
 /* ---------- Eingabe ---------- */
 const held=new Set,stick={x:0,y:0};let once=new Set;
 const down=k=>{if(!held.has(k))once.add(k);held.add(k)};
-addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const pn=open();if(e.code==='Escape'){if(pn)shut();return}if(/INPUT/.test(e.target.tagName||''))return;
+addEventListener('keydown',e=>{const play=mode==='play'&&!open();if(/^Control/.test(e.code)&&play){held.add('Ctrl');return}if(e.metaKey||e.altKey||e.ctrlKey&&!(play&&/^(Key[ADEQS]|Arrow(Left|Right|Down))$/.test(e.code)))return;const pn=open();if(e.code==='Escape'){if(pn)shut();return}if(/INPUT/.test(e.target.tagName||''))return;
  const dk={KeyH:'help',KeyP:'saves',KeyK:canCoop?'coop':0}[e.code];if(dk&&!e.repeat&&!$('play').disabled){e.preventDefault();pn===dk?shut():dk==='saves'?openS():dk==='coop'?openC():show('help');return}if(mode==='menu')return;if(e.code==='Tab'&&(!pn||pn==='inv')&&!e.shiftKey){e.preventDefault();if(!e.repeat)pn?shut():openI();return}if(!pn&&/^Digit\d$/.test(e.code)){e.preventDefault();if(!e.repeat)pickS((+e.code[5]+9)%10);return}if(e.code==='KeyT'&&!e.repeat){flipStrip();return}if(e.code==='KeyB'&&!e.repeat){pn==='panel'?closeP():pn||openP();return}if(pn)return;
- const c={ArrowUp:'KeyW',ArrowDown:'KeyS',ArrowLeft:'KeyA',ArrowRight:'KeyD'}[e.code]||e.code;if(/^Key[WASDQE]$|^Space$/.test(c)){e.preventDefault();down(c)}});
-addEventListener('keyup',e=>held.delete({ArrowUp:'KeyW',ArrowDown:'KeyS',ArrowLeft:'KeyA',ArrowRight:'KeyD'}[e.code]||e.code));addEventListener('blur',()=>{held.clear();mouse.hold=false});
+ const c={ArrowUp:'KeyW',ArrowDown:'KeyS',ArrowLeft:'KeyA',ArrowRight:'KeyD',KeyF:'Fix',KeyZ:'TrimL',KeyX:'TrimR'}[e.code]||e.code;if(c==='KeyC'){if(!foot&&!e.repeat&&!tAuto){tAuto=true;toast('Mannschaft stellt die Segel',1.8)}return}if(/^Key[WASDQE]$|^Space$|^Fix$|^Trim[LR]$/.test(c)){e.preventDefault();down(c)}});
+addEventListener('keyup',e=>held.delete({ArrowUp:'KeyW',ArrowDown:'KeyS',ArrowLeft:'KeyA',ArrowRight:'KeyD',KeyF:'Fix',KeyZ:'TrimL',KeyX:'TrimR',ControlLeft:'Ctrl',ControlRight:'Ctrl'}[e.code]||e.code));addEventListener('beforeunload',e=>{if(mode==='play'&&held.has('Ctrl')){save();e.preventDefault();e.returnValue=''}});addEventListener('blur',()=>{held.clear();mouse.hold=false});
 // Linke Maustaste: klicken oder halten = handeln, ziehen = umsehen
 let drag=null;const mouse={hold:false,used:false},cv=$('c');let lockOK=!!cv.requestPointerLock&&!matchMedia('(pointer:coarse)').matches,lockE=0;const locked=()=>document.pointerLockElement===cv;
 const grab=()=>{if(!lockOK||locked()||mode!=='play'||open())return;try{const p=cv.requestPointerLock();p?.catch?.(()=>{})}catch(e){lockOK=false}};
@@ -609,17 +617,21 @@ cv.addEventListener('wheel',e=>{e.preventDefault();cd=clamp(cd*(1+e.deltaY*.001)
 if(matchMedia('(pointer:coarse)').matches)document.body.classList.add('touch');
 const st=$('stick'),kn=$('knob'),mv=e=>{const r=st.getBoundingClientRect();let x=(e.clientX-r.left)/r.width*2-1,y=(e.clientY-r.top)/r.height*2-1;const l=max(1,hypot(x,y));stick.x=x/l;stick.y=y/l;kn.style.transform=`translate(${stick.x*36}px,${stick.y*36}px)`};
 st.onpointerdown=e=>{st.setPointerCapture(e.pointerId);mv(e)};st.onpointermove=e=>{if(st.hasPointerCapture(e.pointerId))mv(e)};st.onpointerup=st.onpointercancel=()=>{stick.x=stick.y=0;kn.style.transform=''};
-document.querySelectorAll('#pad button').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();down(b.dataset.k)};b.onpointerup=b.onpointerleave=b.onpointercancel=()=>held.delete(b.dataset.k);b.oncontextmenu=e=>e.preventDefault()});
+document.querySelectorAll('#pad button,#pad2 button').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();down(b.dataset.k)};b.onpointerup=b.onpointerleave=b.onpointercancel=()=>held.delete(b.dataset.k);b.oncontextmenu=e=>e.preventDefault()});
 
 /* ---------- Schiffe ---------- */
 // Wirkung des Windes: 0 = Wind von hinten, PI = genau dagegen
 const effOf=h=>{const a=abs(wrap(h-wind.a));return a<1.2?mix(.8,1,a/1.2):a<2.35?mix(1,.42,(a-1.2)/1.15):mix(.42,.1,min(1,(a-2.35)/.5))};
-function moveShip(s,dt,turn,eff){const tv=s.sail*eff*s.spd*wind.s;s.v+=(tv-s.v)*dt*(tv>s.v?.45:.6);s.vh+=(turn*(.22+.5*min(1,s.v/8))-s.vh)*dt*2.5;s.h+=s.vh*dt;s.x+=sin(s.h)*s.v*dt;s.z+=cos(s.h)*s.v*dt;
+const TMAX=105*PI/180,AUTO=.85;let trim=0,tAuto=true,fixT=0;
+const trimQ=(rel,t)=>clamp(cos(rel-t)*cos(t)/max(.05,cos(rel/2)**2),-1,1);
+function sailTrim(dt,l,rg){const rel=wrap(wind.a-P.h);if(l!==rg){if(tAuto){tAuto=false;toast('Segel von Hand. C: Mannschaft übernimmt',2.2)}trim=clamp(trim+(l?1:-1)*dt*1.1,-TMAX,TMAX)}else if(tAuto)trim+=clamp(clamp(rel/2,-TMAX,TMAX)-trim,-dt*.9,dt*.9);P.trim=trim;return tAuto?AUTO:trimQ(rel,trim)}
+function patch(dt){if(!held.has('Fix')){fixT=0;return}if(P.hp>=P.max||P.hp<=0){if(once.has('Fix'))toast('Der Rumpf ist heil',1.2);return}if(S.res.wood<1){if(once.has('Fix'))toast('Kein Holz zum Flicken',1.6);return}fixT+=dt;if(fixT<.9)return;fixT=0;S.res.wood--;P.hp=min(P.max,P.hp+8);hudRes();noise(1800,300,.14,.3);puff(P.x+rnd(-1,1),P.g.position.y+P.H,P.z+rnd(-1,1),4,'#a9764a',{v:1.5,up:2,s:.2,l:.6});if(P.hp>=P.max)toast('Rumpf geflickt',1.6)}
+function moveShip(s,dt,turn,eff){const tv=max(-4,s.sail*eff*s.spd*wind.s);s.v+=(tv-s.v)*dt*(tv>s.v?.45:.6);s.vh+=(turn*(.22+.5*clamp(s.v/8,0,1))-s.vh)*dt*2.5;s.h+=s.vh*dt;s.x+=sin(s.h)*s.v*dt;s.z+=cos(s.h)*s.v*dt;
  const n=near(s.x,s.z);if(n.d<1.16){const dx=s.x-n.i.x,dz=s.z-n.i.z,l=hypot(dx,dz)||1,p=(1.16-n.d)*n.i.r;s.x+=dx/l*p;s.z+=dz/l*p;if(s.v>6){if(s===P){damage(P,s.v*.7);toast('Auf Grund gelaufen!')}s.v*=.3}else s.v*=1-dt}
  pose(s,dt)}
 function pose(s,dt){const f=wave(s.x+sin(s.h)*s.L*.4,s.z+cos(s.h)*s.L*.4),b=wave(s.x-sin(s.h)*s.L*.4,s.z-cos(s.h)*s.L*.4),r=wave(s.x+cos(s.h)*s.W*.6,s.z-sin(s.h)*s.W*.6),l=wave(s.x-cos(s.h)*s.W*.6,s.z+sin(s.h)*s.W*.6);
  s.g.position.set(s.x,(f+b)/2-.1,s.z);s.g.rotation.set(-atan2(f-b,s.L*.8),s.h,atan2(r-l,s.W*1.2)-s.vh*.22-sin(wind.a-s.h)*.06*s.sail*wind.s,'YXZ');
- const rel=wrap(wind.a-s.h);s.sails.forEach(m=>{if(m.jib){m.cl.visible=s.sail>.12;m.cl.scale.x=rel>0?1:-1;return}m.rotation.y=clamp(rel*.45,-.75,.75);const c=m.cl.scale;c.y+=(max(.07,s.sail)-c.y)*min(1,dt*3);c.z=.25+s.sail*.8});s.fl.rotation.y=rel-PI/2+sin(time*7+s.x)*.18;
+ const rel=wrap(wind.a-s.h),tr=s.trim??clamp(rel*.5,-1.4,1.4);s.sails.forEach(m=>{if(m.jib){m.cl.visible=s.sail>.12;m.cl.scale.x=rel>0?1:-1;return}m.rotation.y=tr;const c=m.cl.scale;c.y+=(max(.07,s.sail)-c.y)*min(1,dt*3);c.z+=((cos(rel-tr)>=0?1:-1)*(.25+s.sail*.8*max(.15,abs(cos(rel-tr))))-c.z)*min(1,dt*4)});s.fl.rotation.y=rel-PI/2+sin(time*7+s.x)*.18;
  wake(s,dt);
  if(s.v>3&&rnd()<dt*s.v*1.3){const q=rnd()<.5?1:-1;puff(s.x+sin(s.h)*s.L*.45+cos(s.h)*q,.3,s.z+cos(s.h)*s.L*.45-sin(s.h)*q,2,'#ffffff',{v:1.6,up:2.4,s:.2,l:.7,g:9})}}
 function shot(x,y,z,dx,dz,d,dmg,team,spr){const v=62,G=20,th=.5*Math.asin(clamp(G*d/(v*v),0,.98))+rnd(-spr,spr)*.35,a=atan2(dx,dz)+rnd(-spr,spr);const b={x,y,z,vx:sin(a)*cos(th)*v,vy:sin(th)*v,vz:cos(a)*cos(th)*v,dmg,team,l:6};addBall(b);NET.ball(b)}
@@ -675,11 +687,11 @@ function walk(dt){let x=(held.has('KeyD')?1:0)-(held.has('KeyA')?1:0)+stick.x,y=
 /* ---------- Ablauf ---------- */
 let dtN=.016;function step(dt){dtN=dt;time+=dt;U.uT.value=time;S.day=(S.day+dt/420)%1;wind.a+=(sin(time*.021)*.018+sin(time*.007+2)*.012)*dt;wind.s=.92+.14*sin(time*.05);
  if(mode==='play'){
-  const L=held.has('KeyA')?1:0,R=held.has('KeyD')?1:0;
+  const ctl=held.has('Ctrl'),L=!ctl&&held.has('KeyA')?1:0,R=!ctl&&held.has('KeyD')?1:0;
   if(!foot){const s=(held.has('KeyW')?1:0)-(held.has('KeyS')?1:0)+(abs(stick.y)>.45?-stick.y:0);P.sail=clamp(P.sail+s*dt*.55,0,1);
-   const v=S.res.food>0?1:.7;moveShip(P,dt,clamp(L-R-(abs(stick.x)>.15?stick.x:0),-1,1),effOf(P.h)*v);const r=hypot(P.x,P.z);if(r>WORLD+80){P.x*=(WORLD+80)/r;P.z*=(WORLD+80)/r;if(tt<=0)toast('Dahinter liegt nur Sturm. Dreh um.')}
-   if(once.has('KeyQ'))fire(P,-1,aim(-1));if(once.has('KeyE'))fire(P,1,aim(1));if(once.has('Space')){const a=aim(-1),b=aim(1);if(a||b)fire(P,!b||a&&dist(a)<dist(b)?-1:1,a&&b?(dist(a)<dist(b)?a:b):a||b);else toast('Kein Ziel in Schussweite',1)}
-  }else{P.sail=0;P.v=0;moveShip(P,dt,0,0);walk(dt)}if(!foot)strikeCd=-1;
+   const v=S.res.food>0?1:.7;moveShip(P,dt,clamp(L-R-(abs(stick.x)>.15?stick.x:0),-1,1),effOf(P.h)*v*sailTrim(dt,held.has('TrimL')||ctl&&held.has('KeyA'),held.has('TrimR')||ctl&&(held.has('KeyD')||held.has('KeyE'))));patch(dt);const r=hypot(P.x,P.z);if(r>WORLD+80){P.x*=(WORLD+80)/r;P.z*=(WORLD+80)/r;if(tt<=0)toast('Dahinter liegt nur Sturm. Dreh um.')}
+   if(once.has('KeyQ'))fire(P,-1,aim(-1));if(once.has('KeyE')&&!ctl)fire(P,1,aim(1));if(once.has('Space')){const a=aim(-1),b=aim(1);if(a||b)fire(P,!b||a&&dist(a)<dist(b)?-1:1,a&&b?(dist(a)<dist(b)?a:b):a||b);else toast('Kein Ziel in Schussweite',1)}
+  }else{if(once.has('Fix'))toast('Flicken geht nur an Bord',1.4);P.sail=0;P.v=0;moveShip(P,dt,0,0);walk(dt)}if(!foot)strikeCd=-1;
   P.rl-=dt;P.rr-=dt;const ac=action();const pr=$('prompt');pr.hidden=!ac;if(ac){const t=(document.body.classList.contains('touch')||!ac.f?'':ac.h?'Maustaste halten: ':'Klick: ')+ac.l;if(pr.textContent!==t)pr.textContent=t;if(ac.h&&mouse.hold)mouse.used=true;if(ac.f&&(ac.h?once.has('KeyF')||held.has('KeyF')||mouse.hold:once.has('KeyF')&&strikeCd<-.5))ac.f()}cv.style.cursor=lockOK?'default':'none';
   if(bobM.visible=bobM.on>time-.15,!bobM.visible)fishP=0;setHold(man,heldT());foodT+=dt;if(foodT>13){foodT=0;if(S.res.food>0){S.res.food--;hudRes();if(S.res.food===8)toast('Der Proviant wird knapp. Pflück Beeren.',3)}else{S.php=max(5,S.php-4);toast('Hunger! Die Mannschaft wird langsam.')}}
   if(S.res.food>0)S.php=min(100,S.php+dt*.8);saveT+=dt;if(saveT>8){saveT=0;save()}
@@ -706,9 +718,9 @@ function view(dt){let yaw,p,d=cd,pt=cp;if(mode==='menu'){yaw=P.h+2.5+sin(time*.0
  if(first){cur.copy(e);first=false}cur.lerp(e,1-Math.exp(-dt*7));cam.position.copy(cur);if(shake>0&&!calm){cam.position.x+=rnd(-1,1)*shake*.35;cam.position.y+=rnd(-1,1)*shake*.35}if(mode==='menu'){const w=cam.aspect<.8?0:9;look.x+=cos(yaw)*w;look.z-=sin(yaw)*w;look.y-=4}cam.lookAt(look);
  sky.position.set(cam.position.x,0,cam.position.z);U.off.value.set(p.x,p.z);{const q=.12,fx=sin(yaw)*(foot?14:20),fz=cos(yaw)*(foot?14:20);sun.target.position.set(floor((p.x+fx)/q)*q,0,floor((p.z+fz)/q)*q);sun.position.copy(sun.target.position).addScaledVector(U.sunD.value,220)}
  const fb=blds.filter(b=>b.t==='fire').sort((a,b)=>dist(a)-dist(b))[0];if(fb&&dist(fb)<60){lamp.position.set(fb.x,fb.g.position.y+1.6,fb.z);lamp.intensity=(8+70*U.night.value)*(.85+.15*sin(time*11)*sin(time*7.3))}else{lamp.position.set(P.x-sin(P.h)*P.L*.42,P.g.position.y+P.H+3.4,P.z-cos(P.h)*P.L*.42);lamp.intensity=60*U.night.value}}
-let hT=0;function hud(dt){$('toast').style.opacity=clamp(tt*2,0,1);$('hurt').style.opacity=clamp(max(hurt,foot&&S.php<35?.35:0),0,.8);
+let HL='',hT=0;function hud(dt){$('toast').style.opacity=clamp(tt*2,0,1);$('hurt').style.opacity=clamp(max(hurt,foot&&S.php<35?.35:0),0,.8);
  $('gl').style.width=clamp(1-P.rl/3,0,1)*100+'%';$('gr').style.width=clamp(1-P.rr/3,0,1)*100+'%';if((hT-=dt)>0)return;hT=.12;hudQ();drawMap();drawStrip();
- const hp=foot?S.php:P.hp,mxh=foot?100:P.max;$('hpl').textContent=foot?'Leben':'Rumpf';$('hpu').style.width=max(0,hp/mxh*100)+'%';$('hpt').textContent=Math.ceil(hp)+'/'+mxh;
+ const hp=foot?S.php:P.hp,mxh=foot?100:P.max;{const w=foot?'Leben':P.hp<P.max&&S.res.wood>0?'Rumpf <kbd>F</kbd>':'Rumpf';if(HL!==w)$('hpl').innerHTML=HL=w}$('trow').hidden=!!foot;if(!foot){const rl=wrap(wind.a-P.h),X=t=>(50-clamp(t,-TMAX,TMAX)/TMAX*50)+'%',q=tAuto?AUTO:trimQ(rl,trim);$('tbest').style.left=X(rl/2);$('tnow').style.left=X(trim);$('trt').textContent=(tAuto?'Auto ':'')+Math.round(q*100)+'%'}$('hpu').style.width=max(0,hp/mxh*100)+'%';$('hpt').textContent=Math.ceil(hp)+'/'+mxh;
  $('sll').textContent=foot?'Proviant':'Segel';const f=foot?min(1,S.res.food/40):P.sail;$('slu').style.width=f*100+'%';$('slt').textContent=foot?(S.res.food?'satt':'hungrig'):(P.v*.9).toFixed(1)+' kn';$('guns').hidden=!!foot;document.querySelectorAll('.sg').forEach(b=>b.hidden=!!foot);
  const a=abs(wrap(P.h-wind.a));$('wind').textContent=foot?near(foot.x,foot.z).i.n:a<.6?'Wind von hinten':a<1.9?'Halbwind, bester Kurs':a<2.45?'Hart am Wind':'Gegenwind, abfallen'}
 let last=0,pa=0,pn=0;function perf(d){if(!gAuto||!gq||document.hidden)return;if(d<.4){pa+=d;pn++}if(pn>=90){const m=pa/pn;pa=pn=0;if(m>.027){gq--;size();gLabel()}}}
@@ -762,7 +774,7 @@ function setHold(m,t){if(m.hold===t)return;m.hold=t;if(m.tool)m.arm.remove(m.too
 const heldT=()=>{const c=curI();return c&&c.d>0?c.t:''};
 
 /* ---------- Koop: Gastgeber rechnet die Welt, Gäste steuern eigenes Schiff und Figur ---------- */
-const NV=2,CO=['#d9503a','#1f8f9c','#dba02a','#7a5bb0'],r2=v=>Math.round(v*100)/100,nn=(v,lo=-5000,hi=5000,f=0)=>typeof v==='number'&&isFinite(v)?clamp(v,lo,hi):f,cleanN=v=>String(v??'').replace(/[^\p{L}\p{N} ._-]/gu,'').trim().slice(0,16);
+const NV=3,CO=['#d9503a','#1f8f9c','#dba02a','#7a5bb0'],r2=v=>Math.round(v*100)/100,nn=(v,lo=-5000,hi=5000,f=0)=>typeof v==='number'&&isFinite(v)?clamp(v,lo,hi):f,cleanN=v=>String(v??'').replace(/[^\p{L}\p{N} ._-]/gu,'').trim().slice(0,16);
 const canCoop=!window.claude?.use&&'RTCPeerConnection' in window;
 let myName='',uid='';try{myName=localStorage.getItem('salzwind-name')||'';uid=localStorage.getItem('salzwind-uid')||''}catch(e){}
 if(!/^[a-z0-9]{16}$/.test(uid)){uid=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]||'x').join('');try{localStorage.setItem('salzwind-uid',uid)}catch(e){}}
@@ -778,11 +790,11 @@ const walkers=()=>[...(foot?[{x:foot.x,z:foot.z,me:1}]:[]),...mates().filter(r=>
 const bump=(k,n)=>{if(NET.cl)NET.up({t:'st',k,n});else S.st[k]+=n};
 const grant=(a,m)=>{const g={};for(const k of FD){const v=floor(nn(a?.[k],0,20));if(v){addItem(k,v);g[k]=v}}for(const k in RN){const v=floor(nn(a?.[k],0,99));if(v){S.res[k]+=v;g[k]=v}}hudRes();if(m)toast(m+ct(g));tone(494,659)};
 function tag(name,c){const v=document.createElement('canvas');v.width=512;v.height=96;const x=v.getContext('2d');x.font='800 52px "Alegreya Sans",sans-serif';x.textAlign='center';const w=x.measureText(name).width+50;x.fillStyle=c;x.beginPath();x.roundRect(256-w/2,8,w,80,20);x.fill();x.fillStyle='#fff';x.fillText(name,256,66);const s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(v),depthTest:false,transparent:true}));s.material.map.colorSpace=T.SRGBColorSpace;s.scale.set(11,2.06,1);s.renderOrder=9;sc.add(s);return s}
-const meState=()=>[P.x,P.z,P.h,P.v,P.sail,P.hp,P.max,S.up.hull,S.up.sail,S.up.gun,foot?1:0,foot?foot.x:0,foot?foot.z:0,foot?foot.h:0,foot&&foot.st?1:0,swing,TL.indexOf(heldT())].map(r2);
-function setMate(r,a){if(!Array.isArray(a)||a.length<17)return;const u=[7,8,9].map(i=>floor(nn(a[i],0,3))),k=u.join();
+const meState=()=>[P.x,P.z,P.h,P.v,P.sail,P.hp,P.max,S.up.hull,S.up.sail,S.up.gun,foot?1:0,foot?foot.x:0,foot?foot.z:0,foot?foot.h:0,foot&&foot.st?1:0,swing,TL.indexOf(heldT()),trim].map(r2);
+function setMate(r,a){if(!Array.isArray(a)||a.length<18)return;const u=[7,8,9].map(i=>floor(nn(a[i],0,3))),k=u.join();
  if(r.uk!==k){const o=r.g?{x:r.x,z:r.z,h:r.h}:null;if(r.g)rm(r);Object.assign(r,mkShip({hull:u[0],masts:1+min(2,u[1]),guns:2+u[2]*2,sail:['#f6e8cc',CO[r.idx]]}),{uk:k,vh:0},o||{x:nn(a[0]),z:nn(a[1]),h:nn(a[2],-1e6,1e6)})}
  if(!r.man){r.man=mkMan(CO[r.idx]);r.tag=tag(r.name,CO[r.idx])}
- const sk=hypot(r.x-a[0],r.z-a[1])>40;r.nx=nn(a[0]);r.nz=nn(a[1]);r.nh=nn(a[2],-1e6,1e6);r.v=nn(a[3],0,40);r.sail=nn(a[4],0,1);r.hp=nn(a[5],-999,999);r.max=nn(a[6],1,999,100);if(sk){r.x=r.nx;r.z=r.nz;r.h=r.nh}
+ const sk=hypot(r.x-a[0],r.z-a[1])>40;r.nx=nn(a[0]);r.nz=nn(a[1]);r.nh=nn(a[2],-1e6,1e6);r.v=nn(a[3],-10,40);r.trim=nn(a[17],-2,2);r.sail=nn(a[4],0,1);r.hp=nn(a[5],-999,999);r.max=nn(a[6],1,999,100);if(sk){r.x=r.nx;r.z=r.nz;r.h=r.nh}
  const was=r.ft;r.ft=!!a[10];r.fnx=nn(a[11]);r.fnz=nn(a[12]);r.fh=nn(a[13],-1e6,1e6);r.wk2=!!a[14];r.sw=nn(a[15],0,1);setHold(r.man,TL[nn(a[16],-1,9,-1)]||'');if(r.ft&&(!was||hypot(r.fx-r.fnx,r.fz-r.fnz)>15)){r.fx=r.fnx;r.fz=r.fnz}}
 function stepMates(dt){for(const r of mates()){r.nx+=sin(r.nh)*r.v*dt;r.nz+=cos(r.nh)*r.v*dt;const k=1-Math.exp(-dt*7);r.x+=(r.nx-r.x)*k;r.z+=(r.nz-r.z)*k;r.h+=wrap(r.nh-r.h)*k;r.vh=0;pose(r,dt);
   const m=r.man;m.g.visible=r.ft;let tx0=r.x,ty=r.g.position.y+r.H+15,tz=r.z;if(r.ft){r.fx+=(r.fnx-r.fx)*k;r.fz+=(r.fnz-r.fz)*k;const y=land(r.fx,r.fz);r.ph=r.wk2?(r.ph||0)+dt*11:0;m.g.position.set(r.fx,y,r.fz);m.g.rotation.y+=wrap(r.fh-m.g.rotation.y)*k;m.l.rotation.x=sin(r.ph)*.8;m.r.rotation.x=-m.l.rotation.x;m.arm.rotation.x=-sin(r.sw*PI)*2.2-.2;tx0=r.fx;ty=y+3.1;tz=r.fz}
@@ -810,7 +822,7 @@ function fromGuest(r,m){if(!m||typeof m!=='object')return;r.seen=performance.now
  if(m.t==='hi'&&!r.ok){if(m.v!==NV){tx(r.c,{t:'no',m:'Eure Spielversionen passen nicht zusammen. Bitte beide die Seite neu laden.'});return}if([...REM.values()].filter(q=>q.ok).length>=3){tx(r.c,{t:'no',m:'Diese Runde ist schon voll.'});return}
   r.name=cleanN(m.n)||'Gast';r.uid=/^[a-z0-9]{16}$/.test(m.u)?m.u:null;const us=new Set([...REM.values()].filter(q=>q.ok).map(q=>q.idx));r.idx=[1,2,3].find(i=>!us.has(i));r.ok=true;tx(r.c,{t:'ok',id:r.id,idx:r.idx,prof:r.uid&&S.guests?.[r.uid]||null,w:worldMsg()});crewMsg();toast(r.name+' ist dabei',3);NET.all({t:'say',m:r.name+' ist dabei'},r.id);tone(523,784);drawCoop();return}
  if(!r.ok)return;
- if(m.t==='me'){if(Array.isArray(m.a)&&m.a.length===17){r.last=m.a.map(v=>nn(v,-1e6,1e6));setMate(r,r.last)}}
+ if(m.t==='me'){if(Array.isArray(m.a)&&m.a.length===18){r.last=m.a.map(v=>nn(v,-1e6,1e6));setMate(r,r.last)}}
  else if(m.t==='ball')takeBall(m.b,r.id);
  else if(m.t==='node'){const n=nodes[m.i];if(n&&n.dead<=0){n.hp=min(n.hp,nn(m.h,0,9,9));n.sh=.4;if(n.hp<=0)n.dead=150;setNode(n)}}
  else if(m.t==='crab'){const c=crabs[m.i];if(c)crabHit(c,r,floor(nn(m.d,1,3,1)))}
@@ -866,7 +878,7 @@ const hot=window.claude?.hot;
 const boot=(d={})=>{had=load(d?.s);if(!had)try{had=load(JSON.parse(localStorage.getItem(KEY)))}catch(e){}reset();$('play').disabled=$('ssaves').disabled=$('scoop').disabled=$('shelp').disabled=false;$('play').textContent=had?'Weitersegeln':'In See stechen';$('fresh').hidden=!had;requestAnimationFrame(frame);const kc=/^#koop-([A-Z0-9]{6})$/i.exec(location.hash);if(kc&&canCoop){openC();$('ccode').value=kc[1].toUpperCase();cs('Du bist eingeladen. Gib deinen Namen ein und tritt bei.')}};
 hot?.snapshot?.(()=>({s:save()}));
 if(hot?.ready)hot.ready(boot);else boot(hot?.data??{});
-window.salzwind={get S(){return S},get P(){return P},get foot(){return foot},get foes(){return foes},get nodes(){return nodes},blds:()=>blds,chests:()=>chests,NET,REM,loot:()=>loot,crabs:()=>crabs,get mode(){return mode},eat,wear,addItem,pickS,step,view,hud,held,once,near,land,wind,draw(){daylight(S.day);view(1);render()},q(n){gq=n;gAuto=false;size()},set cam(v){[cy,cp,cd]=v}};
+window.salzwind={get S(){return S},get P(){return P},get foot(){return foot},get foes(){return foes},get nodes(){return nodes},blds:()=>blds,chests:()=>chests,NET,REM,loot:()=>loot,crabs:()=>crabs,get mode(){return mode},get trim(){return [trim,tAuto]},trimQ,eat,wear,addItem,pickS,step,view,hud,held,once,near,land,wind,draw(){daylight(S.day);view(1);render()},q(n){gq=n;gAuto=false;size()},set cam(v){[cy,cp,cd]=v}};
 }
 }
 </script>
