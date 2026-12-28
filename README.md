@@ -43,7 +43,7 @@ Die Welt gehört dem Gastgeber und wird bei ihm gespeichert, samt Schiff und Vor
 | `Esc` | Fenster schließen, Mauszeiger freigeben |
 | `T` | Tastenleiste ein- und ausblenden |
 
-An Land läufst du mit `W` `A` `S` `D`, mit `Umschalt` rennst du. Auf Touch-Geräten erscheinen Regler und Knöpfe auf dem Bildschirm.
+An Land läufst du mit `W` `A` `S` `D`, mit `Umschalt` rennst du, mit der Leertaste springst du. Auf Touch-Geräten erscheinen Regler und Knöpfe auf dem Bildschirm.
 
 ## Segeln
 
@@ -72,6 +72,12 @@ Steht das Schiff mit gerefften Segeln, springst du mit einem Klick ins Wasser. N
 An manchen Inseln jagen Haie Schwimmer. Drei Säbelhiebe erlegen sie, dafür gibt es Fisch.
 
 Rennen, Schwimmen, Axt und Spitzhacke kosten Ausdauer. Ist sie leer, wirst du langsam, und im Wasser verlierst du Leben, solange du weiterschwimmst. Zum Erholen stehen bleiben.
+
+## Gebäude
+
+Der Wachturm dreht seine Kanone zum nächsten Räuberschiff vor der Insel und stellt die Schusshöhe selbst ein.
+
+Mit dem Hammer in der Hand reißt du ein Gebäude ab: davorstellen und die rechte Maustaste halten. Von jedem Material kommt zufällig die Hälfte bis alles zurück.
 
 ## Inseln und Flicken
 
