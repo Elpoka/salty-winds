@@ -34,11 +34,15 @@ h1{font:700 clamp(56px,12vw,104px)/.9 "Grenze Gotisch",Georgia,serif;margin:0 0 
 #start p{max-width:56ch;margin:0 0 16px;font-size:18px}
 #start ul{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 20px}
 #start p.note{margin:20px 0 0;font-size:16px;max-width:none}.note a{color:#ffd0a8;font-weight:800}
+.langs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.langs button{min-height:40px;padding:6px 14px;background:#0b3f4acc;border:2px solid #fff1d64d}.langs button[aria-pressed=true]{background:var(--sail);color:#12353c;border-color:var(--sail)}
+:lang(ja) body,body:lang(ja){font-family:"Alegreya Sans","Hiragino Sans","Yu Gothic UI",Meiryo,"Noto Sans CJK JP","Noto Sans JP",sans-serif;line-break:strict}
+h1:lang(ja),h2:lang(ja){font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP","Noto Serif JP",serif!important;font-weight:700}h1:lang(ja){font-size:clamp(44px,10vw,88px)!important;line-height:1.1!important}
 .row{display:flex;flex-wrap:wrap;gap:10px}
 </style>
 <section id="start"><div class="in">
 <h1>Salzige Winde</h1>
 <p id="intro">Lies den Wind, plündere Inseln, bau dein Schiff aus und versenke die Nebelkrähe.</p>
+<div class="langs" role="group" aria-label="Sprache"></div>
 <div class="row"><button class="go" id="play" disabled>Wird geladen …</button><button id="fresh" hidden>Neu beginnen</button><button id="scoop" disabled>Koop</button><button id="ssaves" disabled>Spielstände</button><button id="shelp" disabled>Steuerung und Hilfe</button></div>
 <ul id="keys">
 <li><kbd>W</kbd> <kbd>S</kbd> Segel setzen, reffen</li>
@@ -53,7 +57,7 @@ h1{font:700 clamp(56px,12vw,104px)/.9 "Grenze Gotisch",Georgia,serif;margin:0 0 
 <li><kbd>Leertaste</kbd> Passende Breitseite</li>
 <li>Maus bewegen: umsehen, Rad: Abstand</li>
 </ul>
-<p class="note">Dieses Spiel ist KI-generiert: Code und Grafik stammen von Claude (Anthropic). Gefällt es dir? <a href="https://ko-fi.com/elpoka" target="_blank" rel="noopener">Spendier mir einen Kaffee auf Ko-fi</a></p>
+<p class="note" data-i="note">Dieses Spiel ist KI-generiert: Code und Grafik stammen von Claude (Anthropic). Gefällt es dir? <a href="https://ko-fi.com/elpoka" target="_blank" rel="noopener">Spendier mir einen Kaffee auf Ko-fi</a></p>
 </div></section>
 
 <style>
@@ -170,20 +174,22 @@ button.sure{background:var(--coral);color:#33100a}
 <div><h3>Kamera</h3><dl><dt><kbd>Maus bewegen</kbd></dt><dd>Umsehen</dd><dt><kbd>Mausrad</kbd></dt><dd>Näher heran, weiter weg</dd></dl></div>
 <div><h3>Menüs</h3><dl><dt><kbd>Tab</kbd></dt><dd>Inventar, reparieren, herstellen</dd><dt><kbd>B</kbd></dt><dd>Bauen und Schiff verbessern</dd><dt><kbd>M</kbd></dt><dd>Große Seekarte</dd><dt><kbd>H</kbd></dt><dd>Diese Hilfe</dd><dt><kbd>P</kbd></dt><dd>Spielstände</dd><dt class="ck"><kbd>K</kbd></dt><dd class="ck">Koop</dd><dt><kbd>T</kbd></dt><dd>Tastenleiste ein- und ausblenden</dd><dt><kbd>Esc</kbd></dt><dd>Fenster schließen, Mauszeiger freigeben</dd></dl></div>
 </div>
-<div class="tk"><h3>Touch-Steuerung</h3><p>Der runde Regler links steuert Schiff und Figur, nach oben setzt du Segel, nach unten reffst du. Segel drehen und Flicken haben eigene Knöpfe. „Aktion“ landet und benutzt das gewählte Werkzeug; zum Sammeln gedrückt halten. Tippe unten in der Leiste auf ein Werkzeug. Wische übers Bild, um dich umzusehen.</p></div>
+<div class="tk"><h3>Touch-Steuerung</h3><p data-i="touch">Der runde Regler links steuert Schiff und Figur, nach oben setzt du Segel, nach unten reffst du. Segel drehen und Flicken haben eigene Knöpfe. „Aktion“ landet und benutzt das gewählte Werkzeug; zum Sammeln gedrückt halten. Tippe unten in der Leiste auf ein Werkzeug. Wische übers Bild, um dich umzusehen.</p></div>
 <h3>Gut zu wissen</h3>
-<p>Der rote Pfeil am Kartenrand zeigt, wohin der Wind weht. Quer zum Wind segelst du am schnellsten, direkt dagegen kaum. Der gelbe Kreis markiert dein Ziel.</p>
-<p>Der Wind drückt senkrecht aufs Tuch. Am meisten Zug hast du, wenn das Segel genau halb so weit gedreht ist, wie der Wind von hinten abweicht. In der Anzeige „Stellung“ ist das der rote Ring, der helle Strich ist dein Segel. Die Mannschaft holt selbst 85 % heraus, von Hand schaffst du 100 %. Steht das Segel falsch zum Wind, flattert es und zieht kaum. Lass <kbd>W</kbd> los, solange du <kbd>Strg</kbd> hältst, denn <kbd>Strg</kbd> + <kbd>W</kbd> schließt im Browser den Tab.</p>
-<p>Die Axt fällt Palmen, die Spitzhacke bricht Felsen, der Säbel hilft gegen Krabben. Jeder Schlag nutzt ein Werkzeug ab, nach 100 Schlägen ist es kaputt. Im Inventar reparierst du es zum halben Preis oder stellst ein neues her. Ohne brauchbares Werkzeug sammelst du langsam mit der Hand.</p>
-<p>Zum Bauen brauchst du einen Hammer. Beim Abreißen bekommst du von jedem Material zufällig die Hälfte bis alles zurück. Mit der Angel fängst du Fische, am Lagerfeuer brätst du sie.</p>
-<p>Rennen, Schwimmen, Axt und Spitzhacke kosten Ausdauer. Ist sie leer, wirst du langsam, und im Wasser verlierst du Leben, solange du weiterschwimmst. Zum Erholen stehen bleiben. An manchen Inseln jagen Haie Schwimmer, drei Säbelhiebe erlegen sie.</p>
-<p>Deine Mannschaft lädt die Kanonen nach, kämpft beim Entern mit und isst Proviant: Je mehr Leute, desto schneller ist er leer. Fehlt er, verlassen sie nach und nach das Schiff. An einer Werft heuerst du Matrosen an und baust mehr Kojen.</p>
-<p>Entern: Schieß ein Räuberschiff an, bis es höchstens drei Viertel seiner Rumpfpunkte hat, fahr dicht heran und klick. Auf dem Deck kämpfst du mit dem Säbel, bis alle Räuber besiegt sind. Rückzug: rechte Maustaste halten.</p>
-<p class="ck">Im Koop kannst du neben einem Mitspieler per Klick in seinen Ausguck steigen und bei Enterkämpfen mitkämpfen. Mit gehaltener rechter Maustaste forderst du ihn zum Enterduell heraus. Der Verlierer gibt ein Fünftel seines Goldes ab, höchstens 50.</p>
-<p>Iss regelmäßig: Etwa alle sieben Minuten bist du leer, dann verlierst du Leben. <kbd>G</kbd> isst Beeren, Kokosnüsse oder Gebratenes aus dem Inventar, sonst eine Ration aus dem Proviant. Gebratenes sättigt am meisten. Vom Proviant lebt auch die Mannschaft, ohne ihn fährt das Schiff langsamer. Treibgut füllt ihn auf.</p>
-<p>Flicken auf See kostet etwa dreimal so viel Holz wie an einer Werft.</p>
+<p data-i="wind">Der rote Pfeil am Kartenrand zeigt, wohin der Wind weht. Quer zum Wind segelst du am schnellsten, direkt dagegen kaum. Der gelbe Kreis markiert dein Ziel.</p>
+<p data-i="trim">Der Wind drückt senkrecht aufs Tuch. Am meisten Zug hast du, wenn das Segel genau halb so weit gedreht ist, wie der Wind von hinten abweicht. In der Anzeige „Stellung“ ist das der rote Ring, der helle Strich ist dein Segel. Die Mannschaft holt selbst 85 % heraus, von Hand schaffst du 100 %. Steht das Segel falsch zum Wind, flattert es und zieht kaum. Lass <kbd>W</kbd> los, solange du <kbd>Strg</kbd> hältst, denn <kbd>Strg</kbd> + <kbd class="raw">W</kbd> schließt im Browser den Tab.</p>
+<p data-i="tools">Die Axt fällt Palmen, die Spitzhacke bricht Felsen, der Säbel hilft gegen Krabben. Jeder Schlag nutzt ein Werkzeug ab, nach 100 Schlägen ist es kaputt. Im Inventar reparierst du es zum halben Preis oder stellst ein neues her. Ohne brauchbares Werkzeug sammelst du langsam mit der Hand.</p>
+<p data-i="build">Zum Bauen brauchst du einen Hammer. Beim Abreißen bekommst du von jedem Material zufällig die Hälfte bis alles zurück. Mit der Angel fängst du Fische, am Lagerfeuer brätst du sie.</p>
+<p data-i="stamina">Rennen, Schwimmen, Axt und Spitzhacke kosten Ausdauer. Ist sie leer, wirst du langsam, und im Wasser verlierst du Leben, solange du weiterschwimmst. Zum Erholen stehen bleiben. An manchen Inseln jagen Haie Schwimmer, drei Säbelhiebe erlegen sie.</p>
+<p data-i="crew">Deine Mannschaft lädt die Kanonen nach, kämpft beim Entern mit und isst Proviant: Je mehr Leute, desto schneller ist er leer. Fehlt er, verlassen sie nach und nach das Schiff. An einer Werft heuerst du Matrosen an und baust mehr Kojen.</p>
+<p data-i="board">Entern: Schieß ein Räuberschiff an, bis es höchstens drei Viertel seiner Rumpfpunkte hat, fahr dicht heran und klick. Auf dem Deck kämpfst du mit dem Säbel, bis alle Räuber besiegt sind. Rückzug: rechte Maustaste halten.</p>
+<p class="ck" data-i="coop">Im Koop kannst du neben einem Mitspieler per Klick in seinen Ausguck steigen und bei Enterkämpfen mitkämpfen. Mit gehaltener rechter Maustaste forderst du ihn zum Enterduell heraus. Der Verlierer gibt ein Fünftel seines Goldes ab, höchstens 50.</p>
+<p data-i="food">Iss regelmäßig: Etwa alle sieben Minuten bist du leer, dann verlierst du Leben. <kbd>G</kbd> isst Beeren, Kokosnüsse oder Gebratenes aus dem Inventar, sonst eine Ration aus dem Proviant. Gebratenes sättigt am meisten. Vom Proviant lebt auch die Mannschaft, ohne ihn fährt das Schiff langsamer. Treibgut füllt ihn auf.</p>
+<p data-i="patch">Flicken auf See kostet etwa dreimal so viel Holz wie an einer Werft.</p>
 <h3>Einstellungen</h3>
 <div class="row"><button id="stg" class="mk" aria-pressed="false">Tastenleiste: aus</button><button id="snd" aria-pressed="true">Ton an</button><button id="gfx">Grafik: Auto</button></div>
+<h3>Sprache</h3>
+<div class="langs" role="group" aria-label="Sprache"></div>
 <h3 id="isl0">Anzahl der Inseln</h3>
 <div class="isr"><input type="range" id="isn" min="8" max="24" step="1" value="14" aria-labelledby="isl0"><output id="iso" for="isn">14</output><button id="isb">Übernehmen</button></div>
 <p id="ism">8 bis 24 Inseln sind möglich, 14 sind ein guter Wert. Mehr Inseln kommen sofort in deine Welt, weniger gelten erst für ein neues Spiel.</p>
@@ -197,11 +203,11 @@ button.sure{background:var(--coral);color:#33100a}
 <div class="dlg" id="coop" hidden role="dialog" aria-modal="true" aria-labelledby="ch"><div>
 <div class="hd"><h2 id="ch">Koop</h2><button data-x>Schließen</button></div>
 <p id="cmsg" role="status"></p>
-<div id="csetup"><p>Bis zu vier Spieler segeln gemeinsam durch dieselbe Welt. Jeder hat ein eigenes Schiff, Aufträge und Schätze teilt ihr euch.</p>
+<div id="csetup"><p data-i="coopintro">Bis zu vier Spieler segeln gemeinsam durch dieselbe Welt. Jeder hat ein eigenes Schiff, Aufträge und Schätze teilt ihr euch.</p>
 <label class="fl">Dein Name<input id="cname" maxlength="16" autocomplete="off"></label>
 <div class="two"><div><h3>Gastgeber sein</h3><p>Du öffnest deine eigene Welt und bekommst einen Code zum Weitergeben.</p><button class="go" id="chost">Runde eröffnen</button></div>
 <div><h3>Mitspielen</h3><label class="fl" style="margin-top:6px">Code der Runde<input id="ccode" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button class="go" id="cjoin">Beitreten</button></div></div>
-<h3>Vor dem Verbinden</h3><p>Eure Browser verbinden sich direkt miteinander. Dabei können Mitspieler deine IP-Adresse sehen. Den Kontakt stellt der öffentliche Dienst PeerJS her, er erhält dafür ebenfalls deine IP-Adresse. Spiel nur mit Leuten, denen du vertraust.</p></div>
+<h3>Vor dem Verbinden</h3><p data-i="privacy">Eure Browser verbinden sich direkt miteinander. Dabei können Mitspieler deine IP-Adresse sehen. Den Kontakt stellt der öffentliche Dienst PeerJS her, er erhält dafür ebenfalls deine IP-Adresse. Spiel nur mit Leuten, denen du vertraust.</p></div>
 <div id="cround" hidden><h3>Code der Runde</h3><div id="cshow"></div><p id="cinfo"></p><h3>An Bord</h3><div id="clist"></div><div class="row" style="margin-top:14px"><button class="go" id="ccopy">Einladungslink kopieren</button><button id="cleave">Runde beenden</button></div></div>
 </div></div>
 <div class="dlg" id="inv" hidden role="dialog" aria-modal="true" aria-labelledby="ih"><div>
@@ -215,21 +221,51 @@ button.sure{background:var(--coral);color:#33100a}
 <p id="smsg" role="status"></p>
 <div id="slist"></div>
 <h3>Als Datei</h3>
-<p>Diese Liste gilt nur für diesen Browser und diese Seite. Das Spiel in Claude und das auf der Webseite haben getrennte Listen. Mit einer Datei nimmst du einen Spielstand mit.</p>
+<p data-i="files">Diese Liste gilt nur für diesen Browser und diese Seite. Mit einer Datei nimmst du einen Spielstand mit.</p>
 <div class="row"><button id="fsave" hidden>Spielstand als Datei sichern</button><button id="fopen">Spielstand-Datei öffnen</button><button id="snew">Neues Spiel beginnen</button></div>
 <input type="file" id="ffile" accept=".json,application/json" hidden>
 </div></div>
 
+<script src="sprachen.js"></script>
 <script src="lib/three.min.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),T=window.THREE,PI=Math.PI,{sin,cos,hypot,atan2,min,max,abs,sqrt,floor}=Math;
 const clamp=(v,a,b)=>max(a,min(b,v)),mix=(a,b,t)=>a+(b-a)*t,rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
 const sst=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)},wrap=a=>atan2(sin(a),cos(a));
+/* ---------- Sprachen ----------
+   Deutsch steht im Code, sprachen.js enthält die Übersetzungen dazu.
+   txt`…` übersetzt sofort, txk('…') einen Eintrag aus einer Tabelle, txm`…` baut eine Meldung,
+   die erst der Browser des Empfängers übersetzt (txr). Texte in Platzhaltern werden mitübersetzt. */
+const SPR=window.SPRACHEN||{codes:['de'],texte:[]},LNAME={de:'Deutsch',en:'English',fr:'Français',es:'Español',ja:'日本語'},LOC={de:'de-DE',en:'en-GB',fr:'fr-FR',es:'es-ES',ja:'ja-JP'};
+const okL=l=>SPR.codes.includes(l);let lang='de',DIC=new Map,keyMap=null;
+try{lang=localStorage.getItem('salzwind-sprache')||''}catch(e){lang=''}
+if(!okL(lang))lang=(navigator.languages||[navigator.language||'']).map(l=>String(l).slice(0,2).toLowerCase()).find(okL)||(SPR.codes.includes('en')?'en':'de');
+const loadD=()=>{const i=SPR.codes.indexOf(lang);DIC=new Map(i>0?SPR.texte.map(z=>[z[0],z[i]]):[])};loadD();
+const txk=k=>DIC.get(k)??k,fill=(k,a)=>txk(k).replace(/\{(\d)\}/g,(_,i)=>{const v=a[i];return typeof v==='string'?txk(v):v??''}),keyOf=p=>p.reduce((q,x,i)=>i?q+'{'+(i-1)+'}'+x:x,'');
+const txt=(p,...a)=>fill(keyOf(p),a),txm=(p,...a)=>({k:keyOf(p),a});
+const txr=m=>typeof m==='string'?m.slice(0,120):m&&typeof m.k==='string'?fill(m.k.slice(0,120),(Array.isArray(m.a)?m.a:[]).slice(0,4).map(v=>typeof v==='number'?v:String(v??'').slice(0,40))).slice(0,220):'';
+// Tasten werden nach ihrer Lage abgefragt. Angezeigt wird, was auf der Tastatur wirklich aufgedruckt ist
+const KFR={W:'Z',A:'Q',Q:'A',Y:'W'},kb=t=>{if(!/^[A-Z]$/.test(t)||t==='M')return t;const c=t==='Y'?'KeyZ':'Key'+t,g=keyMap?.get?.(c);if(g)return g.toUpperCase();return lang==='de'?t:lang==='fr'?KFR[t]||t:t==='Y'?'Z':t};
+const norm=h=>h.replace(/\s+/g,' ').trim();
+/* Fester Text im HTML: Original merken, dann austauschen */
+const STAT=[];{const dyn='#play,#gfx,#snd,#stg,#ism,#cmsg,#smsg,#cinfo,#cleave,#hpl,#dbtn,#qt,#qd,#wind,#toast,#prompt,#fight,#strip,#res,#ires,#igrid,#idet,#icraft,#items,#slist,#clist,.langs *';
+ document.querySelectorAll('h1,h2,h3,p,li,dd,dt,button,label.fl,#bot span').forEach(e=>{if(e.matches(dyn)||e.closest('button')&&e.tagName!=='BUTTON')return;if(e.tagName==='DT'){e.querySelectorAll('kbd').forEach(k=>STAT.push({e:k,k:k.textContent,t:1}));for(const n of e.childNodes)if(n.nodeType===3&&n.data.trim()&&n.data.trim()!=='+')STAT.push({e:n,k:n.data,t:2});return}
+  if(e.tagName==='LABEL'){const n=e.firstChild;STAT.push({e:n,k:n.data.trim(),t:2});return}const h=norm(e.innerHTML);if(h)STAT.push({e,k:e.dataset.i?'#'+e.dataset.i:h,o:h,t:0})});
+ document.querySelectorAll('[aria-label]').forEach(e=>STAT.push({e,k:e.getAttribute('aria-label'),t:3}))}
+const relang=[];
+function applyLang(){document.documentElement.lang=lang;document.title=txk('Salzige Winde');
+ for(const s of STAT){const v=DIC.get(s.k)??s.o??s.k;if(s.t===0)s.e.innerHTML=v;else if(s.t===1)s.e.textContent=v;else if(s.t===2)s.e.data=v;else s.e.setAttribute('aria-label',v)}
+ document.querySelectorAll('kbd:not(.raw)').forEach(k=>k.textContent=kb(k.textContent));
+ document.querySelectorAll('.langs').forEach(d=>{d.textContent='';if(SPR.codes.length>1)for(const l of SPR.codes){const b=document.createElement('button');b.type='button';b.lang=l;b.textContent=LNAME[l];b.setAttribute('aria-pressed',l===lang);b.onclick=()=>setLang(l,b);d.append(b)}});
+ for(const f of relang)f()}
+function setLang(l,b){if(!okL(l))return;const i=b&&[...document.querySelectorAll('.langs')].indexOf(b.parentNode);lang=l;try{localStorage.setItem('salzwind-sprache',l)}catch(e){}loadD();applyLang();if(b)document.querySelectorAll('.langs')[i]?.querySelector(`[lang=${l}]`)?.focus()}
+applyLang();navigator.keyboard?.getLayoutMap?.().then(m=>{keyMap=m;applyLang()},()=>{});
+if(!$('play').textContent.trim()||$('play').disabled)$('play').textContent=txt`Wird geladen …`;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let gl=null;
 try{gl=T&&new T.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'})}catch(e){}
-if(!gl){$('play').textContent='3D nicht verfügbar';$('intro').textContent='Dieser Browser konnte die 3D-Ansicht nicht starten. Bitte Hardwarebeschleunigung einschalten oder einen anderen Browser nutzen.'}
+if(!gl){$('play').textContent=txt`3D nicht verfügbar`;$('intro').textContent=txt`Dieser Browser konnte die 3D-Ansicht nicht starten. Bitte Hardwarebeschleunigung einschalten oder einen anderen Browser nutzen.`}
 else main();
 
 function main(){
@@ -517,12 +553,12 @@ const freshInv=h=>{const a=Array(IN).fill(null);['axe','pick','saber',...(h?['ha
 const cleanInv=a=>Array.isArray(a)?Array.from({length:IN},(_,i)=>{const q=a[i];if(!q||typeof q.t!=='string'||!Object.hasOwn(IT,q.t))return null;const v=(x,l,h,f)=>typeof x==='number'&&isFinite(x)?clamp(floor(x),l,h):f;return IT[q.t].c?{t:q.t,d:v(q.d,0,MAXD,MAXD)}:{t:q.t,n:v(q.n,1,STK,1)}}):freshInv(1);
 const curI=()=>S.inv[S.sel],holds=t=>{const c=curI();return!!c&&c.t===t&&c.d>0&&(!swims()||t==='saber')},own=t=>S.inv.findIndex(q=>q&&q.t===t&&q.d>0);
 function addItem(t,n=1){let k=n;for(const q of S.inv)if(q&&q.t===t&&k){const a=min(k,STK-q.n);q.n+=a;k-=a}for(let i=0;i<IN&&k;i++)if(!S.inv[i]){const a=min(k,STK);S.inv[i]={t,n:a};k-=a}if(k){S.res.food+=k*IT[t].f;hudRes()}drawBar()}
-function wear(i,n=1){const q=S.inv[i];if(!q||!IT[q.t].c||q.d<=0)return;const o=q.d;q.d=max(0,q.d-n);if(!q.d){toast(`${IT[q.t].n} ist kaputt. Im Inventar reparieren oder neu herstellen.`,3.5);strikeCd=1.2;noise(3000,300,.25,.4)}else if(o>15&&q.d<=15)toast(`${IT[q.t].n} hält nicht mehr lange`,2.5);drawBar()}
-function eat(i){const q=S.inv[i];if(!q||!IT[q.t].f)return;const d=IT[q.t];S.php=min(100,S.php+d.hp);S.sat=min(100,S.sat+d.sat);if(--q.n<=0)S.inv[i]=null;hudRes();drawBar();tone(330,392);toast(`${d.n} gegessen: satt zu ${Math.round(S.sat)} %`,1.6)}
-const RAT=6,ration=()=>{if(S.res.food<RAT){toast('Nichts zu essen. Pflück Beeren, angle oder berg Treibgut.',3);return}S.res.food-=RAT;S.sat=min(100,S.sat+25);hudRes();tone(330,392);toast(`Ration gegessen: satt zu ${Math.round(S.sat)} %`,1.6)};
-const snack=()=>{if(S.sat>96)return toast('Du bist satt',1.2);let b=-1;S.inv.forEach((q,i)=>{if(q&&IT[q.t].f&&!IT[q.t].ck&&(b<0||IT[q.t].sat<IT[S.inv[b].t].sat))b=i});b>=0?eat(b):ration()};
+function wear(i,n=1){const q=S.inv[i];if(!q||!IT[q.t].c||q.d<=0)return;const o=q.d;q.d=max(0,q.d-n);if(!q.d){toast(txt`${IT[q.t].n} ist kaputt. Im Inventar reparieren oder neu herstellen.`,3.5);strikeCd=1.2;noise(3000,300,.25,.4)}else if(o>15&&q.d<=15)toast(txt`${IT[q.t].n} hält nicht mehr lange`,2.5);drawBar()}
+function eat(i){const q=S.inv[i];if(!q||!IT[q.t].f)return;const d=IT[q.t];S.php=min(100,S.php+d.hp);S.sat=min(100,S.sat+d.sat);if(--q.n<=0)S.inv[i]=null;hudRes();drawBar();tone(330,392);toast(txt`${d.n} gegessen: satt zu ${Math.round(S.sat)} %`,1.6)}
+const RAT=6,ration=()=>{if(S.res.food<RAT){toast(txt`Nichts zu essen. Pflück Beeren, angle oder berg Treibgut.`,3);return}S.res.food-=RAT;S.sat=min(100,S.sat+25);hudRes();tone(330,392);toast(txt`Ration gegessen: satt zu ${Math.round(S.sat)} %`,1.6)};
+const snack=()=>{if(S.sat>96)return toast(txt`Du bist satt`,1.2);let b=-1;S.inv.forEach((q,i)=>{if(q&&IT[q.t].f&&!IT[q.t].ck&&(b<0||IT[q.t].sat<IT[S.inv[b].t].sat))b=i});b>=0?eat(b):ration()};
 const rawN=()=>S.inv.reduce((a,q)=>a+(q&&IT[q.t].ck?q.n:0),0);
-function cook(){let n=0;S.inv.forEach((q,i)=>{if(q&&IT[q.t].ck){n+=q.n;const t=IT[q.t].ck,k=q.n;S.inv[i]=null;addItem(t,k)}});drawBar();tone(440,554);toast(n+' Portionen gebraten')}
+function cook(){let n=0;S.inv.forEach((q,i)=>{if(q&&IT[q.t].ck){n+=q.n;const t=IT[q.t].ck,k=q.n;S.inv[i]=null;addItem(t,k)}});drawBar();tone(440,554);toast(txt`${n} Portionen gebraten`)}
 const repC=t=>Object.fromEntries(Object.entries(IT[t].c).map(([k,v])=>[k,Math.ceil(v/2)]));
 const RN={wood:'Holz',stone:'Stein',cloth:'Tuch',food:'Proviant',gold:'Gold'},KEY='salzwind1';
 const blank=()=>({res:{wood:6,stone:0,cloth:0,food:40,gold:0},up:{hull:0,sail:0,gun:0,crew:0},crew:4,bl:[],q:0,st:{land:0,wood:0,stone:0,up:0,sunk:0,chest:[],boss:0},x:28,z:-112,h:.3,hp:100,php:100,day:.16,inv:freshInv(),sel:0,sat:100,isl:isWish});
@@ -567,10 +603,10 @@ const save=()=>{if(!P||mode==='menu'||NET.cl)return S;Object.assign(S,{x:P.x,z:P
 
 /* ---------- Anzeige ---------- */
 let tt=0;const toast=(m,s=2.4)=>{$('toast').textContent=m;tt=s};
-const gain=(r,n,q)=>{S.res[r]+=n;if(S.st[r]!==undefined)bump(r,n);if(!q)toast(`+${n} ${RN[r]}`,1.1);hudRes()};
-const hudRes=()=>{drawBar();$('res').innerHTML=Object.keys(RN).map(k=>`<span><b>${floor(S.res[k])}</b> ${RN[k]}</span>`).join('')+`<span><b>${S.crew}/${capC()}</b> Mannschaft</span>`};
-function hudQ(){let q=Q[S.q],[a,b]=q[2]();while(!NET.cl&&S.q<Q.length-1&&a>=b){S.q++;tone(523,659,784);toast(S.q===Q.length-1?'Die Nebelkrähe ist versenkt. Das Meer gehört dir!':'Auftrag erfüllt',3);gain('gold',15,1);q=Q[S.q];[a,b]=q[2]()}
- $('qt').textContent=q[0]+(b>1?` (${a}/${b})`:'');$('qd').textContent=q[1]}
+const gain=(r,n,q)=>{S.res[r]+=n;if(S.st[r]!==undefined)bump(r,n);if(!q)toast(`+${n} ${txk(RN[r])}`,1.1);hudRes()};
+const hudRes=()=>{drawBar();$('res').innerHTML=Object.keys(RN).map(k=>`<span><b>${floor(S.res[k])}</b> ${txk(RN[k])}</span>`).join('')+`<span><b>${S.crew}/${capC()}</b> ${txt`Mannschaft`}</span>`};
+function hudQ(){let q=Q[S.q],[a,b]=q[2]();while(!NET.cl&&S.q<Q.length-1&&a>=b){S.q++;tone(523,659,784);toast(S.q===Q.length-1?txt`Die Nebelkrähe ist versenkt. Das Meer gehört dir!`:txt`Auftrag erfüllt`,3);gain('gold',15,1);q=Q[S.q];[a,b]=q[2]()}
+ $('qt').textContent=txk(q[0])+(b>1?` (${a}/${b})`:'');$('qd').textContent=txk(q[1])}
 const mx=$('map').getContext('2d');let bigM=false;const flipMap=()=>{bigM=!bigM;$('map').width=$('map').height=bigM?816:272;$('map').classList.toggle('big',bigM);drawMap()};$('map').onclick=flipMap;
 function drawMap(){const p=pos(),R=136,o0=bigM?{x:0,z:0}:p,k=bigM?112/WORLD:.36,X=o=>R-(o.x-o0.x)*k,Y=o=>R-(o.z-o0.z)*k;mx.setTransform(bigM?3:1,0,0,bigM?3:1,0,0);mx.clearRect(0,0,272,272);mx.save();mx.beginPath();mx.arc(R,R,118,0,7);mx.fillStyle='#167f8b';mx.fill();mx.clip();
  for(const i of IS){mx.beginPath();for(let a=0;a<6.3;a+=.2){const d=i.r*(1+.16*sin(3*a+i.s)+.08*sin(5*a+2*i.s)),q={x:i.x+cos(a)*d,z:i.z+sin(a)*d};mx.lineTo(X(q),Y(q))}mx.fillStyle=i===HOME?'#8fdc84':'#f7dfa6';mx.fill()}
@@ -591,25 +627,25 @@ function drawMap(){const p=pos(),R=136,o0=bigM?{x:0,z:0}:p,k=bigM?112/WORLD:.36,
 const refund=t=>Object.fromEntries(Object.entries(COST[t]).map(([k,v])=>{const h=Math.ceil(v/2);return[k,h+floor(rnd(v-h+1))]}));
 const BRAD={fire:3.2,yard:7.5,tower:4.8},DEMO=2.2;let demoT=0;
 const demoB=()=>{if(!foot||foot.sw||foot.up||!holds('hammer'))return null;let b=null,m=99;for(const q of blds){const d=dist(q);if(d<BRAD[q.t]&&d<m&&abs(wrap(atan2(q.x-foot.x,q.z-foot.z)-foot.h))<1.2){m=d;b=q}}return b};
-function razeB(b,who){const i=blds.indexOf(b);if(i<0)return;const y=b.g.position.y;puff(b.x,y+1.5,b.z,22,['#a9764a','#d8c79a','#8f8a92'],{v:4,up:4,s:.5,l:1.1});noise(500,90,.45,.3*vol(b));rm(b);blds.splice(i,1);NET.slow=0;const a=refund(b.t),t=BN[b.t]+' abgerissen, zurück: ';if(who){tx(who.c,{t:'grant',a,m:t});toast(who.name+' hat abgerissen: '+BN[b.t])}else grant(a,t);save()}
+function razeB(b,who){const i=blds.indexOf(b);if(i<0)return;const y=b.g.position.y;puff(b.x,y+1.5,b.z,22,['#a9764a','#d8c79a','#8f8a92'],{v:4,up:4,s:.5,l:1.1});noise(500,90,.45,.3*vol(b));rm(b);blds.splice(i,1);NET.slow=0;const a=refund(b.t),t=txm`${BN[b.t]} abgerissen, zurück: `;if(who){tx(who.c,{t:'grant',a,m:t});toast(txt`${who.name} hat abgerissen: ${BN[b.t]}`)}else grant(a,t);save()}
 function stepDemo(dt){const b=demoB(),on=b&&(mouse.right||held.has('Demo'));if(!on){demoT=0;return b}const o=demoT;demoT+=dt;swing=max(swing,.01);if(floor(o/.45)!==floor(demoT/.45)||!o){swing=1;noise(1500,250,.1,.25);puff(b.x+rnd(-1,1),b.g.position.y+1.2,b.z+rnd(-1,1),3,'#a9764a',{s:.22})}
  if(demoT>=DEMO){demoT=-1;mouse.right=false;held.delete('Demo');wear(S.sel,5);if(NET.cl)NET.up({t:'raze',b:[b.t,r2(b.x),r2(b.z)]});else razeB(b)}return b}
 const BN={fire:'Lagerfeuer',yard:'Werft',tower:'Wachturm'},COST={fire:{wood:6,stone:4},yard:{wood:20,stone:10},tower:{wood:26,stone:22,cloth:3}},UP={hull:['Rumpf','60 mehr Rumpfpunkte',l=>({wood:18+l*16,stone:10+l*10,gold:l*20})],sail:['Takelage','schneller, neuer Mast',l=>({wood:12+l*12,cloth:4+l*4,gold:l*20})],gun:['Kanonen','zwei Rohre mehr je Seite',l=>({wood:8+l*8,stone:18+l*12,gold:10+l*25})],crew:['Kojen','Platz für drei Matrosen mehr',l=>({wood:14+l*10,cloth:4+l*3,gold:12+l*20})]};
-const can=c=>Object.keys(c).every(k=>S.res[k]>=c[k]),pay=c=>{for(const k in c)S.res[k]-=c[k];hudRes()},ct=c=>Object.keys(c).filter(k=>c[k]).map(k=>`${c[k]} ${RN[k]||IT[k]?.n||(c[k]>1?'Matrosen':'Matrose')}`).join(', ');
+const can=c=>Object.keys(c).every(k=>S.res[k]>=c[k]),pay=c=>{for(const k in c)S.res[k]-=c[k];hudRes()},ct=c=>Object.keys(c).filter(k=>c[k]).map(k=>txt`${c[k]} ${RN[k]||IT[k]?.n||(c[k]>1?txt`Matrosen`:txt`Matrose`)}`).join(', ');
 function openP(){if(mode==='menu')return;$('panel').hidden=false;if(locked())document.exitPointerLock();held.clear();mouse.hold=mouse.right=false;renderP();$('close').focus()}
 const repW=()=>({wood:nearY()?3:9});
-function renderP(){const yard=nearY(),it=(id,n,d,c,ok,why)=>`<div class="it"><div><b>${n}</b><small>${d}</small><small><em>${why||ct(c)}</em></small></div><button data-a="${id}" ${ok&&can(c)?'':'disabled'}>${id==='rep'?'Flicken':id==='hire'?'Anheuern':id[0]==='u'?'Ausbauen':'Bauen'}</button></div>`;
- const dry=foot&&!foot.sw&&!foot.up,hm=own('hammer')>=0,w=!dry?'Dafür musst du an Land sein':hm?'':'Dafür brauchst du einen Hammer (Inventar)';
- $('items').innerHTML='<h3>Auf der Insel</h3>'+it('bfire','Lagerfeuer','Kochen heilt dich ganz',COST.fire,dry&&hm,w)+it('byard','Werft','Nötig für Ausbauten am Schiff',COST.yard,dry&&hm,w)+it('btower','Wachturm','Beschießt Räuber in der Nähe',COST.tower,dry&&hm,w)
- +'<h3>Am Schiff</h3>'+it('rep','Rumpf flicken',`${Math.ceil(P.hp)} von ${P.max} Punkten, je Einsatz 30 mehr. ${yard?'Werftpreis':'Ohne Werft teuer, an einer Werft nur 3 Holz'}`,repW(),P.hp<P.max,P.hp<P.max?'':'Nichts zu flicken')+it('hire','Matrose anheuern',`${S.crew} von ${capC()} an Bord. Mehr Leute laden schneller nach und helfen beim Entern, essen aber mehr`,{gold:10},yard&&S.crew<capC(),S.crew>=capC()?'Alle Kojen belegt':yard?'':'10 Gold. Werft muss in der Nähe sein')
- +Object.keys(UP).map(k=>{const l=S.up[k],[n,d,f]=UP[k];return it('u'+k,`${n}, Stufe ${l} von 3`,d,f(l),yard&&l<3,l>2?'Voll ausgebaut':yard?'':ct(f(l))+'. Werft muss in der Nähe sein')}).join('')}
+function renderP(){const yard=nearY(),it=(id,n,d,c,ok,why)=>`<div class="it"><div><b>${n}</b><small>${d}</small><small><em>${why||ct(c)}</em></small></div><button data-a="${id}" ${ok&&can(c)?'':'disabled'}>${id==='rep'?txt`Flicken`:id==='hire'?txt`Anheuern`:id[0]==='u'?txt`Ausbauen`:txt`Bauen`}</button></div>`;
+ const dry=foot&&!foot.sw&&!foot.up,hm=own('hammer')>=0,w=!dry?txt`Dafür musst du an Land sein`:hm?'':txt`Dafür brauchst du einen Hammer (Inventar)`;
+ $('items').innerHTML='<h3>'+txt`Auf der Insel`+'</h3>'+it('bfire',txt`Lagerfeuer`,txt`Kochen heilt dich ganz`,COST.fire,dry&&hm,w)+it('byard',txt`Werft`,txt`Nötig für Ausbauten am Schiff`,COST.yard,dry&&hm,w)+it('btower',txt`Wachturm`,txt`Beschießt Räuber in der Nähe`,COST.tower,dry&&hm,w)
+ +'<h3>'+txt`Am Schiff`+'</h3>'+it('rep',txt`Rumpf flicken`,txt`${Math.ceil(P.hp)} von ${P.max} Punkten, je Einsatz 30 mehr. ${yard?txt`Werftpreis`:txt`Ohne Werft teuer, an einer Werft nur 3 Holz`}`,repW(),P.hp<P.max,P.hp<P.max?'':txt`Nichts zu flicken`)+it('hire',txt`Matrose anheuern`,txt`${S.crew} von ${capC()} an Bord. Mehr Leute laden schneller nach und helfen beim Entern, essen aber mehr`,{gold:10},yard&&S.crew<capC(),S.crew>=capC()?txt`Alle Kojen belegt`:yard?'':txt`10 Gold. Werft muss in der Nähe sein`)
+ +Object.keys(UP).map(k=>{const l=S.up[k],[n,d,f]=UP[k];return it('u'+k,txt`${n}, Stufe ${l} von 3`,txk(d),f(l),yard&&l<3,l>2?txt`Voll ausgebaut`:yard?'':txt`${ct(f(l))}. Werft muss in der Nähe sein`)}).join('')}
 $('items').onclick=e=>{const a=e.target.dataset?.a;if(!a)return;
  if(a==='hire'){pay({gold:10});S.crew=min(capC(),S.crew+1);hudRes();tone(392,494)}
  else if(a==='rep'){pay(repW());P.hp=min(P.max,P.hp+30);noise(1800,300,.2,.3)}
- else if(a[0]==='u'){const k=a.slice(1);pay(UP[k][2](S.up[k]));S.up[k]++;bump('up',1);const o=P.max;refit();P.hp+=P.max-o;tone(392,523,659);toast(UP[k][0]+' verbessert')}
+ else if(a[0]==='u'){const k=a.slice(1);pay(UP[k][2](S.up[k]));S.up[k]++;bump('up',1);const o=P.max;refit();P.hp+=P.max-o;tone(392,523,659);toast(txt`${UP[k][0]} verbessert`)}
  else{const t=a.slice(1),f=foot.h,b={t,x:foot.x+sin(f)*(t==='yard'?7:4),z:foot.z+cos(f)*(t==='yard'?7:4),r:f+PI},r=t==='yard'?6:3.5;
-  if(land(b.x,b.z)<1||blds.some(q=>hypot(q.x-b.x,q.z-b.z)<r+3)||nodes.some(n=>n.dead<=0&&hypot(n.x-b.x,n.z-b.z)<r-.5)){toast('Hier ist kein Platz. Such eine freie Stelle.');closeP();return}
-  pay(COST[t]);wear(own('hammer'),10);if(NET.cl)NET.up({t:'bld',b});else addB(b);puff(b.x,land(b.x,b.z)+1,b.z,18,['#f7dfa6','#fff1d6'],{v:5,s:.7});noise(900,200,.4,.5);toast(BN[t]+' gebaut');save();closeP();return}
+  if(land(b.x,b.z)<1||blds.some(q=>hypot(q.x-b.x,q.z-b.z)<r+3)||nodes.some(n=>n.dead<=0&&hypot(n.x-b.x,n.z-b.z)<r-.5)){toast(txt`Hier ist kein Platz. Such eine freie Stelle.`);closeP();return}
+  pay(COST[t]);wear(own('hammer'),10);if(NET.cl)NET.up({t:'bld',b});else addB(b);puff(b.x,land(b.x,b.z)+1,b.z,18,['#f7dfa6','#fff1d6'],{v:5,s:.7});noise(900,200,.4,.5);toast(txt`${BN[t]} gebaut`);save();closeP();return}
  save();renderP()};
 const closeP=()=>{$('panel').hidden=true;grab()};$('close').onclick=closeP;
 
@@ -619,52 +655,52 @@ const shut=()=>{DL.forEach(i=>$(i).hidden=true);$('hud').inert=$('start').inert=
 const show=i=>{back=document.activeElement;DL.forEach(k=>$(k).hidden=k!==i);$('hud').inert=$('start').inert=true;held.clear();mouse.hold=mouse.right=false;if(locked())document.exitPointerLock();$(i).querySelector('[data-x]').focus()};
 document.querySelectorAll('.dlg').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))shut()}));
 const showH=()=>{show('help');$('isn').value=isWish;$('iso').value=isWish};$('hbtn').onclick=$('shelp').onclick=showH;$('isn').oninput=()=>$('iso').value=$('isn').value;
-$('isb').onclick=()=>{const n=clamp(Math.round(+$('isn').value)||14,IMIN,IMAX);isWish=n;$('isn').value=$('iso').value=n;try{localStorage.setItem('salzwind-inseln',n)}catch(e){}const m=t=>$('ism').textContent=t;if(NET.on){m('Gemerkt für das nächste Spiel. Während einer Koop-Runde bleibt die Welt gleich.');return}
- if(n<=S.isl&&(had||mode==='play')){m(n===S.isl?`Deine Welt hat ${n} Inseln.`:`Gemerkt: Das nächste neue Spiel hat ${n} Inseln. Deine jetzige Welt behält ${S.isl}.`);return}save();S.isl=n;reset();if(mode==='play')save();m(`Deine Welt hat jetzt ${n} Inseln.`+(mode==='play'?' Du stehst wieder an Bord.':''))};$('vbtn').onclick=$('ssaves').onclick=()=>openS();
+$('isb').onclick=()=>{const n=clamp(Math.round(+$('isn').value)||14,IMIN,IMAX);isWish=n;$('isn').value=$('iso').value=n;try{localStorage.setItem('salzwind-inseln',n)}catch(e){}const m=t=>$('ism').textContent=t;if(NET.on){m(txt`Gemerkt für das nächste Spiel. Während einer Koop-Runde bleibt die Welt gleich.`);return}
+ if(n<=S.isl&&(had||mode==='play')){m(n===S.isl?txt`Deine Welt hat ${n} Inseln.`:txt`Gemerkt: Das nächste neue Spiel hat ${n} Inseln. Deine jetzige Welt behält ${S.isl}.`);return}save();S.isl=n;reset();if(mode==='play')save();m(txt`Deine Welt hat jetzt ${n} Inseln.`+(mode==='play'?txt` Du stehst wieder an Bord.`:''))};$('vbtn').onclick=$('ssaves').onclick=()=>openS();
 let strip=false,sk='';try{strip=localStorage.getItem('salzwind-leiste')==='1'}catch(e){}
-const KS=[[['W','S'],'Segel'],[['A','D'],'Ruder'],[['Strg'],'+ A, D: Segel drehen'],[['C'],'Segel automatisch'],[['F'],'Flicken'],[['G'],'Essen'],[['Q','E'],'Breitseite'],[['Leertaste'],'Auto-Breitseite']],KF=[[['W','A','S','D'],'Laufen'],[['Umschalt'],'Rennen'],[['Leertaste'],'Springen'],[['G'],'Essen'],[['1','0'],'Werkzeug'],[['Maus halten'],'Benutzen']],KA=[[['M'],'Karte'],[['Tab'],'Inventar'],[['B'],'Bauen'],[['H'],'Hilfe'],[['P'],'Spielstände'],[['T'],'Leiste ausblenden']];
-const drawStrip=()=>{const k=strip+'|'+!!foot;if(k===sk)return;sk=k;$('strip').hidden=!strip;$('stg').textContent='Tastenleiste: '+(strip?'an':'aus');$('stg').setAttribute('aria-pressed',strip);$('strip').innerHTML=[...(foot?KF:KS),...KA].map(([a,t])=>`<div>${a.map(x=>`<kbd>${x}</kbd>`).join(' ')} ${t}</div>`).join('')};
+const KS=[[['W','S'],'Segel'],[['A','D'],'Ruder'],[['Strg','A','D'],'Segel drehen'],[['C'],'Segel automatisch'],[['F'],'Flicken'],[['G'],'Essen'],[['Q','E'],'Breitseite'],[['Leertaste'],'Auto-Breitseite']],KF=[[['W','A','S','D'],'Laufen'],[['Umschalt'],'Rennen'],[['Leertaste'],'Springen'],[['G'],'Essen'],[['1','0'],'Werkzeug'],[['Maus halten'],'Benutzen']],KA=[[['M'],'Karte'],[['Tab'],'Inventar'],[['B'],'Bauen'],[['H'],'Hilfe'],[['P'],'Spielstände'],[['T'],'Leiste ausblenden']];
+const drawStrip=()=>{const k=strip+'|'+!!foot;if(k===sk)return;sk=k;$('strip').hidden=!strip;$('stg').textContent=strip?txt`Tastenleiste: an`:txt`Tastenleiste: aus`;$('stg').setAttribute('aria-pressed',strip);$('strip').innerHTML=[...(foot?KF:KS),...KA].map(([a,t])=>`<div>${a.map(x=>`<kbd>${kb(txk(x))}</kbd>`).join(' ')} ${txk(t)}</div>`).join('')};
 const flipStrip=()=>{strip=!strip;try{localStorage.setItem('salzwind-leiste',strip?'1':'0')}catch(e){}drawStrip()};$('stg').onclick=flipStrip;
 const SK='salzwind-staende';let memS=[],stOK=true;try{localStorage.setItem('salzwind-probe','1');stOK=localStorage.getItem('salzwind-probe')==='1';localStorage.removeItem('salzwind-probe')}catch(e){stOK=false}
 const okS=a=>Array.isArray(a)?a.filter(x=>x&&x.s&&x.s.res):[];
 const readS=()=>{if(!stOK)return okS(memS);try{return okS(JSON.parse(localStorage.getItem(SK)||'[]'))}catch(e){return okS(memS)}},writeS=a=>{memS=a;if(!stOK)return false;try{const t=JSON.stringify(a);localStorage.setItem(SK,t);return localStorage.getItem(SK)===t}catch(e){stOK=false;return false}};
 // Vor jedem Laden wird das laufende Spiel gesichert, deshalb genügt ein Klick
-const loadNow=(d,n)=>{if(!d?.res||typeof d.res!=='object'){say('Dieser Spielstand ist beschädigt.');return}if(mode==='play'){const l=readS().filter(x=>x.id!=='vorher');l.push({id:'vorher',n:'Automatisch vor dem Laden',t:Date.now(),s:snap()});writeS(l)}try{if(!start(d,'Geladen: '+n))say('Dieser Spielstand ist beschädigt.')}catch(e){console.error(e);say('Beim Laden ist ein Fehler aufgetreten: '+e.message)}};
-const say=m=>{$('smsg').textContent=m},snap=()=>JSON.parse(JSON.stringify(save())),when=t=>new Date(t).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'});
-const nameNow=()=>P?`${near(P.x,P.z).i.n}, Auftrag ${S.q+1}`:'Spielstand';
+const loadNow=(d,n)=>{if(!d?.res||typeof d.res!=='object'){say(txt`Dieser Spielstand ist beschädigt.`);return}if(mode==='play'){const l=readS().filter(x=>x.id!=='vorher');l.push({id:'vorher',n:txt`Automatisch vor dem Laden`,t:Date.now(),s:snap()});writeS(l)}try{if(!start(d,txt`Geladen: `+n))say(txt`Dieser Spielstand ist beschädigt.`)}catch(e){console.error(e);say(txt`Beim Laden ist ein Fehler aufgetreten: `+e.message)}};
+const say=m=>{$('smsg').textContent=m},snap=()=>JSON.parse(JSON.stringify(save())),when=t=>new Date(t).toLocaleString(LOC[lang],{dateStyle:'medium',timeStyle:'short'});
+const nameNow=()=>P?txt`${near(P.x,P.z).i.n}, Auftrag ${S.q+1}`:txt`Spielstand`;
 // Zweiter Klick bestätigt, damit nichts versehentlich verloren geht
 const sure=(b,q,f)=>{if(b.dataset.s){f();return}const t=b.textContent;b.dataset.s=1;b.textContent=q;b.classList.add('sure');setTimeout(()=>{delete b.dataset.s;b.textContent=t;b.classList.remove('sure')},3500)};
 function start(d,m){if(!load(d))return false;reset();grass.at[0]=1e9;shut();begin();first=true;save();toast(m,2.6);return true}
-function openS(){if(NET.cl){toast('Als Gast speichert der Gastgeber die Welt.',3);return}show('saves');say('');const m=mode==='menu';$('sform').hidden=m;$('snew').hidden=m;$('fsave').hidden=m||!DLS;$('sname').value=nameNow();listS();if(!stOK)say('Achtung: Dieser Browser erlaubt hier kein dauerhaftes Speichern. Sichere Spielstände als Datei.')}
-function listS(){const L=$('slist'),a=readS().sort((x,y)=>y.t-x.t);L.textContent='';if(!a.length){const p=document.createElement('p');p.textContent=mode==='menu'?'Hier sind noch keine Spielstände. Speichern kannst du im Spiel. Hast du woanders gespeichert, sichere den Stand dort als Datei und öffne ihn hier.':'Noch keine Spielstände. Gib oben einen Namen ein und speichere.';L.append(p);return}
+function openS(){if(NET.cl){toast(txt`Als Gast speichert der Gastgeber die Welt.`,3);return}show('saves');say('');const m=mode==='menu';$('sform').hidden=m;$('snew').hidden=m;$('fsave').hidden=m||!DLS;$('sname').value=nameNow();listS();if(!stOK)say(txt`Achtung: Dieser Browser erlaubt hier kein dauerhaftes Speichern. Sichere Spielstände als Datei.`)}
+function listS(){const L=$('slist'),a=readS().sort((x,y)=>y.t-x.t);L.textContent='';if(!a.length){const p=document.createElement('p');p.textContent=mode==='menu'?txt`Hier sind noch keine Spielstände. Speichern kannst du im Spiel. Hast du woanders gespeichert, sichere den Stand dort als Datei und öffne ihn hier.`:txt`Noch keine Spielstände. Gib oben einen Namen ein und speichere.`;L.append(p);return}
  for(const e of a){const d=document.createElement('div'),i=document.createElement('div'),b=document.createElement('b'),z=document.createElement('small'),w=document.createElement('div');d.className='sv';w.className='row';b.textContent=String(e.n).slice(0,40);
-  z.textContent=`${when(+e.t||0)}. Auftrag ${clamp(+e.s.q||0,0,Q.length-1)+1} von ${Q.length}, ${floor(+e.s.res.gold||0)} Gold`;i.append(b,z);
+  z.textContent=txt`${when(+e.t||0)}. Auftrag ${clamp(+e.s.q||0,0,Q.length-1)+1} von ${Q.length}, ${floor(+e.s.res.gold||0)} Gold`;i.append(b,z);
   const bt=(t,f)=>{const q=document.createElement('button');q.textContent=t;q.setAttribute('aria-label',t+': '+b.textContent);q.onclick=()=>f(q);w.append(q)};
-  bt('Laden',()=>loadNow(e.s,b.textContent));
-  if(mode!=='menu')bt('Überschreiben',q=>sure(q,'Wirklich überschreiben?',()=>{const l=readS(),k=l.find(x=>x.id===e.id);if(!k)return listS();k.s=snap();k.t=Date.now();say(writeS(l)?'Gespeichert: '+k.n:FAIL);listS()}));
-  bt('Löschen',q=>sure(q,'Wirklich löschen?',()=>{writeS(readS().filter(x=>x.id!==e.id));say('Gelöscht: '+b.textContent);listS()}));d.append(i,w);L.append(d)}}
-const FAIL='Nur bis zum Schließen gemerkt: Dieser Browser erlaubt hier kein dauerhaftes Speichern. Sichere den Spielstand als Datei.';
-$('sform').onsubmit=e=>{e.preventDefault();const n=$('sname').value.trim()||nameNow(),l=readS();if(l.length>=20){say('Es sind schon 20 Spielstände. Lösche oder überschreibe einen.');return}l.push({id:Date.now().toString(36)+floor(rnd(1e6)).toString(36),n,t:Date.now(),s:snap()});say(writeS(l)?'Gespeichert: '+n:FAIL);listS()};
-$('snew').onclick=e=>sure(e.target,'Aktuelles Spiel verlassen?',()=>start(blank(),'Neues Spiel'));
+  bt(txt`Laden`,()=>loadNow(e.s,b.textContent));
+  if(mode!=='menu')bt(txt`Überschreiben`,q=>sure(q,txt`Wirklich überschreiben?`,()=>{const l=readS(),k=l.find(x=>x.id===e.id);if(!k)return listS();k.s=snap();k.t=Date.now();say(writeS(l)?txt`Gespeichert: `+k.n:FAIL());listS()}));
+  bt(txt`Löschen`,q=>sure(q,txt`Wirklich löschen?`,()=>{writeS(readS().filter(x=>x.id!==e.id));say(txt`Gelöscht: `+b.textContent);listS()}));d.append(i,w);L.append(d)}}
+const FAIL=()=>txt`Nur bis zum Schließen gemerkt: Dieser Browser erlaubt hier kein dauerhaftes Speichern. Sichere den Spielstand als Datei.`;
+$('sform').onsubmit=e=>{e.preventDefault();const n=$('sname').value.trim()||nameNow(),l=readS();if(l.length>=20){say(txt`Es sind schon 20 Spielstände. Lösche oder überschreibe einen.`);return}l.push({id:Date.now().toString(36)+floor(rnd(1e6)).toString(36),n,t:Date.now(),s:snap()});say(writeS(l)?txt`Gespeichert: `+n:FAIL());listS()};
+$('snew').onclick=e=>sure(e.target,txt`Aktuelles Spiel verlassen?`,()=>start(blank(),txt`Neues Spiel`));
 let DLS=window.claude?.use?null:{save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}};window.claude?.use?.('downloads')?.then?.(d=>{DLS=d;if(!$('saves').hidden)$('fsave').hidden=mode==='menu'||!d},()=>{});
-$('fsave').onclick=async()=>{const n=$('sname').value.trim()||nameNow(),d=new Date,p=v=>String(v).padStart(2,'0');try{await DLS.save({filename:`salzige-winde-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.json`,data:JSON.stringify({spiel:'salzwind',v:1,n,t:Date.now(),s:snap()},null,1)});say('Datei gesichert.')}catch(e){say('Die Datei wurde nicht gesichert.')}};
+$('fsave').onclick=async()=>{const n=$('sname').value.trim()||nameNow(),d=new Date,p=v=>String(v).padStart(2,'0');try{await DLS.save({filename:`salzige-winde-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.json`,data:JSON.stringify({spiel:'salzwind',v:1,n,t:Date.now(),s:snap()},null,1)});say(txt`Datei gesichert.`)}catch(e){say(txt`Die Datei wurde nicht gesichert.`)}};
 $('fopen').onclick=()=>$('ffile').click();
-$('ffile').onchange=async()=>{const f=$('ffile').files[0];$('ffile').value='';if(!f)return;try{if(f.size>3e5)throw 0;const d=JSON.parse(await f.text());if(d?.spiel!=='salzwind'||!d.s?.res)throw 0;const n=String(d.n||'Aus Datei').slice(0,40),l=readS();if(l.length<20&&!l.some(x=>x.n===n&&x.t===+d.t)){l.push({id:Date.now().toString(36)+'f',n,t:+d.t||Date.now(),s:d.s});writeS(l)}loadNow(d.s,n)}catch(e){say('Das ist keine gültige Spielstand-Datei.')}};
+$('ffile').onchange=async()=>{const f=$('ffile').files[0];$('ffile').value='';if(!f)return;try{if(f.size>3e5)throw 0;const d=JSON.parse(await f.text());if(d?.spiel!=='salzwind'||!d.s?.res)throw 0;const n=String(d.n||txt`Aus Datei`).slice(0,40),l=readS();if(l.length<20&&!l.some(x=>x.n===n&&x.t===+d.t)){l.push({id:Date.now().toString(36)+'f',n,t:+d.t||Date.now(),s:d.s});writeS(l)}loadNow(d.s,n)}catch(e){say(txt`Das ist keine gültige Spielstand-Datei.`)}};
 $('bbtn').onclick=()=>{openP();$('bbtn').blur()};
-$('snd').onclick=()=>{snd=!snd;$('snd').textContent=snd?'Ton an':'Ton aus';$('snd').setAttribute('aria-pressed',snd);if(AC)snd?AC.resume():AC.suspend();};
+$('snd').onclick=()=>{snd=!snd;$('snd').textContent=snd?txt`Ton an`:txt`Ton aus`;$('snd').setAttribute('aria-pressed',snd);if(AC)snd?AC.resume():AC.suspend();};
 
 /* ---------- Eingabe ---------- */
 const held=new Set,stick={x:0,y:0};let once=new Set;
 const down=k=>{if(!held.has(k))once.add(k);held.add(k)};
 addEventListener('keydown',e=>{const play=mode==='play'&&!open();if(/^Control/.test(e.code)&&play){held.add('Ctrl');return}if(e.metaKey||e.altKey||e.ctrlKey&&!(play&&/^(Key[ADEQS]|Arrow(Left|Right|Down))$/.test(e.code)))return;const pn=open();if(e.code==='Escape'){if(pn)shut();return}if(/INPUT/.test(e.target.tagName||''))return;
  const dk={KeyH:'help',KeyP:'saves',KeyK:canCoop?'coop':0}[e.code];if(dk&&!e.repeat&&!$('play').disabled){e.preventDefault();pn===dk?shut():dk==='saves'?openS():dk==='coop'?openC():showH();return}if(mode==='menu')return;if(e.code==='Tab'&&(!pn||pn==='inv')&&!e.shiftKey){e.preventDefault();if(!e.repeat)pn?shut():openI();return}if(!pn&&/^Digit\d$/.test(e.code)){e.preventDefault();if(!e.repeat)pickS((+e.code[5]+9)%10);return}if(e.code==='KeyT'&&!e.repeat){flipStrip();return}if(e.code==='KeyB'&&!e.repeat){pn==='panel'?closeP():pn||openP();return}if(pn)return;
- const c={ArrowUp:'KeyW',ArrowDown:'KeyS',ArrowLeft:'KeyA',ArrowRight:'KeyD',KeyF:'Fix',KeyZ:'TrimL',KeyX:'TrimR',ShiftLeft:'Run',ShiftRight:'Run'}[e.code]||e.code;if(c==='Run'){held.add('Run');return}if(c==='KeyG'){if(!e.repeat)snack();return}if(c==='KeyM'){if(!e.repeat)flipMap();return}if(c==='KeyC'){if(!foot&&!e.repeat&&!tAuto){tAuto=true;toast('Mannschaft stellt die Segel',1.8)}return}if(/^Key[WASDQE]$|^Space$|^Fix$|^Trim[LR]$/.test(c)){e.preventDefault();down(c)}});
+ const c={ArrowUp:'KeyW',ArrowDown:'KeyS',ArrowLeft:'KeyA',ArrowRight:'KeyD',KeyF:'Fix',KeyZ:'TrimL',KeyX:'TrimR',ShiftLeft:'Run',ShiftRight:'Run'}[e.code]||e.code;if(c==='Run'){held.add('Run');return}if(c==='KeyG'){if(!e.repeat)snack();return}if(/^m$/i.test(e.key)||e.key==='Process'&&c==='KeyM'){if(!e.repeat)flipMap();return}if(c==='KeyC'){if(!foot&&!e.repeat&&!tAuto){tAuto=true;toast(txt`Mannschaft stellt die Segel`,1.8)}return}if(/^Key[WASDQE]$|^Space$|^Fix$|^Trim[LR]$/.test(c)){e.preventDefault();down(c)}});
 addEventListener('keyup',e=>held.delete({ArrowUp:'KeyW',ArrowDown:'KeyS',ArrowLeft:'KeyA',ArrowRight:'KeyD',KeyF:'Fix',KeyZ:'TrimL',KeyX:'TrimR',ControlLeft:'Ctrl',ControlRight:'Ctrl',ShiftLeft:'Run',ShiftRight:'Run'}[e.code]||e.code));addEventListener('beforeunload',e=>{if(mode==='play'&&held.has('Ctrl')){save();e.preventDefault();e.returnValue=''}});addEventListener('blur',()=>{held.clear();mouse.hold=mouse.right=false});
 // Linke Maustaste: klicken oder halten = handeln, ziehen = umsehen
 let drag=null;const mouse={hold:false,used:false,right:false},cv=$('c');let lockOK=!!cv.requestPointerLock&&!matchMedia('(pointer:coarse)').matches,lockE=0;const locked=()=>document.pointerLockElement===cv;
 const grab=()=>{if(!lockOK||locked()||mode!=='play'||open())return;try{const p=cv.requestPointerLock();p?.catch?.(()=>{})}catch(e){lockOK=false}};
 document.addEventListener('pointerlockerror',()=>{if(++lockE>1)lockOK=false});
-document.addEventListener('pointerlockchange',()=>{if(locked()){lockE=0;return}drag=null;mouse.hold=mouse.right=false;if(mode==='play'&&!open())toast('Klick ins Spiel, um weiterzusteuern',3)});cv.oncontextmenu=e=>e.preventDefault();cv.onpointerdown=e=>{if(e.pointerType==='mouse'&&lockOK&&!locked()&&mode==='play'){grab();return}drag={id:e.pointerId,x:e.clientX,y:e.clientY,m:0,b:e.button,mouse:e.pointerType!=='touch'};if(drag.mouse&&e.button===0&&mode==='play'){mouse.hold=true;mouse.used=false}if(drag.mouse&&e.button===2&&mode==='play')mouse.right=true;try{cv.setPointerCapture(e.pointerId)}catch(q){}};
+document.addEventListener('pointerlockchange',()=>{if(locked()){lockE=0;return}drag=null;mouse.hold=mouse.right=false;if(mode==='play'&&!open())toast(txt`Klick ins Spiel, um weiterzusteuern`,3)});cv.oncontextmenu=e=>e.preventDefault();cv.onpointerdown=e=>{if(e.pointerType==='mouse'&&lockOK&&!locked()&&mode==='play'){grab();return}drag={id:e.pointerId,x:e.clientX,y:e.clientY,m:0,b:e.button,mouse:e.pointerType!=='touch'};if(drag.mouse&&e.button===0&&mode==='play'){mouse.hold=true;mouse.used=false}if(drag.mouse&&e.button===2&&mode==='play')mouse.right=true;try{cv.setPointerCapture(e.pointerId)}catch(q){}};
 cv.onpointermove=e=>{if(locked()){cy-=clamp(e.movementX,-150,150)*.0028;cp=clamp(cp+clamp(e.movementY,-150,150)*.0022,.06,1.25);return}if(!drag||drag.id!==e.pointerId)return;drag.m+=abs(e.clientX-drag.x)+abs(e.clientY-drag.y);cy-=(e.clientX-drag.x)*.006;cp=clamp(cp+(e.clientY-drag.y)*.004,.06,1.25);drag.x=e.clientX;drag.y=e.clientY};cv.onpointerup=()=>{if(drag&&drag.mouse&&drag.b===0&&(locked()||drag.m<7)&&!mouse.used&&mode==='play')once.add('KeyF');mouse.hold=mouse.right=false;drag=null};addEventListener('mousedown',e=>{if(e.button===2&&e.target===cv&&mode==='play'&&!open()&&(locked()||!lockOK))mouse.right=true});addEventListener('mouseup',e=>{if(e.button===2)mouse.right=false});cv.onpointercancel=()=>{mouse.hold=mouse.right=false;drag=null};
 cv.addEventListener('wheel',e=>{e.preventDefault();cd=clamp(cd*(1+e.deltaY*.001),6,80)},{passive:false});
 if(matchMedia('(pointer:coarse)').matches)document.body.classList.add('touch');
@@ -677,11 +713,11 @@ document.querySelectorAll('#pad button,#pad2 button').forEach(b=>{b.onpointerdow
 const effOf=h=>{const a=abs(wrap(h-wind.a));return a<1.2?mix(.88,1,a/1.2):a<2.35?mix(1,.66,(a-1.2)/1.15):mix(.66,.36,min(1,(a-2.35)/.5))};
 const TMAX=105*PI/180,AUTO=.85;let trim=0,tAuto=true,fixT=0,slack=0;
 const trimQ=(rel,t)=>clamp(cos(rel-t)*cos(t)/max(.05,cos(rel/2)**2),0,1);
-function sailTrim(dt,l,rg){const rel=wrap(wind.a-P.h);if(l!==rg){if(tAuto){tAuto=false;toast('Segel von Hand. C: Mannschaft übernimmt',2.2)}trim=clamp(trim+(l?1:-1)*dt*1.1,-TMAX,TMAX)}else if(tAuto)trim+=clamp(clamp(rel/2,-TMAX,TMAX)-trim,-dt*.9,dt*.9);P.trim=trim;const q=tAuto?AUTO:max(.22,trimQ(rel,trim));if(q<.45&&P.sail>.3){slack+=dt;if(slack>5){slack=-25;toast('Das Segel zieht kaum. Dreh es zum roten Ring oder drück C.',3.5)}}else slack=min(slack,0);return q}
+function sailTrim(dt,l,rg){const rel=wrap(wind.a-P.h);if(l!==rg){if(tAuto){tAuto=false;toast(txt`Segel von Hand. C: Mannschaft übernimmt`,2.2)}trim=clamp(trim+(l?1:-1)*dt*1.1,-TMAX,TMAX)}else if(tAuto)trim+=clamp(clamp(rel/2,-TMAX,TMAX)-trim,-dt*.9,dt*.9);P.trim=trim;const q=tAuto?AUTO:max(.22,trimQ(rel,trim));if(q<.45&&P.sail>.3){slack+=dt;if(slack>5){slack=-25;toast(txt`Das Segel zieht kaum. Dreh es zum roten Ring oder drück C.`,3.5)}}else slack=min(slack,0);return q}
 const nearY=()=>blds.some(b=>b.t==='yard'&&hypot(b.x-P.x,b.z-P.z)<150);
-function patch(dt){if(!held.has('Fix')){fixT=0;return}if(P.hp>=P.max||P.hp<=0){if(once.has('Fix'))toast('Der Rumpf ist heil',1.2);return}if(S.res.wood<1){if(once.has('Fix'))toast('Kein Holz zum Flicken',1.6);return}const yd=nearY(),c=yd?1:2;if(S.res.wood<c){if(once.has('Fix'))toast('Auf See kostet Flicken 2 Holz',1.6);return}fixT+=dt;if(fixT<(yd?.6:1))return;fixT=0;S.res.wood-=c;P.hp=min(P.max,P.hp+(yd?12:7));hudRes();noise(1800,300,.14,.3);puff(P.x+rnd(-1,1),P.g.position.y+P.H,P.z+rnd(-1,1),4,'#a9764a',{v:1.5,up:2,s:.2,l:.6});if(P.hp>=P.max)toast('Rumpf geflickt',1.6)}
+function patch(dt){if(!held.has('Fix')){fixT=0;return}if(P.hp>=P.max||P.hp<=0){if(once.has('Fix'))toast(txt`Der Rumpf ist heil`,1.2);return}if(S.res.wood<1){if(once.has('Fix'))toast(txt`Kein Holz zum Flicken`,1.6);return}const yd=nearY(),c=yd?1:2;if(S.res.wood<c){if(once.has('Fix'))toast(txt`Auf See kostet Flicken 2 Holz`,1.6);return}fixT+=dt;if(fixT<(yd?.6:1))return;fixT=0;S.res.wood-=c;P.hp=min(P.max,P.hp+(yd?12:7));hudRes();noise(1800,300,.14,.3);puff(P.x+rnd(-1,1),P.g.position.y+P.H,P.z+rnd(-1,1),4,'#a9764a',{v:1.5,up:2,s:.2,l:.6});if(P.hp>=P.max)toast(txt`Rumpf geflickt`,1.6)}
 function moveShip(s,dt,turn,eff){const tv=s.sail*eff*s.spd*wind.s;s.v+=(tv-s.v)*dt*(tv>s.v?.6:.85);s.vh+=(turn*(.28+.55*clamp(s.v/8,0,1))-s.vh)*dt*2.5;s.h+=s.vh*dt;s.x+=sin(s.h)*s.v*dt;s.z+=cos(s.h)*s.v*dt;
- const n=near(s.x,s.z);if(n.d<1.16){const dx=s.x-n.i.x,dz=s.z-n.i.z,l=hypot(dx,dz)||1,p=(1.16-n.d)*n.i.r;s.x+=dx/l*p;s.z+=dz/l*p;if(s.v>6){if(s===P){damage(P,min(9,s.v*.45));toast('Auf Grund gelaufen!')}s.v*=.3}else s.v*=1-dt}
+ const n=near(s.x,s.z);if(n.d<1.16){const dx=s.x-n.i.x,dz=s.z-n.i.z,l=hypot(dx,dz)||1,p=(1.16-n.d)*n.i.r;s.x+=dx/l*p;s.z+=dz/l*p;if(s.v>6){if(s===P){damage(P,min(9,s.v*.45));toast(txt`Auf Grund gelaufen!`)}s.v*=.3}else s.v*=1-dt}
  pose(s,dt)}
 function pose(s,dt){s.setCrew(s===P?S.crew:s.crew||0);const f=wave(s.x+sin(s.h)*s.L*.4,s.z+cos(s.h)*s.L*.4),b=wave(s.x-sin(s.h)*s.L*.4,s.z-cos(s.h)*s.L*.4),r=wave(s.x+cos(s.h)*s.W*.6,s.z-sin(s.h)*s.W*.6),l=wave(s.x-cos(s.h)*s.W*.6,s.z+sin(s.h)*s.W*.6);
  s.g.position.set(s.x,(f+b)/2-.1,s.z);s.g.rotation.set(-atan2(f-b,s.L*.8),s.h,atan2(r-l,s.W*1.2)-s.vh*.22-sin(wind.a-s.h)*.06*s.sail*wind.s,'YXZ');
@@ -703,9 +739,9 @@ function fire(s,sd,tg){const k=sd>0?'rr':'rl';if(s[k]>0)return;s[k]=s===P?rlT():
  for(let q=0;q<s.guns;q++){const o=gunZ(q,s.guns,s.L);setTimeout(()=>{if(s.hp>0)shot(s.x+sin(s.h)*o-cos(s.h)*sd*s.W*.6,s.g.position.y+s.H-.2,s.z+cos(s.h)*o+sin(s.h)*sd*s.W*.6,dx,dz,d,s.dmg,s.team,s===P?.035:.085)},q*70)}
  noise(700,50,.9,.7*vol(s));if(s===P)shake=.5}
 const aim=sd=>{let b=null,m=165;for(const f of foes){if(f.hp<=0)continue;const dx=f.x-P.x,dz=f.z-P.z,d=hypot(dx,dz);if(d<m&&(-cos(P.h)*sd*dx+sin(P.h)*sd*dz)/d>.55){m=d;b=f}}return b};
-function damage(s,n){if(s.hp<=0||mode!=='play'||s.man||NET.cl&&s!==P)return;s.hp-=n;if(s!==P&&s.crew>1&&rnd()<.2)s.crew--;if(s===P){if(S.crew>1&&s.hp>0&&rnd()<.07){S.crew--;hudRes();toast('Ein Matrose ging über Bord',2)}hurt=.6;shake=.6;if(s.hp<=0)sunk();return}
- if(s.hp<=0){s.down=1;S.st.sunk++;noise(400,40,1.6,.8*vol(s));tone(330,440,554);toast(s.boss?'Die Nebelkrähe sinkt!':'Räuber versenkt. Hol dir die Beute!',3);spawnLoot(s.x,s.z,s.boss?8:2+s.lvl,1+s.lvl);if(s.boss)S.st.boss=1;save()}}
-function sunk(){toast('Dein Schiff ist gesunken. Ein Teil der Ladung ist verloren.',4.5);puff(P.x,2,P.z,30,['#fff','#8a5a35'],{v:7,up:7,s:1});for(const k of['wood','stone','cloth','gold'])S.res[k]=floor(S.res[k]*.6);S.res.food=max(S.res.food,15);S.crew=max(2,S.crew-2);Object.assign(P,{x:28,z:-112,h:.3,v:0,sail:0,hp:P.max*.6});if(!NET.cl)foes.forEach(f=>{if(hypot(f.x-P.x,f.z-P.z)<160){f.x=f.hx;f.z=f.hz}});hudRes();save()}
+function damage(s,n){if(s.hp<=0||mode!=='play'||s.man||NET.cl&&s!==P)return;s.hp-=n;if(s!==P&&s.crew>1&&rnd()<.2)s.crew--;if(s===P){if(S.crew>1&&s.hp>0&&rnd()<.07){S.crew--;hudRes();toast(txt`Ein Matrose ging über Bord`,2)}hurt=.6;shake=.6;if(s.hp<=0)sunk();return}
+ if(s.hp<=0){s.down=1;S.st.sunk++;noise(400,40,1.6,.8*vol(s));tone(330,440,554);toast(s.boss?txt`Die Nebelkrähe sinkt!`:txt`Räuber versenkt. Hol dir die Beute!`,3);spawnLoot(s.x,s.z,s.boss?8:2+s.lvl,1+s.lvl);if(s.boss)S.st.boss=1;save()}}
+function sunk(){toast(txt`Dein Schiff ist gesunken. Ein Teil der Ladung ist verloren.`,4.5);puff(P.x,2,P.z,30,['#fff','#8a5a35'],{v:7,up:7,s:1});for(const k of['wood','stone','cloth','gold'])S.res[k]=floor(S.res[k]*.6);S.res.food=max(S.res.food,15);S.crew=max(2,S.crew-2);Object.assign(P,{x:28,z:-112,h:.3,v:0,sail:0,hp:P.max*.6});if(!NET.cl)foes.forEach(f=>{if(hypot(f.x-P.x,f.z-P.z)<160){f.x=f.hx;f.z=f.hz}});hudRes();save()}
 function sinking(f,dt){f.down+=dt;f.g.position.y-=dt*1.6;f.g.rotation.z+=dt*.22;f.g.rotation.x-=dt*.08;if(rnd()<dt*8)puff(f.x,1,f.z,1,['#fff','#5b3a40'],{v:3,up:4,s:1.1,l:1.8,g:-.4,grow:1})}
 function ai(f,dt,i){if(f.bd!=null&&f.hp>0){if(f.bd?time-f.bdT>6:!BATT.has(0))f.bd=null;f.sail=0;moveShip(f,dt,0,0);return}
  if(f.hp<=0){sinking(f,dt);
@@ -724,7 +760,7 @@ let swing=0,strikeCd=-1;
 /* Schwimmen: ab SWIM_IN Wassertiefe trägt das Wasser, unter SWIM_OUT steht die Figur wieder */
 /* Ausdauer: Rennen, Schwimmen, Axt und Spitzhacke kosten Kraft, Ausruhen bringt sie zurück */
 let stam=100,stRest=0,tired=false;
-const useSt=n=>{stam=max(0,stam-n);stRest=.6;if(!stam&&!tired){tired=true;toast(swims()?'Keine Kraft mehr! Ruh dich aus oder klettere an Bord.':'Außer Puste. Kurz verschnaufen.',2.5)}};
+const useSt=n=>{stam=max(0,stam-n);stRest=.6;if(!stam&&!tired){tired=true;toast(swims()?txt`Keine Kraft mehr! Ruh dich aus oder klettere an Bord.`:txt`Außer Puste. Kurz verschnaufen.`,2.5)}};
 function stepSt(dt){if(!foot){stam=min(100,stam+dt*40);tired=false;return}stRest-=dt;if(stRest<=0)stam=min(100,stam+dt*(foot.sw?2.2:foot.st?11:20)*(S.sat<=0?.5:1));if(tired&&stam>=25)tired=false;
  if(foot.sw&&tired&&foot.st)S.php-=dt*2}
 const JUMP=7.4,GRAV=20;let wetT=-9;const SWIM_IN=1.15,SWIM_OUT=.95,swims=()=>!!foot&&!!foot.sw;
@@ -736,28 +772,28 @@ function poseMan(m,x,z,h,ph,sw,swim,dt,jy=0,yo){const k=1-Math.exp(-dt*7),mv=ph!
  if(mv){m.l.rotation.x=sin(ph*1.6)*.42;m.r.rotation.x=-m.l.rotation.x;m.arm.rotation.x=sw?-sin(sw*PI)*2.4-1:ph*.55;m.arm2.rotation.x=ph*.55+PI;m.arm.rotation.z=.1;m.arm2.rotation.z=-.1}
  else{const s=sin(time*3);m.l.rotation.x=s*.5;m.r.rotation.x=-s*.5;m.arm.rotation.x=sw?-sin(sw*PI)*2.2-.4:-1.1+sin(time*2.4)*.25;m.arm2.rotation.x=-1.1-sin(time*2.4)*.25;m.arm.rotation.z=.75+s*.25;m.arm2.rotation.z=-.75-s*.25}
  if(mv&&rnd()<dt*7)puff(x+sin(h)*.5+rnd(-.4,.4),sf+.05,z+cos(h)*.5+rnd(-.4,.4),1,'#ffffff',{v:.7,up:1.3,s:.17,l:.5})}
-function overboard(){const s=-1,o=P.W*.5+1.7,x=P.x-cos(P.h)*o*s,z=P.z+sin(P.h)*o*s;P.v=0;P.sail=0;strikeCd=-1;foot={x,z,h:P.h+PI/2,y:wave(x,z)-1.2,st:0,sw:true};cy=foot.h+PI;cd=min(cd,11);man.g.visible=true;man.lean=0;puff(x,.2,z,16,'#ffffff',{v:2.4,up:6,s:.4,g:12});wetT=time;splash(.09);toast('Im Wasser. Schwimm ans Schiff, um wieder an Bord zu gehen.',3);save()}
-function ashore(){const n=near(P.x,P.z);let x=P.x,z=P.z;for(let k=0;k<200&&land(x,z)<.9;k++){x+=(n.i.x-x)*.01;z+=(n.i.z-z)*.01}P.v=0;P.sail=0;strikeCd=-1;foot={x,z,h:atan2(n.i.x-x,n.i.z-z),y:land(x,z),st:0,sw:false};cy=foot.h;cd=min(cd,11);man.g.visible=true;NET.cl?bump('land',1):S.st.land=1;toast('An Land: '+n.i.n);save()}
-function aboard(){cp=foot&&foot.up?.34:cp;foot=null;grass.at[0]=1e9;man.g.visible=false;cy=0;cd=36;toast('An Bord');save()}
-function action(){if(!foot){const e=eatA();if(e)return e;if(canFish())return{l:'Angeln',h:1,f:()=>fish(dtN)};const n=near(P.x,P.z),bf=canBoard();if(bf&&bf.bd==null){if(bf.hp<=bf.max*HURT)return{l:`Entern (${S.crew} gegen ${bf.crew})`,f:()=>askBoard(bf)};if(dist(bf)<17)return{l:'Zum Entern erst mit Kanonen schwächen'}}const rm8=nearMate();return n.d<1.62?P.v<5.5?{l:'An Land gehen',f:ashore}:{l:'Zum Landen Segel reffen'}:rm8?{l:'Bei '+rm8.name+' mitfahren',f:()=>rideOn(rm8)}:P.v<1.5&&P.sail<.05?{l:'Ins Wasser springen',f:overboard}:null}
+function overboard(){const s=-1,o=P.W*.5+1.7,x=P.x-cos(P.h)*o*s,z=P.z+sin(P.h)*o*s;P.v=0;P.sail=0;strikeCd=-1;foot={x,z,h:P.h+PI/2,y:wave(x,z)-1.2,st:0,sw:true};cy=foot.h+PI;cd=min(cd,11);man.g.visible=true;man.lean=0;puff(x,.2,z,16,'#ffffff',{v:2.4,up:6,s:.4,g:12});wetT=time;splash(.09);toast(txt`Im Wasser. Schwimm ans Schiff, um wieder an Bord zu gehen.`,3);save()}
+function ashore(){const n=near(P.x,P.z);let x=P.x,z=P.z;for(let k=0;k<200&&land(x,z)<.9;k++){x+=(n.i.x-x)*.01;z+=(n.i.z-z)*.01}P.v=0;P.sail=0;strikeCd=-1;foot={x,z,h:atan2(n.i.x-x,n.i.z-z),y:land(x,z),st:0,sw:false};cy=foot.h;cd=min(cd,11);man.g.visible=true;NET.cl?bump('land',1):S.st.land=1;toast(txt`An Land: `+n.i.n);save()}
+function aboard(){cp=foot&&foot.up?.34:cp;foot=null;grass.at[0]=1e9;man.g.visible=false;cy=0;cd=36;toast(txt`An Bord`);save()}
+function action(){if(!foot){const e=eatA();if(e)return e;if(canFish())return{l:txt`Angeln`,h:1,f:()=>fish(dtN)};const n=near(P.x,P.z),bf=canBoard();if(bf&&bf.bd==null){if(bf.hp<=bf.max*HURT)return{l:txt`Entern (${S.crew} gegen ${bf.crew})`,f:()=>askBoard(bf)};if(dist(bf)<17)return{l:txt`Zum Entern erst mit Kanonen schwächen`}}const rm8=nearMate();return n.d<1.62?P.v<5.5?{l:txt`An Land gehen`,f:ashore}:{l:txt`Zum Landen Segel reffen`}:rm8?{l:txt`Bei ${rm8.name} mitfahren`,f:()=>rideOn(rm8)}:P.v<1.5&&P.sail<.05?{l:txt`Ins Wasser springen`,f:overboard}:null}
  if(foot.up)return foot.deck!=null?deckAct():null;
- if(foot.sw){const bd=dist(P)<P.L*.5+5?{l:'An Bord klettern',f:aboard}:null,c=sharks.find(c=>c.dead<=0&&dist(c)<3.8);if(!c)return bd;
-  if(holds('saber'))return{l:'Hai schlagen',h:1,f:()=>hit(c,()=>{puff(c.x,.3,c.z,7,['#ffffff','#c8dfe2'],{v:2,up:3,s:.26,g:10});NET.cl?NET.up({t:'shark',i:sharks.indexOf(c)}):sharkHit(c);wear(S.sel)})};
-  const o=own('saber');return bd||{l:o<0?'Gegen Haie hilft nur ein Säbel':'Säbel '+(o<10?`auswählen: Taste ${(o+1)%10}`:'liegt im Inventar (Tab)')}}
- let hint=null;const c=crabs.find(c=>c.dead<=0&&dist(c)<3.6),fd=curI()&&IT[curI().t].f;if(c&&!fd)return{l:'Krabbe schlagen',h:1,f:()=>hit(c,()=>{const d=holds('saber')?3:heldT()&&heldT()!=='rod'?2:1;puff(c.x,c.g.position.y+1,c.z,5,'#ff7a59',{s:.3});NET.cl?NET.up({t:'crab',i:crabs.indexOf(c),d}):crabHit(c,null,d);if(d>1)wear(S.sel)})};
- const t=chests.find(c=>c.g.visible&&dist(c)<3.6);if(t)return{l:'Truhe öffnen',f:()=>NET.cl?NET.up({t:'chest',k:t.k}):chestOpen(t)};
+ if(foot.sw){const bd=dist(P)<P.L*.5+5?{l:txt`An Bord klettern`,f:aboard}:null,c=sharks.find(c=>c.dead<=0&&dist(c)<3.8);if(!c)return bd;
+  if(holds('saber'))return{l:txt`Hai schlagen`,h:1,f:()=>hit(c,()=>{puff(c.x,.3,c.z,7,['#ffffff','#c8dfe2'],{v:2,up:3,s:.26,g:10});NET.cl?NET.up({t:'shark',i:sharks.indexOf(c)}):sharkHit(c);wear(S.sel)})};
+  const o=own('saber');return bd||{l:o<0?txt`Gegen Haie hilft nur ein Säbel`:o<10?txt`${IT.saber.n} auswählen: Taste ${(o+1)%10}`:txt`${IT.saber.n} liegt im Inventar (Tab)`}}
+ let hint=null;const c=crabs.find(c=>c.dead<=0&&dist(c)<3.6),fd=curI()&&IT[curI().t].f;if(c&&!fd)return{l:txt`Krabbe schlagen`,h:1,f:()=>hit(c,()=>{const d=holds('saber')?3:heldT()&&heldT()!=='rod'?2:1;puff(c.x,c.g.position.y+1,c.z,5,'#ff7a59',{s:.3});NET.cl?NET.up({t:'crab',i:crabs.indexOf(c),d}):crabHit(c,null,d);if(d>1)wear(S.sel)})};
+ const t=chests.find(c=>c.g.visible&&dist(c)<3.6);if(t)return{l:txt`Truhe öffnen`,f:()=>NET.cl?NET.up({t:'chest',k:t.k}):chestOpen(t)};
  let b=null,m=3.4;for(const n of nodes)if(n.dead<=0&&dist(n)<m){m=dist(n);b=n}
  if(fd)return eatA();
  if(b){const nt={palm:'axe',rock:'pick'}[b.t],o=nt?own(nt):0,go=!nt||holds(nt),hand=nt&&o<0;
-  if(go||hand)return{l:hand?{palm:'Äste sammeln (ohne Axt)',rock:'Steine sammeln (ohne Spitzhacke)'}[b.t]:{palm:'Palme fällen',rock:'Fels brechen',bush:'Beeren pflücken'}[b.t],h:1,f:()=>hit(b,()=>{const[r,k]=NODE[b.t];b.hp--;b.sh=.4;b.tc=time;if(NET.cl)NET.up({t:'node',i:nodes.indexOf(b),h:b.hp});
-   if(b.t==='bush'){addItem('berry',k);toast('+'+k+' Beeren',1.1)}else gain(r,hand?1:k);if(b.t==='palm'&&!hand&&rnd()<.3){addItem('coco',1);toast('Eine Kokosnuss fällt herunter',1.3)}if(nt&&!hand){wear(S.sel);useSt(4);if(tired)strikeCd=max(strikeCd,1.1)}if(hand)strikeCd=1.2;
+  if(go||hand)return{l:hand?{palm:txt`Äste sammeln (ohne Axt)`,rock:txt`Steine sammeln (ohne Spitzhacke)`}[b.t]:{palm:txt`Palme fällen`,rock:txt`Fels brechen`,bush:txt`Beeren pflücken`}[b.t],h:1,f:()=>hit(b,()=>{const[r,k]=NODE[b.t];b.hp--;b.sh=.4;b.tc=time;if(NET.cl)NET.up({t:'node',i:nodes.indexOf(b),h:b.hp});
+   if(b.t==='bush'){addItem('berry',k);toast(txt`+${k} Beeren`,1.1)}else gain(r,hand?1:k);if(b.t==='palm'&&!hand&&rnd()<.3){addItem('coco',1);toast(txt`Eine Kokosnuss fällt herunter`,1.3)}if(nt&&!hand){wear(S.sel);useSt(4);if(tired)strikeCd=max(strikeCd,1.1)}if(hand)strikeCd=1.2;
    puff(b.x,b.y+1.3,b.z,5,{palm:['#a9764a','#5d8a3a'],rock:'#b3a9a6',bush:['#ff5a5f','#48ab5e']}[b.t],{s:.25});if(b.hp<=0){b.dead=150;puff(b.x,b.y+2,b.z,10,{palm:'#4f7d34',rock:'#8f8a92',bush:'#48ab5e'}[b.t],{s:.5});setNode(b)}})};
-  hint={l:IT[nt].n+(o<10?` auswählen: Taste ${(o+1)%10}`:' liegt im Inventar (Tab)')}}
- const hf=blds.some(q=>q.t==='fire'&&dist(q)<5);if(hf&&rawN())return{l:'Essen braten',f:cook};
- const e=eatA();if(e)return e;if(canFish())return{l:'Angeln',h:1,f:()=>fish(dtN)};
- if(S.php<100&&hf)return{l:'Am Feuer ausruhen (3 Proviant)',f:()=>{if(S.res.food<3)return toast('Zu wenig Proviant');S.res.food-=3;S.php=100;hudRes();tone(440,554)}};
- if(!hint&&dist(P)<30||hint&&dist(P)<14)return{l:'An Bord gehen',f:aboard};return hint}
-const eatA=()=>{const c=curI();return c&&IT[c.t].f?{l:IT[c.t].n+' essen',f:()=>eat(S.sel)}:null};
+  hint={l:o<10?txt`${IT[nt].n} auswählen: Taste ${(o+1)%10}`:txt`${IT[nt].n} liegt im Inventar (Tab)`}}
+ const hf=blds.some(q=>q.t==='fire'&&dist(q)<5);if(hf&&rawN())return{l:txt`Essen braten`,f:cook};
+ const e=eatA();if(e)return e;if(canFish())return{l:txt`Angeln`,h:1,f:()=>fish(dtN)};
+ if(S.php<100&&hf)return{l:txt`Am Feuer ausruhen (3 Proviant)`,f:()=>{if(S.res.food<3)return toast(txt`Zu wenig Proviant`);S.res.food-=3;S.php=100;hudRes();tone(440,554)}};
+ if(!hint&&dist(P)<30||hint&&dist(P)<14)return{l:txt`An Bord gehen`,f:aboard};return hint}
+const eatA=()=>{const c=curI();return c&&IT[c.t].f?{l:txt`${IT[c.t].n} essen`,f:()=>eat(S.sel)}:null};
 function hit(o,f){if(strikeCd>0)return;strikeCd=.42;swing=1;foot.h=atan2(o.x-foot.x,o.z-foot.z);noise(o.t==='rock'?3500:1300,200,.12,.4);f()}
 function walk(dt){let x=(held.has('KeyD')?1:0)-(held.has('KeyA')?1:0)+stick.x,y=(held.has('KeyW')?1:0)-(held.has('KeyS')?1:0)-stick.y,l=hypot(x,y);
  const g0=land(foot.x,foot.z),dp=wave(foot.x,foot.z)-g0,was=foot.sw;foot.jy??=0;foot.vy??=0;foot.sw=foot.jy<=0&&dp>(was?SWIM_OUT:SWIM_IN);
@@ -782,27 +818,27 @@ function stepSharks(dt){const sw=swimmers();sharkT-=dt;sharks.forEach((c,i)=>{
   const w=wrap(atan2(gx-c.x,gz-c.z)-c.ry);c.ry+=clamp(w,-dt*2.6,dt*2.6);if(!(q&&c.cd<=0&&d<1.5)){const nx=c.x+sin(c.ry)*v*dt,nz=c.z+cos(c.ry)*v*dt;if(land(nx,nz)<-1.6){c.x=nx;c.z=nz}else c.ry+=dt*2.6}
   if(q&&d<2.3&&c.cd<=0){c.cd=2.6;puff(q.x,.2,q.z,10,'#ffffff',{v:2.5,up:4,s:.3,g:11});if(q.me)bite(SBITE);else tx(q.r.c,{t:'bite',d:SBITE})}}
  c.g.position.set(c.x,wave(c.x,c.z)-(c.m?.42:.62),c.z);c.g.rotation.set(0,c.ry+sin(time*(c.m?9:4)+i)*.13,0);
- if(foot&&foot.sw&&c.m&&sharkT<=0&&dist(c)<46){sharkT=25;toast('Ein Hai! Raus aus dem Wasser oder zum Säbel greifen.',3);tone(147,139,147,139)}})}
-function sharkHit(c,who){if(c.dead>0)return;c.hp-=3;c.cd=max(c.cd,1.1);if(c.hp<=0){c.dead=150;c.g.visible=false;who?tx(who.c,{t:'grant',a:{fish:3},m:'Hai erlegt: '}):grant({fish:3},'Hai erlegt: ')}}
+ if(foot&&foot.sw&&c.m&&sharkT<=0&&dist(c)<46){sharkT=25;toast(txt`Ein Hai! Raus aus dem Wasser oder zum Säbel greifen.`,3);tone(147,139,147,139)}})}
+function sharkHit(c,who){if(c.dead>0)return;c.hp-=3;c.cd=max(c.cd,1.1);if(c.hp<=0){c.dead=150;c.g.visible=false;who?tx(who.c,{t:'grant',a:{fish:3},m:txm`Hai erlegt: `}):grant({fish:3},txm`Hai erlegt: `)}}
 
 /* ---------- Ablauf ---------- */
 let dtN=.016;function step(dt){dtN=dt;time+=dt;U.uT.value=time;S.day=(S.day+dt/420)%1;wind.a+=(sin(time*.021)*.018+sin(time*.007+2)*.012)*dt;wind.s=.92+.14*sin(time*.05);
  if(mode==='play'){
   const ctl=held.has('Ctrl'),L=!ctl&&held.has('KeyA')?1:0,R=!ctl&&held.has('KeyD')?1:0;
   if(!foot){const s=(held.has('KeyW')?1:0)-(held.has('KeyS')?1:0)+(abs(stick.y)>.45?-stick.y:0);P.sail=clamp(P.sail+s*dt*.55,0,1);
-   const v=S.res.food>0?1:.8;moveShip(P,dt,clamp(L-R-(abs(stick.x)>.15?stick.x:0),-1,1),effOf(P.h)*v*sailTrim(dt,held.has('TrimL')||ctl&&held.has('KeyA'),held.has('TrimR')||ctl&&(held.has('KeyD')||held.has('KeyE'))));patch(dt);const r=hypot(P.x,P.z);if(r>WORLD+80){P.x*=(WORLD+80)/r;P.z*=(WORLD+80)/r;if(tt<=0)toast('Dahinter liegt nur Sturm. Dreh um.')}
-   if(once.has('KeyQ'))fire(P,-1,aim(-1));if(once.has('KeyE')&&!ctl)fire(P,1,aim(1));if(once.has('Space')){const a=aim(-1),b=aim(1);if(a||b)fire(P,!b||a&&dist(a)<dist(b)?-1:1,a&&b?(dist(a)<dist(b)?a:b):a||b);else toast('Kein Ziel in Schussweite',1)}
-  }else{if(once.has('Fix'))toast('Flicken geht nur an Bord',1.4);P.sail=0;P.v=0;moveShip(P,dt,0,0);foot.deck!=null?deckStep(dt):foot.ride!=null?rideStep(dt):walk(dt)}stepB(dt);stepSt(dt);if(!foot)strikeCd=-1;
-  P.rl-=dt;P.rr-=dt;const db=stepDemo(dt);let ac=action();const pr=$('prompt');if(db){const tc=document.body.classList.contains('touch'),dl=demoT>0?`Abreißen: ${BN[db.t]} ${Math.round(demoT/DEMO*100)} %`:tc?'':`Rechte Maustaste halten: ${BN[db.t]} abreißen`;if(dl&&(demoT>0||!ac||!ac.f))ac={l:dl};else if(dl)ac={...ac,l:ac.l+' | '+dl}}else{const ra=stepR(dt);if(ra){const tc=document.body.classList.contains('touch');if(ra.on!==undefined)ac={l:`${ra.l} ${ra.on} %`};else if(!tc){const t='Rechte Maustaste halten: '+ra.l;ac=ac&&ac.f?{...ac,l:ac.l+' | '+t}:{l:t}}}}pr.hidden=!ac;if(ac){const t=(document.body.classList.contains('touch')||!ac.f?'':ac.h?'Maustaste halten: ':'Klick: ')+ac.l;if(pr.textContent!==t)pr.textContent=t;if(ac.h&&mouse.hold)mouse.used=true;if(ac.f&&(ac.h?once.has('KeyF')||held.has('KeyF')||mouse.hold:once.has('KeyF')&&strikeCd<-.5))ac.f()}cv.style.cursor=lockOK?'default':'none';
+   const v=S.res.food>0?1:.8;moveShip(P,dt,clamp(L-R-(abs(stick.x)>.15?stick.x:0),-1,1),effOf(P.h)*v*sailTrim(dt,held.has('TrimL')||ctl&&held.has('KeyA'),held.has('TrimR')||ctl&&(held.has('KeyD')||held.has('KeyE'))));patch(dt);const r=hypot(P.x,P.z);if(r>WORLD+80){P.x*=(WORLD+80)/r;P.z*=(WORLD+80)/r;if(tt<=0)toast(txt`Dahinter liegt nur Sturm. Dreh um.`)}
+   if(once.has('KeyQ'))fire(P,-1,aim(-1));if(once.has('KeyE')&&!ctl)fire(P,1,aim(1));if(once.has('Space')){const a=aim(-1),b=aim(1);if(a||b)fire(P,!b||a&&dist(a)<dist(b)?-1:1,a&&b?(dist(a)<dist(b)?a:b):a||b);else toast(txt`Kein Ziel in Schussweite`,1)}
+  }else{if(once.has('Fix'))toast(txt`Flicken geht nur an Bord`,1.4);P.sail=0;P.v=0;moveShip(P,dt,0,0);foot.deck!=null?deckStep(dt):foot.ride!=null?rideStep(dt):walk(dt)}stepB(dt);stepSt(dt);if(!foot)strikeCd=-1;
+  P.rl-=dt;P.rr-=dt;const db=stepDemo(dt);let ac=action();const pr=$('prompt');if(db){const tc=document.body.classList.contains('touch'),dl=demoT>0?txt`Abreißen: ${BN[db.t]} ${Math.round(demoT/DEMO*100)} %`:tc?'':txt`Rechte Maustaste halten: ${BN[db.t]} abreißen`;if(dl&&(demoT>0||!ac||!ac.f))ac={l:dl};else if(dl)ac={...ac,l:ac.l+' | '+dl}}else{const ra=stepR(dt);if(ra){const tc=document.body.classList.contains('touch');if(ra.on!==undefined)ac={l:`${ra.l} ${ra.on} %`};else if(!tc){const t=txt`Rechte Maustaste halten: `+ra.l;ac=ac&&ac.f?{...ac,l:ac.l+' | '+t}:{l:t}}}}pr.hidden=!ac;if(ac){const t=(document.body.classList.contains('touch')||!ac.f?'':ac.h?txt`Maustaste halten: `:txt`Klick: `)+ac.l;if(pr.textContent!==t)pr.textContent=t;if(ac.h&&mouse.hold)mouse.used=true;if(ac.f&&(ac.h?once.has('KeyF')||held.has('KeyF')||mouse.hold:once.has('KeyF')&&strikeCd<-.5))ac.f()}cv.style.cursor=lockOK?'default':'none';
   if(bobM.visible=bobM.on>time-.15,!bobM.visible)fishP=0;setHold(man,heldT());crewEat(dt);
-  {const o=S.sat;S.sat=max(0,S.sat-dt*(held.has('Run')&&foot&&!tired?.4:.22));if(o>25&&S.sat<=25)toast('Du bekommst Hunger. G: essen',3.5);if(o>0&&S.sat<=0)toast('Du hast nichts im Magen und verlierst Leben. G: essen',4);if(S.sat<=0)S.php-=dt*1.1;else if(S.sat>15)S.php=min(100,S.php+dt*.8);
-  if(S.php<=0&&foot&&foot.deck!=null)koDeck();else if(S.php<=0){const st=S.sat<=0;S.php=60;S.sat=max(S.sat,40);S.res.food=max(0,S.res.food-8);if(foot)aboard();toast(st?'Du bist vor Hunger umgekippt. Die Mannschaft päppelt dich auf.':'Deine Leute haben dich an Bord gezogen.',4);hudRes()}}
+  {const o=S.sat;S.sat=max(0,S.sat-dt*(held.has('Run')&&foot&&!tired?.4:.22));if(o>25&&S.sat<=25)toast(txt`Du bekommst Hunger. G: essen`,3.5);if(o>0&&S.sat<=0)toast(txt`Du hast nichts im Magen und verlierst Leben. G: essen`,4);if(S.sat<=0)S.php-=dt*1.1;else if(S.sat>15)S.php=min(100,S.php+dt*.8);
+  if(S.php<=0&&foot&&foot.deck!=null)koDeck();else if(S.php<=0){const st=S.sat<=0;S.php=60;S.sat=max(S.sat,40);S.res.food=max(0,S.res.food-8);if(foot)aboard();toast(st?txt`Du bist vor Hunger umgekippt. Die Mannschaft päppelt dich auf.`:txt`Deine Leute haben dich an Bord gezogen.`,4);hudRes()}}
   saveT+=dt;if(saveT>8){saveT=0;save()}
  }else moveShip(P,dt,0,0);
  once.clear();
  for(let i=foes.length-1;i>=0;i--)NET.cl?glide(foes[i],dt):ai(foes[i],dt,i);stepMates(dt);netTick(dt);
  for(let i=loot.length-1;i>=0;i--){const l=loot[i],y=wave(l.x,l.z);l.g.position.set(l.x,y+.1,l.z);l.g.rotation.set(sin(time+l.ph)*.2,l.ph+time*.1,cos(time*.8+l.ph)*.2);
-  if(mode==='play'&&(foot?dist(l)<2.8:dist(l)<P.L*.65)){if(NET.cl){if(!(l.rq>time)){l.rq=time+2;NET.up({t:'take',i:l.id});puff(l.x,y+1,l.z,8,'#f2fffb',{s:.35})}continue}rm(l);loot.splice(i,1);grant(lootGain(l),'Geborgen: ');puff(l.x,y+1,l.z,8,'#f2fffb',{s:.35});refill()}}
+  if(mode==='play'&&(foot?dist(l)<2.8:dist(l)<P.L*.65)){if(NET.cl){if(!(l.rq>time)){l.rq=time+2;NET.up({t:'take',i:l.id});puff(l.x,y+1,l.z,8,'#f2fffb',{s:.35})}continue}rm(l);loot.splice(i,1);grant(lootGain(l),txm`Geborgen: `);puff(l.x,y+1,l.z,8,'#f2fffb',{s:.35});refill()}}
  for(let i=balls.length-1;i>=0;i--){const b=balls[i];b.vy-=20*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.z+=b.vz*dt;b.l-=dt;b.g.position.set(b.x,b.y,b.z);let end=b.l<0;
   for(const s of b.team==='p'?foes:crew()){if(s.hp<=0)continue;const dx=b.x-s.x,dz=b.z-s.z,al=dx*sin(s.h)+dz*cos(s.h),ac=dx*cos(s.h)-dz*sin(s.h);if(abs(al)<s.L*.52&&abs(ac)<s.W*.62&&b.y<s.H+4.5&&b.y>-1){damage(s,b.dmg*rnd(.8,1.2));puff(b.x,b.y,b.z,9,['#8a5a35','#ffb35e','#fff'],{v:6,up:5,s:.4});noise(1500,120,.3,.4*vol(b));end=1;break}}
   if(!end&&b.y<wave(b.x,b.z)){puff(b.x,.3,b.z,8,'#f2fffb',{v:2,up:9,s:.5,l:.9,g:14});end=1}else if(!end&&b.y<20&&b.y<land(b.x,b.z)){puff(b.x,b.y,b.z,6,'#f7dfa6',{s:.5});end=1}
@@ -825,16 +861,16 @@ function view(dt){let yaw,p,d=cd,pt=cp;if(mode==='menu'){yaw=P.h+2.5+sin(time*.0
  const fb=blds.filter(b=>b.t==='fire').sort((a,b)=>dist(a)-dist(b))[0];if(fb&&dist(fb)<60){lamp.position.set(fb.x,fb.g.position.y+1.6,fb.z);lamp.intensity=(8+70*U.night.value)*(.85+.15*sin(time*11)*sin(time*7.3))}else{lamp.position.set(P.x-sin(P.h)*P.L*.42,P.g.position.y+P.H+3.4,P.z-cos(P.h)*P.L*.42);lamp.intensity=60*U.night.value}}
 let HL='',hT=0;function hud(dt){$('toast').style.opacity=clamp(tt*2,0,1);$('hurt').style.opacity=clamp(max(hurt,foot&&S.php<35?.35:0),0,.8);
  $('gl').style.width=clamp(1-P.rl/rlT(),0,1)*100+'%';$('gr').style.width=clamp(1-P.rr/rlT(),0,1)*100+'%';if((hT-=dt)>0)return;hT=.12;hudQ();drawMap();drawStrip();
- const hp=foot?S.php:P.hp,mxh=foot?100:P.max;{const w=foot?'Leben':P.hp<P.max&&S.res.wood>0?'Rumpf <kbd>F</kbd>':'Rumpf';if(HL!==w)$('hpl').innerHTML=HL=w}$('trow').hidden=!!foot;$('strow').hidden=!foot;$('stu').style.width=stam+'%';$('stu').style.background=tired?'#ff6b4a':'#ffc24a';$('stt').textContent=tired?'erschöpft':Math.round(stam)+' %';$('bar').classList.toggle('off',swims());if(!foot){const rl=wrap(wind.a-P.h),X=t=>(50-clamp(t,-TMAX,TMAX)/TMAX*50)+'%',q=tAuto?AUTO:trimQ(rl,trim);$('tbest').style.left=X(rl/2);$('tnow').style.left=X(trim);$('trt').textContent=(tAuto?'Auto ':'')+Math.round(q*100)+'%'}$('hpu').style.width=max(0,hp/mxh*100)+'%';$('hpt').textContent=Math.ceil(hp)+'/'+mxh;
- $('sau').style.width=S.sat+'%';$('sau').style.background=S.sat>25?'#8fdc84':'#ff6b4a';$('sat').textContent=S.sat<=0||!foot&&S.php<60?'Leben '+Math.ceil(S.php):Math.round(S.sat)+' %';$('srow1').hidden=!!foot;const f=P.sail;$('slu').style.width=f*100+'%';$('slt').textContent=(P.v*.9).toFixed(1)+' kn';$('guns').hidden=!!foot;document.querySelectorAll('.sg').forEach(b=>b.hidden=!!foot);document.querySelectorAll('.fg').forEach(b=>b.hidden=!foot||foot.sw);{const d=demoB(),ra=d?null:rAct();$('dbtn').hidden=!d&&!ra;$('dbtn').textContent=d?'Abreißen':ra?ra.s:'';if(foot&&foot.up)document.querySelector('.fg[data-k=Space]').hidden=true}
- const a=abs(wrap(P.h-wind.a));$('wind').textContent=foot?near(foot.x,foot.z).i.n:a<.6?'Wind von hinten':a<1.9?'Halbwind, bester Kurs':a<2.45?'Hart am Wind':'Gegenwind, abfallen'}
+ const hp=foot?S.php:P.hp,mxh=foot?100:P.max;{const w=foot?txt`Leben`:P.hp<P.max&&S.res.wood>0?txt`Rumpf`+' <kbd>F</kbd>':txt`Rumpf`;if(HL!==w)$('hpl').innerHTML=HL=w}$('trow').hidden=!!foot;$('strow').hidden=!foot;$('stu').style.width=stam+'%';$('stu').style.background=tired?'#ff6b4a':'#ffc24a';$('stt').textContent=tired?txt`erschöpft`:Math.round(stam)+' %';$('bar').classList.toggle('off',swims());if(!foot){const rl=wrap(wind.a-P.h),X=t=>(50-clamp(t,-TMAX,TMAX)/TMAX*50)+'%',q=tAuto?AUTO:trimQ(rl,trim);$('tbest').style.left=X(rl/2);$('tnow').style.left=X(trim);$('trt').textContent=(tAuto?txt`Auto `:'')+Math.round(q*100)+'%'}$('hpu').style.width=max(0,hp/mxh*100)+'%';$('hpt').textContent=Math.ceil(hp)+'/'+mxh;
+ $('sau').style.width=S.sat+'%';$('sau').style.background=S.sat>25?'#8fdc84':'#ff6b4a';$('sat').textContent=S.sat<=0||!foot&&S.php<60?txt`Leben ${Math.ceil(S.php)}`:Math.round(S.sat)+' %';$('srow1').hidden=!!foot;const f=P.sail;$('slu').style.width=f*100+'%';$('slt').textContent=(P.v*.9).toFixed(1)+' kn';$('guns').hidden=!!foot;document.querySelectorAll('.sg').forEach(b=>b.hidden=!!foot);document.querySelectorAll('.fg').forEach(b=>b.hidden=!foot||foot.sw);{const d=demoB(),ra=d?null:rAct();$('dbtn').hidden=!d&&!ra;$('dbtn').textContent=d?txt`Abreißen`:ra?ra.s:'';if(foot&&foot.up)document.querySelector('.fg[data-k=Space]').hidden=true}
+ const a=abs(wrap(P.h-wind.a));$('wind').textContent=foot?near(foot.x,foot.z).i.n:a<.6?txt`Wind von hinten`:a<1.9?txt`Halbwind, bester Kurs`:a<2.45?txt`Hart am Wind`:txt`Gegenwind, abfallen`}
 let last=0,pa=0,pn=0;function perf(d){if(!gAuto||!gq||document.hidden)return;if(d<.4){pa+=d;pn++}if(pn>=90){const m=pa/pn;pa=pn=0;if(m>.027){gq--;size();gLabel()}}}
-const gLabel=()=>{$('gfx').textContent='Grafik: '+(gAuto?'Auto':GQ[gq])};gLabel();
+const gLabel=()=>{$('gfx').textContent=txt`Grafik: `+(gAuto?txt`Auto`:txk(GQ[gq]))};gLabel();
 $('gfx').onclick=()=>{if(gAuto){gAuto=false;gq=2}else if(gq>0)gq--;else{gAuto=true;gq=2}try{localStorage.setItem('salzwind-grafik',gAuto?'a':gq)}catch(e){}pa=pn=0;size();gLabel();};
 function frame(t){requestAnimationFrame(frame);const real=(t-last)/1000||.016,dt=min(.05,real);last=t;if(!open()||NET.on)step(dt);daylight(S.day);view(dt);if(mode==='play')hud(dt);render();perf(real)}
 
 function begin(){initA();mode='play';first=false;cy=0;$('start').hidden=true;$('hud').hidden=false;hudRes();hudQ();$('play').blur();grab()}
-$('play').onclick=begin;$('fresh').onclick=e=>sure(e.target,'Bisherigen Fortschritt ersetzen?',()=>start(blank(),'Neues Spiel'));drawStrip();
+$('play').onclick=begin;$('fresh').onclick=e=>sure(e.target,txt`Bisherigen Fortschritt ersetzen?`,()=>start(blank(),txt`Neues Spiel`));drawStrip();
 addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden){save();AC?.suspend()}else if(snd)AC?.resume()});
 
 const W1='#8a5a35',W2='#6e4428',M1='#c3ccd4',M2='#7f8b96';
@@ -849,29 +885,29 @@ crab:`<ellipse cx="24" cy="29" rx="14" ry="9" fill="#e2683f"/><path d="M10 25Q3 
 fish:`<path d="M5 25Q18 9 34 23l9-8-1 20-8-7Q18 40 5 25z" fill="#6fa9c4"/><path d="M5 25q14 10 29 3-15 12-29-3z" fill="#d6e8ee"/><circle cx="14" cy="22" r="2" fill="#12353c"/>`};
 IC.crabc=IC.crab.replace('#e2683f','#a8521f').replace(/#d9502f/g,'#8f3f16')+'<path d="M17 26l4 6M23 25l4 7M29 26l3 5" stroke="#5a2a10" stroke-width="2"/>';IC.fishc=IC.fish.replace('#6fa9c4','#b8742f').replace('#d6e8ee','#e0a860')+'<path d="M17 19l4 9M23 18l4 10" stroke="#6b3a14" stroke-width="2.5"/>';
 const ico2=t=>`<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">${IC[t]}</svg>`;
-const slot=(i,k)=>{const q=S.inv[i],d=q&&IT[q.t];return`<button type="button" class="slot${k&&i===S.sel?' on':''}${!k&&i===mark?' mk2':''}${q&&d.c&&!q.d?' bad':''}${q&&q.t==='saber'?' sab':''}" data-i="${i}" aria-label="${i<10?'Platz '+(i+1)%10+': ':''}${q?d.n+(d.c?`, ${q.d} von ${MAXD}`:`, ${q.n} Stück`):'leer'}">${i<10?`<s>${(i+1)%10}</s>`:''}${q?ico2(q.t)+(d.c?`<i><u style="width:${q.d}%;background:${q.d>40?'#38c6bd':q.d>15?'#ffc24a':'#ff6b4a'}"></u></i>`:`<b>${q.n}</b>`):''}</button>`};
+const slot=(i,k)=>{const q=S.inv[i],d=q&&IT[q.t];return`<button type="button" class="slot${k&&i===S.sel?' on':''}${!k&&i===mark?' mk2':''}${q&&d.c&&!q.d?' bad':''}${q&&q.t==='saber'?' sab':''}" data-i="${i}" aria-label="${i<10?txt`Platz ${(i+1)%10}: `:''}${q?d.c?txt`${d.n}, ${q.d} von ${MAXD}`:txt`${d.n}, ${q.n} Stück`:txt`leer`}">${i<10?`<s>${(i+1)%10}</s>`:''}${q?ico2(q.t)+(d.c?`<i><u style="width:${q.d}%;background:${q.d>40?'#38c6bd':q.d>15?'#ffc24a':'#ff6b4a'}"></u></i>`:`<b>${q.n}</b>`):''}</button>`};
 let mark=-1,bk='';
 function drawBar(){const k=JSON.stringify([S.inv.slice(0,10),S.sel]);if(k!==bk){bk=k;$('bar').innerHTML=S.inv.slice(0,10).map((_,i)=>slot(i,1)).join('')}if(!$('inv').hidden)drawInv()}
-const pickS=i=>{S.sel=S.sel===i?-1:i;fishP=0;drawBar();const c=curI();if(c)toast(IT[c.t].n+(c.d===0?' (kaputt)':''),.9)};
+const pickS=i=>{S.sel=S.sel===i?-1:i;fishP=0;drawBar();const c=curI();if(c)toast(c.d===0?txt`${IT[c.t].n} (kaputt)`:txk(IT[c.t].n),.9)};
 $('bar').onclick=e=>{const b=e.target.closest('.slot');if(b){pickS(+b.dataset.i);b.blur()}};
-function drawInv(){$('igrid').innerHTML=S.inv.map((_,i)=>slot(i)).join('');const q=S.inv[mark],D=$('idet');$('ires').textContent=Object.keys(RN).map(k=>`${floor(S.res[k])} ${RN[k]}`).join(', ');
- if(!q)D.innerHTML='<p>Zieh einen Gegenstand auf einen anderen Platz, oder klick erst den Gegenstand und dann das Ziel an. Die erste Reihe liegt auf den Tasten 1 bis 0.</p>';
- else{const d=IT[q.t],c=d.c&&repC(q.t);D.innerHTML=`<div><b>${d.n}</b> ${d.c?`${q.d} von ${MAXD} übrig. ${d.u}`:`${q.n} Stück. Sättigt um ${d.sat} % und gibt ${d.hp} Leben.${d.ck?' Gebraten bringt es viel mehr.':''}`}</div><div class="row">${d.c?`<button data-do="rep" ${q.d<MAXD&&can(c)?'':'disabled'}>Reparieren (${ct(c)})</button>`:'<button data-do="eat">Essen</button>'}<button data-do="del">Wegwerfen</button></div>`}
- $('icraft').innerHTML=TL.map(t=>`<div class="it"><div class="ci">${ico2(t)}<div><b>${IT[t].n}</b><small>${IT[t].u}</small><small><em>${ct(IT[t].c)}</em></small></div></div><button data-c="${t}" ${can(IT[t].c)&&S.inv.includes(null)?'':'disabled'}>Herstellen</button></div>`).join('')}
+function drawInv(){$('igrid').innerHTML=S.inv.map((_,i)=>slot(i)).join('');const q=S.inv[mark],D=$('idet');$('ires').textContent=Object.keys(RN).map(k=>txt`${floor(S.res[k])} ${RN[k]}`).join(', ');
+ if(!q)D.innerHTML='<p>'+txt`Zieh einen Gegenstand auf einen anderen Platz, oder klick erst den Gegenstand und dann das Ziel an. Die erste Reihe liegt auf den Tasten 1 bis 0.`+'</p>';
+ else{const d=IT[q.t],c=d.c&&repC(q.t);D.innerHTML=`<div><b>${txk(d.n)}</b> ${d.c?txt`${q.d} von ${MAXD} übrig. ${d.u}`:txt`${q.n} Stück. Sättigt um ${d.sat} % und gibt ${d.hp} Leben.`+(d.ck?txt` Gebraten bringt es viel mehr.`:'')}</div><div class="row">${d.c?`<button data-do="rep" ${q.d<MAXD&&can(c)?'':'disabled'}>${txt`Reparieren (${ct(c)})`}</button>`:`<button data-do="eat">${txt`Essen`}</button>`}<button data-do="del">${txt`Wegwerfen`}</button></div>`}
+ $('icraft').innerHTML=TL.map(t=>`<div class="it"><div class="ci">${ico2(t)}<div><b>${txk(IT[t].n)}</b><small>${txk(IT[t].u)}</small><small><em>${ct(IT[t].c)}</em></small></div></div><button data-c="${t}" ${can(IT[t].c)&&S.inv.includes(null)?'':'disabled'}>${txt`Herstellen`}</button></div>`).join('')}
 function moveS(a,b){const A=S.inv[a],B=S.inv[b];if(a===b||!A)return;if(B&&A.t===B.t&&A.n&&B.n<STK){const n=min(A.n,STK-B.n);B.n+=n;A.n-=n;if(!A.n)S.inv[a]=null}else{S.inv[a]=B;S.inv[b]=A}mark=-1;drawBar()}
 const tapS=i=>{if(mark>=0&&mark!==i&&S.inv[mark])moveS(mark,i);else{mark=mark===i||!S.inv[i]?-1:i;drawInv()}$('igrid').querySelector(`[data-i="${i}"]`)?.focus({preventScroll:true})};
 let dg=null;$('igrid').onpointerdown=e=>{const b=e.target.closest('.slot');if(!b||e.button)return;dg={i:+b.dataset.i,x:e.clientX,y:e.clientY,g:null}};
 addEventListener('pointermove',e=>{if(!dg||!S.inv[dg.i])return;if(!dg.g&&hypot(e.clientX-dg.x,e.clientY-dg.y)>6){dg.g=document.createElement('div');dg.g.className='ghost';dg.g.innerHTML=ico2(S.inv[dg.i].t);document.body.append(dg.g)}if(dg.g)dg.g.style.transform=`translate(${e.clientX-26}px,${e.clientY-26}px)`});
 addEventListener('pointerup',e=>{if(!dg)return;const d=dg;dg=null;d.g?.remove();if($('inv').hidden)return;const b=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('#igrid .slot');if(d.g){if(b)moveS(d.i,+b.dataset.i)}else if(b)tapS(+b.dataset.i)});addEventListener('pointercancel',()=>{dg?.g?.remove();dg=null});
 $('igrid').onclick=e=>{const b=e.target.closest('.slot');if(b&&e.detail===0)tapS(+b.dataset.i)};
-$('idet').onclick=e=>{const a=e.target.dataset?.do,q=S.inv[mark];if(!a||!q)return;if(a==='eat'){const m=mark;eat(m);if(!S.inv[m])mark=-1;drawInv()}else if(a==='rep'){const c=repC(q.t);if(!can(c))return;pay(c);q.d=MAXD;noise(1800,300,.2,.3);tone(392,523);drawBar();save()}else sure(e.target,'Wirklich wegwerfen?',()=>{S.inv[mark]=null;mark=-1;drawBar();save()})};
+$('idet').onclick=e=>{const a=e.target.dataset?.do,q=S.inv[mark];if(!a||!q)return;if(a==='eat'){const m=mark;eat(m);if(!S.inv[m])mark=-1;drawInv()}else if(a==='rep'){const c=repC(q.t);if(!can(c))return;pay(c);q.d=MAXD;noise(1800,300,.2,.3);tone(392,523);drawBar();save()}else sure(e.target,txt`Wirklich wegwerfen?`,()=>{S.inv[mark]=null;mark=-1;drawBar();save()})};
 $('icraft').onclick=e=>{const t=e.target.dataset?.c;if(!t||!can(IT[t].c))return;const i=S.inv.indexOf(null);if(i<0)return;pay(IT[t].c);S.inv[i]={t,d:MAXD};mark=i;noise(1800,300,.2,.3);tone(392,523,659);drawBar();save()};
 const openI=()=>{if(mode==='menu')return;mark=-1;show('inv');drawInv()};$('ibtn').onclick=openI;
 /* Angeln */
 let fishP=0,fishG=5;const bobM=mesh(build([[ico(.2),'#d9503a'],[ico(.17),'#f6e8cc',M4(0,-.1,0)]]));bobM.visible=false;sc.add(bobM);
 const castAt=()=>foot?{x:foot.x+sin(foot.h)*6,z:foot.z+cos(foot.h)*6}:{x:P.x-cos(P.h)*(P.W+3),z:P.z+sin(P.h)*(P.W+3)};
 const canFish=()=>{if(!holds('rod')||!foot&&P.v>1.5)return false;const c=castAt();return land(c.x,c.z)<-.35};
-function fish(dt){const c=castAt();if(!fishP){fishG=rnd(3,6);noise(2500,500,.2,.15)}fishP+=dt;bobM.on=time;bobM.position.set(c.x,wave(c.x,c.z)+.08+(fishP>fishG-.6?sin(time*22)*.13-.1:0),c.z);if(rnd()<dt*2)puff(c.x,.1,c.z,2,'#ffffff',{v:.8,up:1,s:.14,l:.6});if(fishP>=fishG){fishP=0;puff(c.x,.2,c.z,10,'#ffffff',{v:1.5,up:4,s:.25,g:12});addItem('fish',1);toast('Ein Fisch!',1.5);tone(523,659);wear(S.sel,4)}}
+function fish(dt){const c=castAt();if(!fishP){fishG=rnd(3,6);noise(2500,500,.2,.15)}fishP+=dt;bobM.on=time;bobM.position.set(c.x,wave(c.x,c.z)+.08+(fishP>fishG-.6?sin(time*22)*.13-.1:0),c.z);if(rnd()<dt*2)puff(c.x,.1,c.z,2,'#ffffff',{v:.8,up:1,s:.14,l:.6});if(fishP>=fishG){fishP=0;puff(c.x,.2,c.z,10,'#ffffff',{v:1.5,up:4,s:.25,g:12});addItem('fish',1);toast(txt`Ein Fisch!`,1.5);tone(523,659);wear(S.sel,4)}}
 /* Werkzeug in der Hand */
 // Keil: am Stiel dick und schmal, an der Schneide dünn und breit
 const axeHead=(()=>{const a=[-.035,-.56,.86],b=[.035,-.56,.86],c=[.035,-.56,1],d=[-.035,-.56,1],e=[0,-.84,.76],m=[0,-.89,.93],f=[0,-.84,1.1];return[a,e,m,a,m,d,d,m,f,b,m,e,b,c,m,c,f,m,a,b,e,d,f,c].flat()})();
@@ -881,7 +917,7 @@ function setHold(m,t){if(m.hold===t)return;m.hold=t;if(m.tool)m.arm.remove(m.too
 const heldT=()=>{const c=curI();return c&&c.d>0&&(!swims()||c.t==='saber')?c.t:''};
 
 /* ---------- Koop: Gastgeber rechnet die Welt, Gäste steuern eigenes Schiff und Figur ---------- */
-const NV=8,CO=['#d9503a','#1f8f9c','#dba02a','#7a5bb0'],r2=v=>Math.round(v*100)/100,nn=(v,lo=-5000,hi=5000,f=0)=>typeof v==='number'&&isFinite(v)?clamp(v,lo,hi):f,cleanN=v=>String(v??'').replace(/[^\p{L}\p{N} ._-]/gu,'').trim().slice(0,16);
+const NV=9,CO=['#d9503a','#1f8f9c','#dba02a','#7a5bb0'],r2=v=>Math.round(v*100)/100,nn=(v,lo=-5000,hi=5000,f=0)=>typeof v==='number'&&isFinite(v)?clamp(v,lo,hi):f,cleanN=v=>String(v??'').replace(/[^\p{L}\p{N} ._-]/gu,'').trim().slice(0,16);
 const canCoop=!window.claude?.use&&'RTCPeerConnection' in window;
 let myName='',uid='';try{myName=localStorage.getItem('salzwind-name')||'';uid=localStorage.getItem('salzwind-uid')||''}catch(e){}
 if(!/^[a-z0-9]{16}$/.test(uid)){uid=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]||'x').join('');try{localStorage.setItem('salzwind-uid',uid)}catch(e){}}
@@ -895,7 +931,7 @@ const mates=()=>[...REM.values()].filter(r=>r.g);
 const crew=()=>{P.ft=!!foot;return[P,...mates()]};
 const walkers=()=>[...(foot&&!foot.sw&&!foot.up?[{x:foot.x,z:foot.z,me:1}]:[]),...mates().filter(r=>r.ft&&!r.swim&&!r.hi).map(r=>({x:r.fx,z:r.fz,r}))];
 const bump=(k,n)=>{if(NET.cl)NET.up({t:'st',k,n});else S.st[k]+=n};
-const grant=(a,m)=>{const g={};for(const k of FD){const v=floor(nn(a?.[k],0,20));if(v){addItem(k,v);g[k]=v}}for(const k in RN){const v=floor(nn(a?.[k],0,99));if(v){S.res[k]+=v;g[k]=v}}const cr=min(floor(nn(a?.crew,0,5)),capC()-S.crew);if(cr>0){S.crew+=cr;g.crew=cr}hudRes();if(m)toast(m+ct(g),2.6);tone(494,659)};
+const grant=(a,m)=>{const g={};for(const k of FD){const v=floor(nn(a?.[k],0,20));if(v){addItem(k,v);g[k]=v}}for(const k in RN){const v=floor(nn(a?.[k],0,99));if(v){S.res[k]+=v;g[k]=v}}const cr=min(floor(nn(a?.crew,0,5)),capC()-S.crew);if(cr>0){S.crew+=cr;g.crew=cr}hudRes();if(m)toast(txr(m)+ct(g),2.6);tone(494,659)};
 function tag(name,c){const v=document.createElement('canvas');v.width=512;v.height=96;const x=v.getContext('2d');x.font='800 52px "Alegreya Sans",sans-serif';x.textAlign='center';const w=x.measureText(name).width+50;x.fillStyle=c;x.beginPath();x.roundRect(256-w/2,8,w,80,20);x.fill();x.fillStyle='#fff';x.fillText(name,256,66);const s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(v),depthTest:false,transparent:true}));s.material.map.colorSpace=T.SRGBColorSpace;s.scale.set(11,2.06,1);s.renderOrder=9;sc.add(s);return s}
 const meState=()=>[P.x,P.z,P.h,P.v,P.sail,P.hp,P.max,S.up.hull,S.up.sail,S.up.gun,foot?foot.deck!=null?4:foot.ride!=null?3:foot.sw?2:1:0,foot?foot.x:0,foot?foot.z:0,foot?foot.h:0,foot&&foot.st?1:0,swing,TL.indexOf(heldT()),trim,foot?foot.jy||0:0,foot?foot.y:0,S.crew,foot&&foot.deck!=null?foot.deck*2+foot.side:-1,foot&&foot.ride!=null?foot.ride:-1].map(r2);
 function setMate(r,a){if(!Array.isArray(a)||a.length<23)return;const u=[7,8,9].map(i=>floor(nn(a[i],0,3))),k=u.join();
@@ -915,7 +951,7 @@ function applyWorld(m,first){const t=nn(m.tm,0,1e9);if(abs(t-time)>.6)time=t;els
  const B=(Array.isArray(m.b)?m.b:[]).slice(0,200).filter(b=>Object.hasOwn(BG,b[0])),k=JSON.stringify(B);if(k!==NET.bk){NET.bk=k;const same=b=>B.some(q=>q[0]===b.t&&abs(q[1]-b.x)<.02&&abs(q[2]-b.z)<.02);for(let i=blds.length-1;i>=0;i--)if(!same(blds[i])){rm(blds[i]);blds.splice(i,1)}for(const q of B)if(!blds.some(b=>b.t===q[0]&&abs(q[1]-b.x)<.02&&abs(q[2]-b.z)<.02))addB({t:q[0],x:nn(q[1]),z:nn(q[2]),r:nn(q[3])})}
  const D=new Map((Array.isArray(m.n)?m.n:[]).map(n=>[n[0],nn(n[1],0,9)]));nodes.forEach((n,i)=>{if(n.tc&&time-n.tc<1.5&&time>=n.tc)return;const mx0=NODE[n.t][2],h=D.has(i)?D.get(i):mx0,dd=h<=0?1:0;if((n.dead>0?1:0)!==dd){n.dead=dd;setNode(n)}n.hp=h});
  for(const q of['land','wood','stone','up','sunk','boss'])S.st[q]=nn(m.st?.[q],0,1e6);S.st.chest=(Array.isArray(m.st?.chest)?m.st.chest:[]).filter(c=>IS[c]);chests.forEach(c=>c.g.visible=!S.st.chest.includes(c.k));
- const q=floor(nn(m.q,0,Q.length-1));if(!first&&q>S.q){S.res.gold+=15*(q-S.q);tone(523,659,784);toast(q===Q.length-1?'Die Nebelkrähe ist versenkt. Das Meer gehört euch!':'Auftrag erfüllt',3);hudRes()}S.q=q}
+ const q=floor(nn(m.q,0,Q.length-1));if(!first&&q>S.q){S.res.gold+=15*(q-S.q);tone(523,659,784);toast(q===Q.length-1?txt`Die Nebelkrähe ist versenkt. Das Meer gehört euch!`:txt`Auftrag erfüllt`,3);hudRes()}S.q=q}
 function applyFast(m){const F=Array.isArray(m.f)?m.f.slice(0,30):[],ids=new Set(F.map(f=>f[0]));for(let i=foes.length-1;i>=0;i--)if(!ids.has(foes[i].id)){rm(foes[i]);foes.splice(i,1)}
  for(const a of F){let f=foes.find(f=>f.id===a[0]);if(!f){f=foe(floor(nn(a[1],0,3)),nn(a[2]),nn(a[3]));f.id=a[0];f.h=nn(a[4],-1e6,1e6);foes.push(f)}f.nx=nn(a[2]);f.nz=nn(a[3]);f.nh=nn(a[4],-1e6,1e6);f.v=nn(a[5],0,40);f.sail=nn(a[6],0,1);f.hp=nn(a[7],-999,999);f.crew=nn(a[8],0,20,3)}
  (Array.isArray(m.c)?m.c:[]).forEach((a,i)=>{const c=crabs[i];if(!c)return;if(!a){c.dead=1;c.g.visible=false;return}if(c.dead>0){c.x=nn(a[0]);c.z=nn(a[1])}c.dead=0;c.g.visible=true;c.nx=nn(a[0]);c.nz=nn(a[1]);c.nr=nn(a[2],-1e6,1e6)});
@@ -924,11 +960,11 @@ function applyFast(m){const F=Array.isArray(m.f)?m.f.slice(0,30):[],ids=new Set(
 function glide(f,dt){if(f.hp<=0){sinking(f,dt);return}f.nx=(f.nx??f.x)+sin(f.nh??f.h)*f.v*dt;f.nz=(f.nz??f.z)+cos(f.nh??f.h)*f.v*dt;const k=1-Math.exp(-dt*7);if(hypot(f.nx-f.x,f.nz-f.z)>40){f.x=f.nx;f.z=f.nz}f.x+=(f.nx-f.x)*k;f.z+=(f.nz-f.z)*k;f.h+=wrap((f.nh??f.h)-f.h)*k;pose(f,dt);const dx=P.x-f.x,dz=P.z-f.z,d=hypot(dx,dz)||1;if(d<11&&!foot){P.x+=dx/d*(11-d)*.5;P.z+=dz/d*(11-d)*.5}}
 /* Nachrichten */
 function takeBall(b,by){if(!Array.isArray(b)||b.length<8)return;const v=b.slice(0,6).map(q=>nn(q)),team=NET.host?'p':b[7]==='e'?'e':'p';addBall({x:v[0],y:v[1],z:v[2],vx:clamp(v[3],-70,70),vy:clamp(v[4],-70,70),vz:clamp(v[5],-70,70),dmg:nn(b[6],0,14),team,l:6});noise(700,50,.7,.4*vol({x:v[0],z:v[2]}));if(NET.host)NET.all({t:'ball',b:[...v,nn(b[6],0,14),'p']},by)}
-function crabHit(c,who,d=1){if(c.dead>0)return;c.hp-=d;c.cd=.8;if(c.hp<=0){c.dead=90;c.g.visible=false;who?tx(who.c,{t:'grant',a:{crab:2},m:'Krabbe erlegt: '}):grant({crab:2},'Krabbe erlegt: ')}}
-function chestOpen(t,name){if(!t.g.visible)return;t.g.visible=false;S.st.chest.push(t.k);const m=(name?name+' hebt einen Schatz: ':'Schatz gehoben: ');grant({gold:35,cloth:5},m);NET.all({t:'grant',a:{gold:35,cloth:5},m:(name||myName)+' hebt einen Schatz: '});tone(523,659,784,1047);puff(t.x,land(t.x,t.z)+1,t.z,16,'#ffd45e',{s:.25,up:6});save()}
+function crabHit(c,who,d=1){if(c.dead>0)return;c.hp-=d;c.cd=.8;if(c.hp<=0){c.dead=90;c.g.visible=false;who?tx(who.c,{t:'grant',a:{crab:2},m:txm`Krabbe erlegt: `}):grant({crab:2},txm`Krabbe erlegt: `)}}
+function chestOpen(t,name){if(!t.g.visible)return;t.g.visible=false;S.st.chest.push(t.k);const m=(name?txm`${name} hebt einen Schatz: `:txm`Schatz gehoben: `);grant({gold:35,cloth:5},m);NET.all({t:'grant',a:{gold:35,cloth:5},m:txm`${name||myName} hebt einen Schatz: `});tone(523,659,784,1047);puff(t.x,land(t.x,t.z)+1,t.z,16,'#ffd45e',{s:.25,up:6});save()}
 function fromGuest(r,m){if(!m||typeof m!=='object')return;r.seen=performance.now();
- if(m.t==='hi'&&!r.ok){if(m.v!==NV){tx(r.c,{t:'no',m:'Eure Spielversionen passen nicht zusammen. Bitte beide die Seite neu laden.'});return}if([...REM.values()].filter(q=>q.ok).length>=3){tx(r.c,{t:'no',m:'Diese Runde ist schon voll.'});return}
-  r.name=cleanN(m.n)||'Gast';r.uid=/^[a-z0-9]{16}$/.test(m.u)?m.u:null;const us=new Set([...REM.values()].filter(q=>q.ok).map(q=>q.idx));r.idx=[1,2,3].find(i=>!us.has(i));r.ok=true;tx(r.c,{t:'ok',id:r.id,idx:r.idx,prof:r.uid&&S.guests?.[r.uid]||null,w:worldMsg()});crewMsg();toast(r.name+' ist dabei',3);NET.all({t:'say',m:r.name+' ist dabei'},r.id);tone(523,784);drawCoop();return}
+ if(m.t==='hi'&&!r.ok){if(m.v!==NV){tx(r.c,{t:'no',m:txm`Eure Spielversionen passen nicht zusammen. Bitte beide die Seite neu laden.`});return}if([...REM.values()].filter(q=>q.ok).length>=3){tx(r.c,{t:'no',m:txm`Diese Runde ist schon voll.`});return}
+  r.name=cleanN(m.n)||txt`Gast`;r.uid=/^[a-z0-9]{16}$/.test(m.u)?m.u:null;const us=new Set([...REM.values()].filter(q=>q.ok).map(q=>q.idx));r.idx=[1,2,3].find(i=>!us.has(i));r.ok=true;tx(r.c,{t:'ok',id:r.id,idx:r.idx,prof:r.uid&&S.guests?.[r.uid]||null,w:worldMsg()});crewMsg();toast(txt`${r.name} ist dabei`,3);NET.all({t:'say',m:txm`${r.name} ist dabei`},r.id);tone(523,784);drawCoop();return}
  if(!r.ok)return;
  if(m.t==='me'){if(Array.isArray(m.a)&&m.a.length===23){r.last=m.a.map(v=>nn(v,-1e6,1e6));setMate(r,r.last)}}
  else if(m.t==='ball')takeBall(m.b,r.id);
@@ -936,8 +972,8 @@ function fromGuest(r,m){if(!m||typeof m!=='object')return;r.seen=performance.now
  else if(m.t==='crab'){const c=crabs[m.i];if(c)crabHit(c,r,floor(nn(m.d,1,3,1)))}
  else if(m.t==='shark'){const c=sharks[m.i];if(c)sharkHit(c,r)}
  else if(m.t==='chest'){const t=chests.find(c=>c.k===m.k);if(t)chestOpen(t,r.name)}
- else if(m.t==='take'){const i=loot.findIndex(l=>l.id===m.i);if(i>=0){const a=lootGain(loot[i]);rm(loot[i]);loot.splice(i,1);refill();tx(r.c,{t:'grant',a,m:'Geborgen: '})}}
- else if(m.t==='bld'){const b=m.b;if(b&&Object.hasOwn(BG,b.t)&&blds.length<200){addB({t:b.t,x:nn(b.x),z:nn(b.z),r:nn(b.r)});toast(r.name+' hat gebaut: '+BN[b.t]);NET.slow=0}}
+ else if(m.t==='take'){const i=loot.findIndex(l=>l.id===m.i);if(i>=0){const a=lootGain(loot[i]);rm(loot[i]);loot.splice(i,1);refill();tx(r.c,{t:'grant',a,m:txm`Geborgen: `})}}
+ else if(m.t==='bld'){const b=m.b;if(b&&Object.hasOwn(BG,b.t)&&blds.length<200){addB({t:b.t,x:nn(b.x),z:nn(b.z),r:nn(b.r)});toast(txt`${r.name} hat gebaut: ${BN[b.t]}`);NET.slow=0}}
  else if(m.t==='board'||m.t==='bwin'||m.t==='bfree')boardMsg(r,m);
  else if(m.t==='rt'){if(m.to===-1){NET.all({t:'rt',f:r.id,m:m.m},r.id);bMsg(r.id,m.m)}else if(m.to===0)bMsg(r.id,m.m);else if(REM.get(m.to)?.ok)tx(REM.get(m.to).c,{t:'rt',f:r.id,m:m.m})}
  else if(m.t==='raze'){const q=m.b;if(Array.isArray(q)){const b=blds.find(b=>b.t===q[0]&&abs(b.x-q[1])<.05&&abs(b.z-q[2])<.05);if(b)razeB(b,r)}}
@@ -946,43 +982,43 @@ function fromGuest(r,m){if(!m||typeof m!=='object')return;r.seen=performance.now
 const prof=p=>{if(!p||typeof p!=='object')return null;const o={res:{},up:{},hp:nn(p.hp,1,999,100),inv:cleanInv(p.inv),crew:floor(nn(p.crew,1,13,4))};for(const k in RN)o.res[k]=floor(nn(p.res?.[k],0,99999));for(const k of['hull','sail','gun','crew'])o.up[k]=floor(nn(p.up?.[k],0,3));return o};
 const crewMsg=()=>NET.all({t:'crew',l:[[0,myName,0],...[...REM.values()].filter(r=>r.ok).map(r=>[r.id,r.name,r.idx])]});
 function fromHost(m){if(!m||typeof m!=='object')return;NET.seen=performance.now();
- if(m.t==='no'){leave(String(m.m).slice(0,120));return}
- if(m.t==='ok'&&!NET.cl){NET.on=NET.cl=true;NET.id=m.id;NET.idx=floor(nn(m.idx,1,3,1));NET.bk='';clearTimeout(NET.to);S=blank();S.isl=floor(nn(m.w?.i,IMIN,IMAX,IMIN));const p=prof(m.prof);if(p){S.res=p.res;S.up=p.up;S.inv=p.inv;S.crew=min(p.crew,capC());S.hp=min(p.hp,100+p.up.hull*60)}S.x=28+NET.idx*20;S.z=-118-NET.idx*9;dress();reset();[...foes,...loot,...blds].forEach(rm);foes=[];loot=[];blds=[];applyWorld(m.w||{},true);grass.at[0]=1e9;shut();begin();first=true;ticker(true);toast('Willkommen an Bord, '+myName,3);drawCoop();return}
+ if(m.t==='no'){leave(txr(m.m));return}
+ if(m.t==='ok'&&!NET.cl){NET.on=NET.cl=true;NET.id=m.id;NET.idx=floor(nn(m.idx,1,3,1));NET.bk='';clearTimeout(NET.to);S=blank();S.isl=floor(nn(m.w?.i,IMIN,IMAX,IMIN));const p=prof(m.prof);if(p){S.res=p.res;S.up=p.up;S.inv=p.inv;S.crew=min(p.crew,capC());S.hp=min(p.hp,100+p.up.hull*60)}S.x=28+NET.idx*20;S.z=-118-NET.idx*9;dress();reset();[...foes,...loot,...blds].forEach(rm);foes=[];loot=[];blds=[];applyWorld(m.w||{},true);grass.at[0]=1e9;shut();begin();first=true;ticker(true);toast(txt`Willkommen an Bord, ${myName}`,3);drawCoop();return}
  if(!NET.cl)return;
- if(m.t==='s')applyFast(m);else if(m.t==='w')applyWorld(m);else if(m.t==='ball')takeBall(m.b);else if(m.t==='say')toast(String(m.m).slice(0,80),3);else if(m.t==='grant')grant(m.a,String(m.m||'').slice(0,60));else if(m.t==='rt')bMsg(m.f,m.m);else if(m.t==='bok'){if(!foot&&foes.some(f=>f.id===m.i))startB('f',m.i);else NET.up({t:'bfree',i:m.i})}else if(m.t==='bite')bite(nn(m.d,1,20,12));
- else if(m.t==='crew'){const l=(Array.isArray(m.l)?m.l:[]).slice(0,4).filter(c=>c[0]!==NET.id),ids=new Set(l.map(c=>c[0]));for(const r of[...REM.values()])if(!ids.has(r.id))dropMate(r);for(const c of l)if(!REM.has(c[0]))REM.set(c[0],{id:c[0],name:cleanN(c[1])||'Gast',idx:floor(nn(c[2],0,3))});drawCoop()}}
+ if(m.t==='s')applyFast(m);else if(m.t==='w')applyWorld(m);else if(m.t==='ball')takeBall(m.b);else if(m.t==='say')toast(txr(m.m),3);else if(m.t==='grant')grant(m.a,m.m);else if(m.t==='rt')bMsg(m.f,m.m);else if(m.t==='bok'){if(!foot&&foes.some(f=>f.id===m.i))startB('f',m.i);else NET.up({t:'bfree',i:m.i})}else if(m.t==='bite')bite(nn(m.d,1,20,12));
+ else if(m.t==='crew'){const l=(Array.isArray(m.l)?m.l:[]).slice(0,4).filter(c=>c[0]!==NET.id),ids=new Set(l.map(c=>c[0]));for(const r of[...REM.values()])if(!ids.has(r.id))dropMate(r);for(const c of l)if(!REM.has(c[0]))REM.set(c[0],{id:c[0],name:cleanN(c[1])||txt`Gast`,idx:floor(nn(c[2],0,3))});drawCoop()}}
 function netTick(dt){if(!NET.on)return;const now=performance.now();NET.fast-=dt;NET.slow-=dt;NET.pr-=dt;
  if(NET.fast<=0){NET.fast=.08;NET.host?REM.size&&NET.all(fastMsg()):NET.up({t:'me',a:meState()})}
  if(NET.host){if(NET.slow<=0){NET.slow=.5;NET.all(worldMsg())}for(const r of[...REM.values()])if(now-r.seen>15000)lost(r)}
- else{if(NET.pr<=0){NET.pr=4;NET.up({t:'prof',p:{res:S.res,up:S.up,crew:S.crew,hp:P.hp,inv:S.inv}})}if(now-NET.seen>15000)leave('Die Verbindung zum Gastgeber ist abgerissen.')}}
-const lost=r=>{if(!REM.has(r.id))return;dropMate(r);if(r.ok){crewMsg();toast(r.name+' ist gegangen',3);NET.say(r.name+' ist gegangen');save()}};
+ else{if(NET.pr<=0){NET.pr=4;NET.up({t:'prof',p:{res:S.res,up:S.up,crew:S.crew,hp:P.hp,inv:S.inv}})}if(now-NET.seen>15000)leave(txt`Die Verbindung zum Gastgeber ist abgerissen.`)}}
+const lost=r=>{if(!REM.has(r.id))return;dropMate(r);if(r.ok){crewMsg();toast(txt`${r.name} ist gegangen`,3);NET.say(txm`${r.name} ist gegangen`);save()}};
 // Läuft weiter, wenn der Tab im Hintergrund liegt, sonst stünde die Welt für alle still
 let tk=null,tl=0;function ticker(on){if(!on){tk?.terminate();tk=null;return}if(tk)return;try{tk=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),50)'])));tk.onmessage=()=>{const n=performance.now();if(document.hidden&&NET.on)for(let d=min(.5,(n-tl)/1000);d>0;d-=.05)step(min(d,.05));tl=n}}catch(e){}}
 /* Verbindung */
 const cs=m=>{$('cmsg').textContent=m},ERR={'peer-unavailable':'Unter diesem Code gibt es gerade keine Runde.','network':'Der Vermittlungsdienst ist nicht erreichbar.','server-error':'Der Vermittlungsdienst ist nicht erreichbar.','socket-error':'Der Vermittlungsdienst ist nicht erreichbar.','browser-incompatible':'Dieser Browser unterstützt keine Direktverbindungen.','webrtc':'Die Direktverbindung kam nicht zustande.'};
 const lib=()=>window.Peer?Promise.resolve():new Promise((a,b)=>{const s=document.createElement('script');s.src='lib/peerjs.min.js';s.onload=a;s.onerror=()=>b(Error('lib'));document.head.append(s)});
 const busy=b=>{$('chost').disabled=$('cjoin').disabled=b};
-const nameOk=()=>{myName=cleanN($('cname').value);if(!myName){cs('Bitte gib zuerst einen Namen ein.');$('cname').focus();return false}try{localStorage.setItem('salzwind-name',myName)}catch(e){}return true};
+const nameOk=()=>{myName=cleanN($('cname').value);if(!myName){cs(txt`Bitte gib zuerst einen Namen ein.`);$('cname').focus();return false}try{localStorage.setItem('salzwind-name',myName)}catch(e){}return true};
 const newPeer=id=>{const o={debug:0,...(window.SALZWIND_PEER||{})};return id?new Peer(id,o):new Peer(o)};
-async function hostRound(again=0){if(!nameOk())return;busy(true);cs('Runde wird eröffnet …');try{await lib()}catch(e){busy(false);cs('Die Koop-Dateien fehlen.');return}
+async function hostRound(again=0){if(!nameOk())return;busy(true);cs(txt`Runde wird eröffnet …`);try{await lib()}catch(e){busy(false);cs(txt`Die Koop-Dateien fehlen.`);return}
  const code=Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%32]).join(''),p=NET.peer=newPeer('salzwind-'+NV+'-'+code);let nid=1;
  p.on('open',()=>{if(NET.peer!==p||NET.on)return;busy(false);Object.assign(NET,{on:true,host:true,code,id:0,idx:0});ticker(true);if(mode==='menu'){begin();first=true}cs('');drawCoop()});
  p.on('connection',c=>{const r={id:nid++,c,seen:performance.now(),name:'',ok:false};if(REM.size>=8){c.close();return}REM.set(r.id,r);c.on('data',m=>fromGuest(r,m));c.on('close',()=>lost(r));c.on('error',()=>lost(r))});
  p.on('disconnected',()=>{if(NET.peer===p&&!p.destroyed)setTimeout(()=>{try{NET.peer===p&&p.reconnect()}catch(e){}},3000)});
- p.on('error',e=>{if(e.type==='unavailable-id'&&again<3){p.destroy();hostRound(again+1);return}if(!NET.on){p.destroy();NET.peer=null;busy(false);cs(ERR[e.type]||'Die Runde ließ sich nicht eröffnen.')}})}
-async function joinRound(){if(!nameOk())return;const code=$('ccode').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==6){cs('Der Code hat sechs Zeichen.');return}busy(true);cs('Verbinde …');save();try{await lib()}catch(e){busy(false);cs('Die Koop-Dateien fehlen.');return}
- const p=NET.peer=newPeer();NET.to=setTimeout(()=>{if(!NET.on)leave('Keine Verbindung. Vielleicht blockiert eines der Netzwerke Direktverbindungen.')},25000);
- p.on('open',()=>{const c=NET.con=p.connect('salzwind-'+NV+'-'+code,{reliable:true,serialization:'json'});NET.code=code;c.on('open',()=>tx(c,{t:'hi',v:NV,n:myName,u:uid}));c.on('data',fromHost);c.on('close',()=>{if(NET.peer===p)leave('Der Gastgeber hat die Runde beendet.')})});
- p.on('error',e=>{if(!NET.on)leave(ERR[e.type]||'Die Verbindung kam nicht zustande.')})}
+ p.on('error',e=>{if(e.type==='unavailable-id'&&again<3){p.destroy();hostRound(again+1);return}if(!NET.on){p.destroy();NET.peer=null;busy(false);cs(ERR[e.type]&&txk(ERR[e.type])||txt`Die Runde ließ sich nicht eröffnen.`)}})}
+async function joinRound(){if(!nameOk())return;const code=$('ccode').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==6){cs(txt`Der Code hat sechs Zeichen.`);return}busy(true);cs(txt`Verbinde …`);save();try{await lib()}catch(e){busy(false);cs(txt`Die Koop-Dateien fehlen.`);return}
+ const p=NET.peer=newPeer();NET.to=setTimeout(()=>{if(!NET.on)leave(txt`Keine Verbindung. Vielleicht blockiert eines der Netzwerke Direktverbindungen.`)},25000);
+ p.on('open',()=>{const c=NET.con=p.connect('salzwind-'+NV+'-'+code,{reliable:true,serialization:'json'});NET.code=code;c.on('open',()=>tx(c,{t:'hi',v:NV,n:myName,u:uid}));c.on('data',fromHost);c.on('close',()=>{if(NET.peer===p)leave(txt`Der Gastgeber hat die Runde beendet.`)})});
+ p.on('error',e=>{if(!NET.on)leave(ERR[e.type]&&txk(ERR[e.type])||txt`Die Verbindung kam nicht zustande.`)})}
 // Gast kehrt in sein eigenes Spiel zurück, Gastgeber spielt allein weiter
 function leave(msg=''){clearB();const cl=NET.cl,p=NET.peer;clearTimeout(NET.to);if(cl&&NET.con?.open)NET.up({t:'prof',p:{res:S.res,up:S.up,crew:S.crew,hp:P.hp,inv:S.inv}});for(const r of[...REM.values()])dropMate(r);Object.assign(NET,{on:false,host:false,cl:false,peer:null,con:null,code:'',idx:0,id:0});ticker(false);busy(false);setTimeout(()=>{try{p?.destroy()}catch(e){}},cl?250:0);
- if(cl){dress();S=blank();had=false;try{had=load(JSON.parse(localStorage.getItem(KEY)))}catch(e){}nodes.forEach(n=>{n.hp=NODE[n.t][2];n.dead=0;setNode(n)});mode='menu';reset();$('hud').hidden=true;$('start').hidden=false;$('play').textContent=had?'Weitersegeln':'In See stechen';$('fresh').hidden=!had}
+ if(cl){dress();S=blank();had=false;try{had=load(JSON.parse(localStorage.getItem(KEY)))}catch(e){}nodes.forEach(n=>{n.hp=NODE[n.t][2];n.dead=0;setNode(n)});mode='menu';reset();$('hud').hidden=true;$('start').hidden=false;$('play').textContent=had?txt`Weitersegeln`:txt`In See stechen`;$('fresh').hidden=!had}
  if(cl||!$('coop').hidden)show('coop');drawCoop();cs(msg)}
 function dress(){const v=man.g.visible;sc.remove(man.g);man=mkMan(CO[NET.idx]);man.g.visible=v}
-function drawCoop(){const o=NET.on;$('csetup').hidden=o;$('cround').hidden=!o;if(!o)return;$('cshow').textContent=NET.code;$('cinfo').textContent=NET.host?'Gib diesen Code oder den Link an deine Mitspieler. Die Runde endet, wenn du die Seite schließt.':'Du bist zu Gast. Dein Schiff und deine Vorräte merkt sich die Welt des Gastgebers.';$('cleave').textContent=NET.host?'Runde beenden':'Runde verlassen';
- const L=$('clist');L.textContent='';for(const[n,i,me]of[[myName,NET.idx,1],...[...REM.values()].filter(r=>r.name).map(r=>[r.name,r.idx])]){const d=document.createElement('div'),b=document.createElement('i');b.style.background=CO[i];d.append(b,n+(me?' (du)':''));L.append(d)}}
-$('chost').onclick=()=>hostRound();$('cjoin').onclick=joinRound;$('cleave').onclick=e=>sure(e.target,'Wirklich beenden?',()=>leave('Runde beendet.'));
-$('ccopy').onclick=async()=>{const l=location.href.split('#')[0]+'#koop-'+NET.code;try{await navigator.clipboard.writeText(l);cs('Link kopiert.')}catch(e){cs(l)}};
+function drawCoop(){const o=NET.on;$('csetup').hidden=o;$('cround').hidden=!o;if(!o)return;$('cshow').textContent=NET.code;$('cinfo').textContent=NET.host?txt`Gib diesen Code oder den Link an deine Mitspieler. Die Runde endet, wenn du die Seite schließt.`:txt`Du bist zu Gast. Dein Schiff und deine Vorräte merkt sich die Welt des Gastgebers.`;$('cleave').textContent=NET.host?txt`Runde beenden`:txt`Runde verlassen`;
+ const L=$('clist');L.textContent='';for(const[n,i,me]of[[myName,NET.idx,1],...[...REM.values()].filter(r=>r.name).map(r=>[r.name,r.idx])]){const d=document.createElement('div'),b=document.createElement('i');b.style.background=CO[i];d.append(b,n+(me?txt` (du)`:''));L.append(d)}}
+$('chost').onclick=()=>hostRound();$('cjoin').onclick=joinRound;$('cleave').onclick=e=>sure(e.target,txt`Wirklich beenden?`,()=>leave(txt`Runde beendet.`));
+$('ccopy').onclick=async()=>{const l=location.href.split('#')[0]+'#koop-'+NET.code;try{await navigator.clipboard.writeText(l);cs(txt`Link kopiert.`)}catch(e){cs(l)}};
 const openC=()=>{show('coop');$('cname').value=myName;drawCoop();cs('')};$('kbtn').onclick=$('scoop').onclick=openC;$('kbtn').hidden=$('scoop').hidden=!canCoop;document.querySelectorAll('.ck').forEach(e=>e.hidden=!canCoop);
 addEventListener('pagehide',()=>{try{NET.peer?.destroy()}catch(e){}});
 
@@ -997,28 +1033,28 @@ function onDeck(s,x,z){z=clamp(z,-.25*s.L,.36*s.L);const t=z/s.L+.5,w=max(.3,(t<
 const canBoard=()=>{let b=null,m=20;for(const f of foes){if(f.hp<=0)continue;const d=dist(f);if(d<m){m=d;b=f}}return b};
 const nearMate=()=>{let b=null,m=22;for(const r of mates()){if(r.ft||r.hp<=0)continue;const d=hypot(r.x-P.x,r.z-P.z);if(d<m){m=d;b=r}}return b};
 const myB=()=>foot&&foot.deck!=null?BATT.get(foot.deck):null;
-function askBoard(f){if(NET.cl){NET.up({t:'board',i:f.id});toast('Enterhaken fliegen …',1.5)}else if(f.bd==null&&f.hp>0)startB('f',f.id)}
+function askBoard(f){if(NET.cl){NET.up({t:'board',i:f.id});toast(txt`Enterhaken fliegen …`,1.5)}else if(f.bd==null&&f.hp>0)startB('f',f.id)}
 function startB(k,g){const s=shipOf(k,g);if(!s||foot)return;const[lx]=toL(s,P.x,P.z),b={o:NET.id,k,g,mine:true,sd:lx<0?-1:1,u:[],n:1,r:[S.crew,k==='f'?s.crew:s.crew||4],dead:[0,0],t:0,net:0,sp:0,figs:new Map};
- BATT.set(b.o,b);if(k==='f'&&!NET.cl)s.bd=0;P.v=0;P.sail=0;goDeck(b,0);noise(900,120,.6,.5);toast(k==='f'?'Entern! Säbel raus!':'Duell gegen '+s.name+'!',2)}
+ BATT.set(b.o,b);if(k==='f'&&!NET.cl)s.bd=0;P.v=0;P.sail=0;goDeck(b,0);noise(900,120,.6,.5);toast(k==='f'?txt`Entern! Säbel raus!`:txt`Duell gegen ${s.name}!`,2)}
 function goDeck(b,side){const s=shipOf(b.k,b.g),q=onDeck(s,(side?-1:1)*b.sd*9,rnd(-1,1)*s.L*.1);foot={...(foot||{}),x:s.x,z:s.z,y:0,h:s.h,st:0,sw:false,jy:0,vy:0,up:true,deck:b.o,side,lx:q[0],lz:q[1]};man.g.visible=true;const i=own('saber');if(i>=0&&i<10)S.sel=i;drawBar();cy=s.h+(side?1:-1)*b.sd*PI/2;cp=.62;cd=11;fishP=0}
 function offDeck(){if(!foot)return;if(foot.ride!=null){foot.deck=null;cd=24;return}foot=null;man.g.visible=false;cy=0;cp=.34;cd=36;grass.at[0]=1e9}
 function dropB(b){for(const f of b.figs.values())sc.remove(f.g);b.figs.clear();BATT.delete(b.o);shipOf(b.k,b.g)?.hideCrew?.(false);shipPid(b.o)?.hideCrew?.(false);if(foot&&foot.deck===b.o)offDeck()}
 function clearB(){for(const b of[...BATT.values()])dropB(b);if(foot&&foot.up){foot=null;man.g.visible=false}for(const f of foes)f.bd=null}
 // w: 0 Angreifer gewinnen, 1 Verteidiger, -1 abgebrochen
-function endB(b,w,msg,pay){const s=shipOf(b.k,b.g);if(b.k==='f'){const l=min(S.crew-1,Math.ceil(b.dead[0]*.5));if(l>0)S.crew-=l;if(l>0)msg+=` ${l} ${l>1?'Matrosen':'Matrose'} verloren.`}
+function endB(b,w,msg,pay){const s=shipOf(b.k,b.g);if(b.k==='f'){const l=min(S.crew-1,Math.ceil(b.dead[0]*.5));if(l>0)S.crew-=l;if(l>0)msg+=l>1?txt` ${l} Matrosen verloren.`:txt` Ein Matrose verloren.`}
  NET.cast({t:'be',o:b.o,w,k:b.k,g:b.g});if(b.k==='f'){if(w===0){NET.cl?NET.up({t:'bwin',i:b.g}):winFoe(s,0)}else{if(s){s.calm=time+9;s.bd=null}if(NET.cl)NET.up({t:'bfree',i:b.g})}}
  else{pvpT=time+45;S.php=max(S.php,60);if(w===1&&pay){const n=stake();if(n){S.res.gold-=n;NET.send(b.g,{t:'bgold',n})}}}
  dropB(b);if(s&&w!==0&&!foot){P.x+=cos(s.h)*b.sd*6;P.z-=sin(s.h)*b.sd*6}hudRes();toast(msg,3.5);save()}
 const stake=()=>min(50,floor(S.res.gold*.2));
 function winFoe(f,id){if(!f||f.hp<=0)return;f.hp=0;f.down=1;f.bd=null;S.st.sunk++;if(f.boss)S.st.boss=1;tone(392,523,659,784);
- const a={gold:18+f.lvl*22,wood:6+f.lvl*4,cloth:3+f.lvl*2,food:8+f.lvl*6,crew:1+floor(rnd(2))},m=(f.boss?'Die Nebelkrähe':'Räuber')+' geentert: ';
+ const a={gold:18+f.lvl*22,wood:6+f.lvl*4,cloth:3+f.lvl*2,food:8+f.lvl*6,crew:1+floor(rnd(2))},m=f.boss?txm`Die Nebelkrähe geentert: `:txm`Räuber geentert: `;
  const give=r=>tx(r.c,{t:'grant',a,m});if(id===0)grant(a,m);else if(foot&&(foot.ride===id))grant(a,m);for(const r of mates())if(r.id===id||r.rid===id)give(r);save()}
 function hurtU(b,u,n){u.hp-=n;const s=shipOf(b.k,b.g);if(s){const w=toW(s,u.x,dkY(s)+1.1,u.z);puff(w.x,w.y,w.z,3,['#f4e6cf','#c9a27a'],{v:1.6,up:1.6,s:.13,l:.4})}if(u.hp<=0){b.u.splice(b.u.indexOf(u),1);b.dead[u.s]++;noise(700,160,.2,.25)}}
 function hurtMe(n){if(!foot||foot.deck==null)return;S.php-=n;hurt=.6;noise(2200,500,.12,.25)}
-function koDeck(){const b=myB();S.php=45;hurt=1;if(!b){offDeck();return}if(b.mine){endB(b,1,'Zurückgeschlagen! Deine Leute ziehen dich an Bord.',true);return}
- if(b.k==='p'&&b.g===NET.id){if(!b.ko){b.ko=true;NET.send(b.o,{t:'bko'})}return}foot.out=b.o;toast('Ausgeknockt! Zurück in den Ausguck.',3);offDeck()}
+function koDeck(){const b=myB();S.php=45;hurt=1;if(!b){offDeck();return}if(b.mine){endB(b,1,txt`Zurückgeschlagen! Deine Leute ziehen dich an Bord.`,true);return}
+ if(b.k==='p'&&b.g===NET.id){if(!b.ko){b.ko=true;NET.send(b.o,{t:'bko'})}return}foot.out=b.o;toast(txt`Ausgeknockt! Zurück in den Ausguck.`,3);offDeck()}
 /* Kampf beim Enternden berechnen */
-function simB(b,dt){const s=shipOf(b.k,b.g);if(!s||s.hp<=0||b.k==='p'&&!s.g){endB(b,-1,s?'Das Schiff sinkt unter euch weg!':'Das andere Schiff ist weg.');return}
+function simB(b,dt){const s=shipOf(b.k,b.g);if(!s||s.hp<=0||b.k==='p'&&!s.g){endB(b,-1,s?txt`Das Schiff sinkt unter euch weg!`:txt`Das andere Schiff ist weg.`);return}
  b.t+=dt;b.sp-=dt;const ACT=[b.k==='f'?clamp(2+floor(S.crew/2.6),3,7):4,b.k==='f'?5:4];if(b.sp<=0){b.sp=.8;for(const q of[0,1])if(b.r[q]>0&&b.u.filter(u=>u.s===q).length<ACT[q]){b.r[q]--;const p=onDeck(s,(q?-1:1)*b.sd*9,rnd(-.2,.3)*s.L);b.u.push({id:b.n++,s:q,x:p[0],z:p[1],h:s.h+(q?1:-1)*b.sd*PI/2,hp:q&&b.k==='f'?9+(s.lvl||0)*2:9,cd:rnd(.8,1.7),mv:0,sw:0})}}
  const cap=[{s:0,me:1,x:foot.lx,z:foot.lz}];for(const r of mates())if(r.deck&&r.deck.o===b.o){const l=toL(s,r.fx,r.fz);cap.push({s:r.deck.s,r,x:l[0],z:l[1]})}
  for(const u of[...b.u]){if(u.hp<=0)continue;u.cd-=dt;u.sw=max(0,u.sw-dt*3);let t=null,m=99;for(const q of b.u)if(q.s!==u.s){const d=hypot(q.x-u.x,q.z-u.z);if(d<m){m=d;t=q}}for(const q of cap)if(q.s!==u.s){const d=hypot(q.x-u.x,q.z-u.z)-(u.s?.25:0);if(d<m){m=d;t=q}}
@@ -1028,56 +1064,57 @@ function simB(b,dt){const s=shipOf(b.k,b.g);if(!s||s.hp<=0||b.k==='p'&&!s.g){end
  // Eigenes Schiff liegt längsseits
  {const k=1-Math.exp(-dt*3),o=(s.W+P.W)*.5+.5,h=cos(P.h-s.h)<0?s.h+PI:s.h;P.x+=(s.x+cos(s.h)*b.sd*o-P.x)*k;P.z+=(s.z-sin(s.h)*b.sd*o-P.z)*k;P.h+=wrap(h-P.h)*k;P.v=0;P.vh=0}
  b.net-=dt;if(NET.on&&b.net<=0){b.net=.12;NET.cast({t:'bt',o:b.o,k:b.k,g:b.g,sd:b.sd,e:cntB(b),u:b.u.map(u=>[u.id,u.s,r2(u.x),r2(u.z),r2(u.h),u.mv,r2(u.sw)])})}
- if(b.k==='f'&&!b.r[1]&&!b.u.some(u=>u.s))endB(b,0,'Schiff geentert!')}
+ if(b.k==='f'&&!b.r[1]&&!b.u.some(u=>u.s))endB(b,0,txt`Schiff geentert!`)}
 const cntB=b=>b.mine?[0,1].map(q=>b.r[q]+b.u.filter(u=>u.s===q).length):b.e;
 function stepB(dt){for(const b of[...BATT.values()]){if(b.mine)simB(b,dt);else if(time-b.last>4||b.last-time>4){dropB(b);continue}if(!BATT.has(b.o))continue;
   const s=shipOf(b.k,b.g);if(!s||!s.g)continue;s.hideCrew(true);shipPid(b.o)?.hideCrew?.(true);const ids=new Set;
   for(const u of b.u){ids.add(u.id);if(!b.mine){const k=1-Math.exp(-dt*9);u.x+=(u.nx-u.x)*k;u.z+=(u.nz-u.z)*k}let f=b.figs.get(u.id);if(!f){const al=u.s?b.k==='p':1,c=CO[u.s?s.idx??NET.idx:shipPid(b.o)?.idx??NET.idx];f=al?mkMan('#e6d8b8',c):mkMan('#dba02a','#5b3a66','#2b2233');f.g.visible=true;setHold(f,'saber');b.figs.set(u.id,f)}
    f.ph=u.mv?(f.ph||0)+dt*11:0;const w=toW(s,u.x,dkY(s),u.z);poseMan(f,w.x,w.z,u.h,f.ph,u.sw,false,dt,0,w.y)}
   for(const[i,f]of b.figs)if(!ids.has(i)){sc.remove(f.g);b.figs.delete(i)}}
- const b=myB(),e=b&&cntB(b);$('fight').hidden=!e;if(e){const t=`Deine Seite ${e[foot.side]} : ${e[1-foot.side]} Gegner`;if($('fight').textContent!==t)$('fight').textContent=t}}
+ const b=myB(),e=b&&cntB(b);$('fight').hidden=!e;if(e){const t=txt`Deine Seite ${e[foot.side]} : ${e[1-foot.side]} Gegner`;if($('fight').textContent!==t)$('fight').textContent=t}}
 /* Eigene Figur auf Deck und im Ausguck */
 function deckStep(dt){const b=myB(),s=b&&shipOf(b.k,b.g);if(!s){offDeck();return}let x=(held.has('KeyD')?1:0)-(held.has('KeyA')?1:0)+stick.x,y=(held.has('KeyW')?1:0)-(held.has('KeyS')?1:0)-stick.y,l=hypot(x,y);
  if(l>.15){const a=cy+atan2(-x,y),v=6.2*min(1,l)*dt,dx=sin(a)*v,dz=cos(a)*v;[foot.lx,foot.lz]=onDeck(s,foot.lx+dx*cos(s.h)-dz*sin(s.h),foot.lz+dx*sin(s.h)+dz*cos(s.h));foot.h+=wrap(a-foot.h)*min(1,dt*12);foot.st+=dt*11}else foot.st=0;
  const w=toW(s,foot.lx,dkY(s),foot.lz);Object.assign(foot,w);swing=max(0,swing-dt*3);strikeCd-=dt;poseMan(man,w.x,w.z,foot.h,foot.st,swing,false,dt,0,w.y)}
-function rideStep(dt){const r=REM.get(foot.ride);if(!r||!r.g){aboard();toast('Du bist wieder auf deinem Schiff.',2.5);return}
- for(const b of BATT.values())if(foot.out!==b.o&&(b.o===foot.ride||b.k==='p'&&b.g===foot.ride)){goDeck(b,b.o===foot.ride?0:1);toast('Enterkampf! Runter aufs Deck!',2);return}if(foot.out!=null&&!BATT.has(foot.out))foot.out=null;
+function rideStep(dt){const r=REM.get(foot.ride);if(!r||!r.g){aboard();toast(txt`Du bist wieder auf deinem Schiff.`,2.5);return}
+ for(const b of BATT.values())if(foot.out!==b.o&&(b.o===foot.ride||b.k==='p'&&b.g===foot.ride)){goDeck(b,b.o===foot.ride?0:1);toast(txt`Enterkampf! Runter aufs Deck!`,2);return}if(foot.out!=null&&!BATT.has(foot.out))foot.out=null;
  const w=toW(r,r.nest[0]+(NET.idx-1)*.3,r.nest[1],r.nest[2]);Object.assign(foot,w);foot.h=cy;foot.st=0;swing=max(0,swing-dt*3);strikeCd-=dt;poseMan(man,w.x,w.z,cy,0,swing,false,dt,0,w.y)}
-function rideOn(r){P.v=0;P.sail=0;foot={x:r.x,z:r.z,y:r.H,h:r.h,st:0,sw:false,jy:0,vy:0,up:true,deck:null,ride:r.id,out:null};man.g.visible=true;cy=r.h;cp=.34;cd=24;toast('Du fährst bei '+r.name+' im Ausguck mit.',3);save()}
+function rideOn(r){P.v=0;P.sail=0;foot={x:r.x,z:r.z,y:r.H,h:r.h,st:0,sw:false,jy:0,vy:0,up:true,deck:null,ride:r.id,out:null};man.g.visible=true;cy=r.h;cp=.34;cd=24;toast(txt`Du fährst bei ${r.name} im Ausguck mit.`,3);save()}
 function rideOff(){const r=REM.get(foot.ride);if(r&&hypot(P.x-r.x,P.z-r.z)>45)for(let i=0;i<16;i++){const a=r.h+PI/2+i*.4,x=r.x+sin(a)*26,z=r.z+cos(a)*26;if(near(x,z).d>1.3){Object.assign(P,{x,z,h:r.h,v:0,sail:0});break}}aboard()}
 function deckAct(){const b=myB(),s=b&&shipOf(b.k,b.g);if(!s)return null;let t=null,m=2.4;for(const u of b.u)if(u.s!==foot.side){const d=hypot(u.x-foot.lx,u.z-foot.lz);if(d<m){m=d;t=u}}
  let r=null;for(const q of mates())if(q.deck&&q.deck.o===b.o&&q.deck.s!==foot.side){const d=hypot(q.fx-foot.x,q.fz-foot.z);if(d<m){m=d;r=q}}if(!t&&!r)return null;
  const g=heldT(),n=g==='saber'?3:g==='axe'||g==='pick'?2:1,w=r?{x:r.fx,z:r.fz}:toW(s,t.x,0,t.z);
- return{l:n===3?'Zuschlagen':'Zuschlagen (Säbel ist stärker)',h:1,f:()=>hit(w,()=>{if(r)NET.send(r.id,{t:'bd',n:n*4});else if(b.mine)hurtU(b,t,n);else NET.send(b.o,{t:'bh',i:t.id,n});if(n>1)wear(S.sel)})}}
+ return{l:n===3?txt`Zuschlagen`:txt`Zuschlagen (Säbel ist stärker)`,h:1,f:()=>hit(w,()=>{if(r)NET.send(r.id,{t:'bd',n:n*4});else if(b.mine)hurtU(b,t,n);else NET.send(b.o,{t:'bh',i:t.id,n});if(n>1)wear(S.sel)})}}
 /* Zweite Aktion: rechte Maustaste halten */
-function rAct(){if(mode!=='play')return null;if(!foot){const r=nearMate();return r&&pvpT<time?{l:r.name+' entern (Duell)',s:'Entern',f:()=>startB('p',r.id)}:null}
- const b=myB();if(b){if(b.mine)return{l:'Rückzug',s:'Rückzug',f:()=>endB(b,1,'Rückzug aufs eigene Schiff.')};return null}return foot.ride!=null?{l:'Zurück auf dein Schiff',s:'Aussteigen',f:rideOff}:null}
+function rAct(){if(mode!=='play')return null;if(!foot){const r=nearMate();return r&&pvpT<time?{l:txt`${r.name} entern (Duell)`,s:txt`Entern`,f:()=>startB('p',r.id)}:null}
+ const b=myB();if(b){if(b.mine)return{l:txt`Rückzug`,s:txt`Rückzug`,f:()=>endB(b,1,txt`Rückzug aufs eigene Schiff.`)};return null}return foot.ride!=null?{l:txt`Zurück auf dein Schiff`,s:txt`Aussteigen`,f:rideOff}:null}
 function stepR(dt){const a=rAct(),on=a&&(mouse.right||held.has('Demo'));if(!on){rT=0;return a}rT+=dt;if(rT>=1){rT=0;mouse.right=false;held.delete('Demo');a.f();return null}return{...a,on:Math.round(rT*100)}}
 /* Nachrichten zwischen Spielern */
 NET.send=(id,m)=>{if(id===NET.id)bMsg(NET.id,m);else if(NET.host)tx(REM.get(id)?.c,{t:'rt',f:0,m});else NET.up({t:'rt',to:id,m})};
 NET.cast=m=>{if(NET.host)NET.all({t:'rt',f:0,m});else NET.up({t:'rt',to:-1,m})};
 function bMsg(f,m){if(!m||typeof m!=='object')return;const mine=BATT.get(NET.id);
  if(m.t==='bt'){if(m.o!==f||f===NET.id||!['f','p'].includes(m.k))return;let b=BATT.get(f);if(b&&b.g!==m.g){dropB(b);b=null}
-  if(!b){if(m.k==='p'&&m.g===NET.id){if(foot||pvpT>time||P.hp<=0||mine){NET.send(f,{t:'bno'});return}}if(!shipOf(m.k,m.g))return;b={o:f,k:m.k,g:m.g,sd:m.sd<0?-1:1,u:[],e:[0,0],figs:new Map};BATT.set(f,b);if(m.k==='p'&&m.g===NET.id){P.v=0;P.sail=0;closeAll();goDeck(b,1);toast((REM.get(f)?.name||'Jemand')+' entert dich! Verteidige dein Schiff!',3);tone(196,147,196,147)}}
+  if(!b){if(m.k==='p'&&m.g===NET.id){if(foot||pvpT>time||P.hp<=0||mine){NET.send(f,{t:'bno'});return}}if(!shipOf(m.k,m.g))return;b={o:f,k:m.k,g:m.g,sd:m.sd<0?-1:1,u:[],e:[0,0],figs:new Map};BATT.set(f,b);if(m.k==='p'&&m.g===NET.id){P.v=0;P.sail=0;closeAll();goDeck(b,1);toast(txt`${REM.get(f)?.name||txt`Jemand`} entert dich! Verteidige dein Schiff!`,3);tone(196,147,196,147)}}
   b.last=time;if(b.k==='f'&&NET.host){const s=shipOf('f',b.g);if(s&&s.bd===f)s.bdT=time}b.e=[nn(m.e?.[0],0,40),nn(m.e?.[1],0,40)];const old=new Map(b.u.map(u=>[u.id,u]));b.u=(Array.isArray(m.u)?m.u:[]).slice(0,14).filter(Array.isArray).map(a=>{const x=nn(a[2],-30,30),z=nn(a[3],-30,30),u=old.get(a[0])||{id:a[0],x,z};return Object.assign(u,{s:a[1]?1:0,nx:x,nz:z,h:nn(a[4],-1e6,1e6),mv:a[5]?1:0,sw:nn(a[6],0,1)})})}
- else if(m.t==='be'){const b=BATT.get(f);if(!b||b.mine)return;if(b.k==='p'&&b.g===NET.id){pvpT=time+45;S.php=max(S.php,60);if(m.w===0){const n=stake();if(n){S.res.gold-=n;NET.send(f,{t:'bgold',n});hudRes()}toast('Dein Schiff wurde geentert.'+(n?` ${n} Gold verloren.`:''),3.5)}else toast('Angriff abgewehrt!',3)}dropB(b)}
+ else if(m.t==='be'){const b=BATT.get(f);if(!b||b.mine)return;if(b.k==='p'&&b.g===NET.id){pvpT=time+45;S.php=max(S.php,60);if(m.w===0){const n=stake();if(n){S.res.gold-=n;NET.send(f,{t:'bgold',n});hudRes()}toast(txt`Dein Schiff wurde geentert.`+(n?txt` ${n} Gold verloren.`:''),3.5)}else toast(txt`Angriff abgewehrt!`,3)}dropB(b)}
  else if(!mine&&m.t!=='bd'&&m.t!=='bgold')return;
- else if(m.t==='bno'){if(mine.k==='p'&&mine.g===f)endB(mine,-1,(REM.get(f)?.name||'Der andere')+' ist gerade nicht bereit.')}
- else if(m.t==='bko'){if(mine.k==='p'&&mine.g===f)endB(mine,0,'Duell gewonnen!')}
+ else if(m.t==='bno'){if(mine.k==='p'&&mine.g===f)endB(mine,-1,txt`${REM.get(f)?.name||txt`Der andere`} ist gerade nicht bereit.`)}
+ else if(m.t==='bko'){if(mine.k==='p'&&mine.g===f)endB(mine,0,txt`Duell gewonnen!`)}
  else if(m.t==='bh'){const u=mine.u.find(u=>u.id===m.i),r=REM.get(f);if(u&&r?.deck?.o===NET.id&&r.deck.s!==u.s)hurtU(mine,u,nn(m.n,1,3,1))}
  else if(m.t==='bd')hurtMe(nn(m.n,1,12,6));
- else if(m.t==='bgold')grant({gold:nn(m.n,0,50)},'Beute aus dem Duell: ')}
+ else if(m.t==='bgold')grant({gold:nn(m.n,0,50)},txm`Beute aus dem Duell: `)}
 const closeAll=()=>{if(open())shut()};
-function boardMsg(r,m){const f=foes.find(f=>f.id===m.i);if(m.t==='board'){if(f&&f.hp>0&&f.hp<=f.max*HURT&&f.bd==null&&hypot(f.x-r.x,f.z-r.z)<40){f.bd=r.id;f.bdT=time;tx(r.c,{t:'bok',i:f.id})}else tx(r.c,{t:'say',m:'Entern hat nicht geklappt.'})}
+function boardMsg(r,m){const f=foes.find(f=>f.id===m.i);if(m.t==='board'){if(f&&f.hp>0&&f.hp<=f.max*HURT&&f.bd==null&&hypot(f.x-r.x,f.z-r.z)<40){f.bd=r.id;f.bdT=time;tx(r.c,{t:'bok',i:f.id})}else tx(r.c,{t:'say',m:txm`Entern hat nicht geklappt.`})}
  else if(f&&f.bd===r.id){if(m.t==='bwin')winFoe(f,r.id);else{f.bd=null;f.calm=time+9}}}
 /* Mannschaft isst mit. Ohne Proviant verlässt sie nach und nach das Schiff */
-let starve=0;function crewEat(dt){foodT+=dt;if(foodT>52/max(1,S.crew)){foodT=0;if(S.res.food>0){S.res.food--;starve=0;hudRes();if(S.res.food===10)toast('Der Proviant wird knapp. Angle, pflück Beeren oder berg Treibgut.',3)}else if(++starve%4===1){if(S.crew>1){S.crew--;hudRes();toast('Kein Proviant: Ein Matrose hat das Schiff verlassen.',3.5)}else toast('Kein Proviant mehr, das Schiff wird langsamer',3)}}}
+let starve=0;function crewEat(dt){foodT+=dt;if(foodT>52/max(1,S.crew)){foodT=0;if(S.res.food>0){S.res.food--;starve=0;hudRes();if(S.res.food===10)toast(txt`Der Proviant wird knapp. Angle, pflück Beeren oder berg Treibgut.`,3)}else if(++starve%4===1){if(S.crew>1){S.crew--;hudRes();toast(txt`Kein Proviant: Ein Matrose hat das Schiff verlassen.`,3.5)}else toast(txt`Kein Proviant mehr, das Schiff wird langsamer`,3)}}}
 
+relang.push(()=>{$('play').textContent=had?txt`Weitersegeln`:txt`In See stechen`;$('snd').textContent=snd?txt`Ton an`:txt`Ton aus`;$('ism').textContent=txt`8 bis 24 Inseln sind möglich, 14 sind ein guter Wert. Mehr Inseln kommen sofort in deine Welt, weniger gelten erst für ein neues Spiel.`;gLabel();sk='';drawStrip();HL='';bk='';if(P){hudRes();hudQ()}drawCoop();if(!$('saves').hidden)listS()});
 const hot=window.claude?.hot;
-const boot=(d={})=>{if(d?.l&&!readS().length&&okS(d.l).length)writeS(okS(d.l));had=load(d?.s);if(!had)try{had=load(JSON.parse(localStorage.getItem(KEY)))}catch(e){}reset();$('play').disabled=$('ssaves').disabled=$('scoop').disabled=$('shelp').disabled=false;$('play').textContent=had?'Weitersegeln':'In See stechen';$('fresh').hidden=!had;requestAnimationFrame(frame);const kc=/^#koop-([A-Z0-9]{6})$/i.exec(location.hash);if(kc&&canCoop){openC();$('ccode').value=kc[1].toUpperCase();cs('Du bist eingeladen. Gib deinen Namen ein und tritt bei.')}};
+const boot=(d={})=>{$('snd').textContent=txt`Ton an`;if(d?.l&&!readS().length&&okS(d.l).length)writeS(okS(d.l));had=load(d?.s);if(!had)try{had=load(JSON.parse(localStorage.getItem(KEY)))}catch(e){}reset();$('play').disabled=$('ssaves').disabled=$('scoop').disabled=$('shelp').disabled=false;$('play').textContent=had?txt`Weitersegeln`:txt`In See stechen`;$('fresh').hidden=!had;requestAnimationFrame(frame);const kc=/^#koop-([A-Z0-9]{6})$/i.exec(location.hash);if(kc&&canCoop){openC();$('ccode').value=kc[1].toUpperCase();cs(txt`Du bist eingeladen. Gib deinen Namen ein und tritt bei.`)}};
 hot?.snapshot?.(()=>({s:save(),l:readS()}));
 if(hot?.ready)hot.ready(boot);else boot(hot?.data??{});
-window.salzwind={get S(){return S},get P(){return P},get foot(){return foot},get foes(){return foes},get nodes(){return nodes},blds:()=>blds,chests:()=>chests,NET,REM,loot:()=>loot,crabs:()=>crabs,get mode(){return mode},BATT,startB,winFoe,rideOff,canBoard,rAct,action,capC,addB,mouse,refund,splash,balls:()=>balls,sharks:()=>sharks,get stam(){return [stam,tired]},set stam(v){stam=v},snack,IS,setWorld,get WORLD(){return WORLD},flipMap,gl,nearY,get trim(){return [trim,tAuto]},trimQ,eat,wear,addItem,pickS,step,view,hud,held,once,near,land,wind,draw(){daylight(S.day);view(1);render()},q(n){gq=n;gAuto=false;size()},set cam(v){[cy,cp,cd]=v}};
+window.salzwind={get S(){return S},get P(){return P},get foot(){return foot},get foes(){return foes},get nodes(){return nodes},blds:()=>blds,chests:()=>chests,NET,REM,loot:()=>loot,crabs:()=>crabs,get mode(){return mode},get lang(){return lang},setLang,txt,txr,txk,BATT,startB,winFoe,rideOff,canBoard,rAct,action,capC,addB,mouse,refund,splash,balls:()=>balls,sharks:()=>sharks,get stam(){return [stam,tired]},set stam(v){stam=v},snack,IS,setWorld,get WORLD(){return WORLD},flipMap,gl,nearY,get trim(){return [trim,tAuto]},trimQ,eat,wear,addItem,pickS,step,view,hud,held,once,near,land,wind,draw(){daylight(S.day);view(1);render()},q(n){gq=n;gAuto=false;size()},set cam(v){[cy,cp,cd]=v}};
 }
 }
 </script>

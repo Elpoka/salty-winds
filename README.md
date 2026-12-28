@@ -8,6 +8,14 @@ Ein Piraten-Survival-Spiel für den Browser: Segle mit dem Wind, plündere Insel
 
 > **Hinweis: Dieses Spiel ist KI-generiert.** Code, Grafik und Texte wurden von Claude (Anthropic) nach Vorgaben von Elpoka erstellt.
 
+## Sprachen
+
+Das Spiel gibt es auf Deutsch, Englisch, Französisch, Spanisch und Japanisch. Beim ersten Start richtet es sich nach dem Browser, umschalten kannst du auf dem Startbildschirm und in den Einstellungen. Im Koop spielt jeder in seiner eigenen Sprache.
+
+Die Übersetzungen stehen in [`sprachen.js`](sprachen.js), eine Zeile je Text. Verbesserungen sind willkommen.
+
+*English: a pirate survival game for the browser, playable in English, French, Spanish, Japanese and German. Choose your language on the start screen.*
+
 ## Koop für 2 bis 4 Spieler
 
 1. Einer klickt auf **Koop** und dann auf **Runde eröffnen**. Er bekommt einen Code und einen Einladungslink.
