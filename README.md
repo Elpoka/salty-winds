@@ -65,6 +65,14 @@ Werkzeuge nutzen sich ab: Axt, Spitzhacke und Säbel sind nach 100 Schlägen kap
 
 Iss regelmäßig, sonst verlierst du Leben. `G` isst etwas aus dem Inventar oder eine Ration aus dem Proviant. Gebratenes sättigt am meisten. Rohen Fisch und Krabbenfleisch brätst du am Lagerfeuer.
 
+## Mannschaft und Entern
+
+Deine Mannschaft lädt die Kanonen nach und kämpft beim Entern mit, isst aber auch Proviant. Fehlt er, verlassen die Matrosen nach und nach das Schiff. An einer Werft heuerst du neue an und baust mehr Kojen (4 bis 13 Plätze).
+
+Ist ein Räuberschiff auf höchstens drei Viertel seiner Rumpfpunkte geschossen, kannst du es aus der Nähe per Klick entern. Auf dem Deck kämpfst du mit dem Säbel. Rückzug: rechte Maustaste halten.
+
+Im Koop steigst du neben einem Mitspieler per Klick in seinen Ausguck, fährst mit und kämpfst bei seinen Enterkämpfen mit. Mit gehaltener rechter Maustaste forderst du ihn zum Enterduell heraus. Der Verlierer gibt ein Fünftel seines Goldes ab, höchstens 50.
+
 ## Schwimmen, Haie und Ausdauer
 
 Steht das Schiff mit gerefften Segeln, springst du mit einem Klick ins Wasser. Neben dem Rumpf kletterst du mit einem Klick zurück. Im Wasser geht nur der Säbel. Treibgut sammelst du ein, wenn du hinschwimmst.
