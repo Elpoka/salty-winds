@@ -2,11 +2,19 @@
 
 Ein Piraten-Survival-Spiel für den Browser: Segle mit dem Wind, plündere Inseln, bau dein Schiff aus und versenke die Nebelkrähe.
 
-**[Jetzt im Browser spielen](https://elpoka.github.io/salzwind/)**
+**[Jetzt im Browser spielen](https://elpoka.github.io/salty-winds/)**
 
 ![Schiff vor einer Insel](screenshot.jpg)
 
 > **Hinweis: Dieses Spiel ist KI-generiert.** Code, Grafik und Texte wurden von Claude (Anthropic) nach Vorgaben von Elpoka erstellt.
+
+## Sprachen
+
+Das Spiel gibt es auf Deutsch, Englisch, Französisch, Spanisch und Japanisch. Beim ersten Start richtet es sich nach dem Browser, umschalten kannst du auf dem Startbildschirm und in den Einstellungen. Im Koop spielt jeder in seiner eigenen Sprache.
+
+Die Übersetzungen stehen in [`sprachen.js`](sprachen.js), eine Zeile je Text. Verbesserungen sind willkommen.
+
+*English: a pirate survival game for the browser, playable in English, French, Spanish, Japanese and German. Choose your language on the start screen.*
 
 ## Koop für 2 bis 4 Spieler
 
@@ -114,7 +122,7 @@ Das Spiel ist ein Prototyp für einen Spieler oder Koop mit bis zu vier Spielern
 - **Erlaubt:** nutzen, kopieren, verändern und weitergeben, solange es nicht kommerziell ist.
 - **Bedingung:** Nenne den Ausgangsautor, verlinke Original und Lizenz und gib an, ob du etwas verändert hast.
 
-Vorschlag für die Nennung: „Salzige Winde“ von Elpoka, https://github.com/Elpoka/salzwind, CC BY-NC 4.0
+Vorschlag für die Nennung: „Salzige Winde“ (Salty Winds) von Elpoka, https://github.com/Elpoka/salty-winds, CC BY-NC 4.0
 
 Ausgenommen sind die oben genannten Bausteine. Für sie gelten die Lizenzen in `lib/` und `fonts/`.
 
