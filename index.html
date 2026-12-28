@@ -75,7 +75,7 @@ button.slot{position:relative;aspect-ratio:1;min-height:0;padding:0;border-radiu
 .slot s{position:absolute;left:5px;top:1px;font-size:13px;font-weight:800;text-decoration:none;line-height:1.2;color:var(--sail);z-index:1}.slot b{position:absolute;right:5px;bottom:1px;font-size:15px;font-weight:800;text-shadow:0 0 4px #062a32,0 0 4px #062a32}
 .slot i{position:absolute;left:5px;right:5px;bottom:4px;height:4px;border-radius:2px;background:#0b3f4a}.slot i u{display:block;height:100%;border-radius:2px}
 .ghost{position:fixed;left:0;top:0;width:52px;height:52px;z-index:9;pointer-events:none}.ghost svg{width:100%;height:100%}
-#bar.off .slot{opacity:.4}
+#bar.off .slot:not(.sab){opacity:.4}
 #igrid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-top:14px}#igrid button.slot:nth-child(-n+10):not(.mk2){background:#0f4a56}
 #idet{min-height:96px;margin-top:12px}#idet .row{margin-top:8px}#ires{font-weight:700}
 .ci{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center}.ci svg{width:44px;height:44px}
@@ -122,6 +122,7 @@ button.slot{position:relative;aspect-ratio:1;min-height:0;padding:0;border-radiu
 <div class="bar"><span id="hpl">Rumpf</span><i><u id="hpu"></u></i><span id="hpt"></span></div>
 <div class="bar" id="srow1"><span id="sll">Segel</span><i><u id="slu"></u></i><span id="slt"></span></div>
 <div class="bar" id="srow"><span>Satt <kbd>G</kbd></span><i><u id="sau"></u></i><span id="sat"></span></div>
+<div class="bar" id="strow"><span>Ausdauer</span><i><u id="stu"></u></i><span id="stt"></span></div>
 <div class="bar" id="trow"><span>Stellung</span><div id="trk"><s></s><em id="tbest"></em><b id="tnow"></b></div><span id="trt"></span></div>
 <div id="guns"><i><u id="gl"></u></i><i><u id="gr"></u></i><span>Backbord</span><span>Steuerbord</span></div>
 </div></div>
@@ -162,7 +163,7 @@ button.sure{background:var(--coral);color:#33100a}
 <div class="hd"><h2 id="hh">Steuerung und Hilfe</h2><button data-x>Schließen</button></div>
 <div class="cols mk">
 <div><h3>Auf dem Schiff</h3><dl><dt><kbd>W</kbd> <kbd>S</kbd></dt><dd>Segel setzen, reffen</dd><dt><kbd>A</kbd> <kbd>D</kbd></dt><dd>Nach links, rechts steuern</dd><dt><kbd>Strg</kbd> + <kbd>A</kbd> <kbd>D</kbd></dt><dd>Segel nach links, rechts drehen, je bis 105 Grad. Auch mit <kbd>Y</kbd> <kbd>X</kbd></dd><dt><kbd>C</kbd></dt><dd>Mannschaft stellt die Segel wieder selbst</dd><dt><kbd>F</kbd> halten</dt><dd>Rumpf flicken, auch während der Fahrt. Auf See teuer, nahe einer Werft günstig</dd><dt><kbd>Q</kbd></dt><dd>Breitseite links</dd><dt><kbd>E</kbd></dt><dd>Breitseite rechts</dd><dt><kbd>Leertaste</kbd></dt><dd>Breitseite zum nächsten Gegner</dd><dt><kbd>Mausklick</kbd></dt><dd>An Land gehen, wenn du nah und langsam bist. Auf offener See: ins Wasser springen, wenn das Schiff steht</dd></dl></div>
-<div><h3>An Land</h3><dl><dt><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></dt><dd>Laufen, mit <kbd>Umschalt</kbd> rennen</dd><dt><kbd>G</kbd></dt><dd>Etwas essen, geht auch an Bord</dd><dt><kbd>Maus halten</kbd></dt><dd>Gewähltes Werkzeug benutzen, pflücken, angeln</dd><dt><kbd>Mausklick</kbd></dt><dd>Essen, Truhe öffnen, kochen, an Bord gehen</dd><dt><kbd>W</kbd> im Wasser</dt><dd>Schwimmen, langsamer und ohne Werkzeuge</dd><dt><kbd>1</kbd> bis <kbd>0</kbd></dt><dd>Platz der Leiste wählen, nochmal drücken legt weg</dd></dl></div>
+<div><h3>An Land</h3><dl><dt><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></dt><dd>Laufen, mit <kbd>Umschalt</kbd> rennen</dd><dt><kbd>G</kbd></dt><dd>Etwas essen, geht auch an Bord</dd><dt><kbd>Maus halten</kbd></dt><dd>Gewähltes Werkzeug benutzen, pflücken, angeln</dd><dt><kbd>Mausklick</kbd></dt><dd>Essen, Truhe öffnen, kochen, an Bord gehen</dd><dt><kbd>W</kbd> im Wasser</dt><dd>Schwimmen, mit <kbd>Umschalt</kbd> schneller. Im Wasser geht nur der Säbel</dd><dt><kbd>1</kbd> bis <kbd>0</kbd></dt><dd>Platz der Leiste wählen, nochmal drücken legt weg</dd></dl></div>
 <div><h3>Kamera</h3><dl><dt><kbd>Maus bewegen</kbd></dt><dd>Umsehen</dd><dt><kbd>Mausrad</kbd></dt><dd>Näher heran, weiter weg</dd></dl></div>
 <div><h3>Menüs</h3><dl><dt><kbd>Tab</kbd></dt><dd>Inventar, reparieren, herstellen</dd><dt><kbd>B</kbd></dt><dd>Bauen und Schiff verbessern</dd><dt><kbd>M</kbd></dt><dd>Große Seekarte</dd><dt><kbd>H</kbd></dt><dd>Diese Hilfe</dd><dt><kbd>P</kbd></dt><dd>Spielstände</dd><dt class="ck"><kbd>K</kbd></dt><dd class="ck">Koop</dd><dt><kbd>T</kbd></dt><dd>Tastenleiste ein- und ausblenden</dd><dt><kbd>Esc</kbd></dt><dd>Fenster schließen, Mauszeiger freigeben</dd></dl></div>
 </div>
@@ -172,6 +173,7 @@ button.sure{background:var(--coral);color:#33100a}
 <p>Der Wind drückt senkrecht aufs Tuch. Am meisten Zug hast du, wenn das Segel genau halb so weit gedreht ist, wie der Wind von hinten abweicht. In der Anzeige „Stellung“ ist das der rote Ring, der helle Strich ist dein Segel. Die Mannschaft holt selbst 85 % heraus, von Hand schaffst du 100 %. Steht das Segel falsch zum Wind, flattert es und zieht kaum. Lass <kbd>W</kbd> los, solange du <kbd>Strg</kbd> hältst, denn <kbd>Strg</kbd> + <kbd>W</kbd> schließt im Browser den Tab.</p>
 <p>Die Axt fällt Palmen, die Spitzhacke bricht Felsen, der Säbel hilft gegen Krabben. Jeder Schlag nutzt ein Werkzeug ab, nach 100 Schlägen ist es kaputt. Im Inventar reparierst du es zum halben Preis oder stellst ein neues her. Ohne brauchbares Werkzeug sammelst du langsam mit der Hand.</p>
 <p>Zum Bauen brauchst du einen Hammer. Mit der Angel fängst du Fische, am Lagerfeuer brätst du sie.</p>
+<p>Rennen, Schwimmen, Axt und Spitzhacke kosten Ausdauer. Ist sie leer, wirst du langsam, und im Wasser verlierst du Leben, solange du weiterschwimmst. Zum Erholen stehen bleiben. An manchen Inseln jagen Haie Schwimmer, drei Säbelhiebe erlegen sie.</p>
 <p>Iss regelmäßig: Etwa alle sieben Minuten bist du leer, dann verlierst du Leben. <kbd>G</kbd> isst Beeren, Kokosnüsse oder Gebratenes aus dem Inventar, sonst eine Ration aus dem Proviant. Gebratenes sättigt am meisten. Vom Proviant lebt auch die Mannschaft, ohne ihn fährt das Schiff langsamer. Treibgut füllt ihn auf.</p>
 <p>Flicken auf See kostet etwa dreimal so viel Holz wie an einer Werft.</p>
 <h3>Einstellungen</h3>
@@ -445,6 +447,8 @@ const lootG=build([[cyl(.52,.52,1.4,16),'#b5703c',M4(-.6,.05,0,PI/2)],[new T.Sph
 const mkMan=hc=>{const g=new T.Group,b=mesh(build([[cap(.29,.5),'#f3e7cf',M4(0,1.15,0,0,0,0,1,1,.8)],...[0,1,2].map(k=>[cyl(.3,.3,.075,14),'#1d7f8c',M4(0,.98+k*.17,0,0,0,0,1,1,.82)]),[cap(.31,.3),'#5a3322',M4(0,1.2,-.045,0,0,0,1.02,1,.74)],[cyl(.31,.32,.12,14),'#7a4a2c',M4(0,.84,0,0,0,0,1,1,.84)],[box(.13,.11,.05),'#c99b3f',M4(0,.84,.27)],[cyl(.09,.1,.14),'#c98a5e',M4(0,1.62,0)],[ico(.23,3),'#d1956a',M4(0,1.82,0,0,0,0,.92,1.08,1)],[ico(.05,1),'#d1956a',M4(0,1.8,.24)],[lump(.17,2,2,.15),'#4a2a1a',M4(0,1.68,.12,0,0,0,1.1,.75,.7)],...[-1,1].map(s=>[ico(.028,1),'#15131a',M4(s*.085,1.86,.205)]),[ico(.245,3),hc,M4(0,1.9,-.02,-.15,0,0,.97,.8,1.02)],[cyl(.235,.24,.07,16),'#'+C(hc).multiplyScalar(.65).getHexString(),M4(0,1.9,0,-.12)],rod([.12,1.84,-.2],[.2,1.55,-.33],.045,hc)]));
  const leg=()=>mesh(build([[cap(.115,.38),'#3d4a63',M4(0,-.24,0)],[cap(.12,.2),'#4a2a1a',M4(0,-.53,0)],[box(.2,.13,.36),'#4a2a1a',M4(0,-.7,.07)]])),l=leg(),r=leg(),mkArm=()=>mesh(build([[cap(.085,.42),'#f3e7cf',M4(0,-.24,0)],[ico(.085,1),'#d1956a',M4(0,-.55,.03)]])),arm=mkArm(),arm2=mkArm();
  l.position.set(.15,.78,0);r.position.set(-.15,.78,0);arm.position.set(.37,1.46,0);arm2.position.set(-.37,1.46,0);g.rotation.order='YXZ';g.add(b,l,r,arm,arm2);sc.add(g);g.visible=false;return{g,l,r,arm,arm2,lean:0}};let man=mkMan('#d9503a');
+// Hai: Rücken dunkel, Bauch hell, gebaut in Blickrichtung +z
+const sharkG=build([[lump(.5,3,1,.04),'#4c6470',M4(0,0,0,0,0,0,1,1.05,3.3)],[lump(.46,3,2,.04),'#dfe7e6',M4(0,-.13,.1,0,0,0,.96,.9,3.1)],[raw([0,.42,.55,0,1.35,-.3,0,.4,-.45]),'#3f5560'],[raw([0,.1,-1.45,0,1.05,-2.25,0,.05,-1.85, 0,.05,-1.5,0,-.62,-2.05,0,.02,-1.85]),'#3f5560'],...[-1,1].flatMap(q=>[[raw([q*.38,-.12,.55,q*1.35,-.38,-.15,q*.36,-.16,-.1]),'#4c6470'],[ico(.055,1),'#0e1216',M4(q*.33,.13,1.12)],[raw([q*.42,.02,.72,q*.49,-.2,.66,q*.45,0,.66]),'#24323a']])]);
 /* Möwen */
 const gulls=(()=>{const g=build([[raw([0,0,.5,0,0,-.35,1.1,.0,-.1, 1.1,0,-.1,0,0,-.35,.9,0,-.4, 1.1,0,-.1,.9,0,-.4,2.1,0,-.5, 0,0,-.35,0,0,.5,-1.1,0,-.1, 0,0,-.35,-1.1,0,-.1,-.9,0,-.4, -.9,0,-.4,-1.1,0,-.1,-2.1,0,-.5]),'#f4f4f0'],[lump(.2,2,1,.05),'#f4f4f0',M4(0,0,.05,0,0,0,.8,.8,3)]]),m=new T.InstancedMesh(g,mat('gull',{vert:'float fw=abs(position.x);transformed.y+=sin(uT*5.+wo.x*.02+wo.z*.03)*fw*.35+fw*.12-max(fw-1.1,0.)*.3;'}),16);m.frustumCulled=false;sc.add(m);return m})();
 const flyGulls=()=>{for(let i=0;i<16;i++){const is=IS[(i*3)%IS.length],a=time*(.13+.01*(i%5))+i*2.1,r=is.r*(.7+.12*(i%4));gulls.setMatrixAt(i,M4(is.x+cos(a)*r,20+is.H*.5+sin(time*.4+i)*4,is.z+sin(a)*r,0,-a,.3))}gulls.instanceMatrix.needsUpdate=true};
@@ -500,7 +504,7 @@ const IT={axe:{n:'Axt',u:'Fällt Palmen.',c:{wood:6,stone:4}},pick:{n:'Spitzhack
 const TL=Object.keys(IT).filter(k=>IT[k].c),FD=Object.keys(IT).filter(k=>IT[k].f),IN=30,MAXD=100,STK=20;
 const freshInv=h=>{const a=Array(IN).fill(null);['axe','pick','saber',...(h?['hammer']:[])].forEach((t,i)=>a[i]={t,d:MAXD});a[4]={t:'berry',n:5};return a};
 const cleanInv=a=>Array.isArray(a)?Array.from({length:IN},(_,i)=>{const q=a[i];if(!q||typeof q.t!=='string'||!Object.hasOwn(IT,q.t))return null;const v=(x,l,h,f)=>typeof x==='number'&&isFinite(x)?clamp(floor(x),l,h):f;return IT[q.t].c?{t:q.t,d:v(q.d,0,MAXD,MAXD)}:{t:q.t,n:v(q.n,1,STK,1)}}):freshInv(1);
-const curI=()=>S.inv[S.sel],holds=t=>{const c=curI();return!!c&&c.t===t&&c.d>0&&!swims()},own=t=>S.inv.findIndex(q=>q&&q.t===t&&q.d>0);
+const curI=()=>S.inv[S.sel],holds=t=>{const c=curI();return!!c&&c.t===t&&c.d>0&&(!swims()||t==='saber')},own=t=>S.inv.findIndex(q=>q&&q.t===t&&q.d>0);
 function addItem(t,n=1){let k=n;for(const q of S.inv)if(q&&q.t===t&&k){const a=min(k,STK-q.n);q.n+=a;k-=a}for(let i=0;i<IN&&k;i++)if(!S.inv[i]){const a=min(k,STK);S.inv[i]={t,n:a};k-=a}if(k){S.res.food+=k*IT[t].f;hudRes()}drawBar()}
 function wear(i,n=1){const q=S.inv[i];if(!q||!IT[q.t].c||q.d<=0)return;const o=q.d;q.d=max(0,q.d-n);if(!q.d){toast(`${IT[q.t].n} ist kaputt. Im Inventar reparieren oder neu herstellen.`,3.5);strikeCd=1.2;noise(3000,300,.25,.4)}else if(o>15&&q.d<=15)toast(`${IT[q.t].n} hält nicht mehr lange`,2.5);drawBar()}
 function eat(i){const q=S.inv[i];if(!q||!IT[q.t].f)return;const d=IT[q.t];S.php=min(100,S.php+d.hp);S.sat=min(100,S.sat+d.sat);if(--q.n<=0)S.inv[i]=null;hudRes();drawBar();tone(330,392);toast(`${d.n} gegessen: satt zu ${Math.round(S.sat)} %`,1.6)}
@@ -526,7 +530,7 @@ const Q=[['Geh auf Heimhölm an Land','Segel reffen, nah ans Ufer fahren, dann k
  ['Das Meer gehört dir','Freies Spiel: bau aus und plündere weiter.',()=>[0,1]]];
 
 const REM=new Map;let fid=1,lid=1;
-let mode='menu',P=null,foot=null,foes=[],balls=[],loot=[],crabs=[],chests=[],blds=[],wind={a:.9,s:1},cy=.5,cp=.34,cd=36,shake=0,hurt=0,foodT=0,saveT=0;
+let mode='menu',P=null,foot=null,foes=[],balls=[],loot=[],crabs=[],sharks=[],chests=[],blds=[],wind={a:.9,s:1},cy=.5,cp=.34,cd=36,shake=0,hurt=0,foodT=0,saveT=0;
 const pos=()=>foot||P,dist=o=>hypot(o.x-pos().x,o.z-pos().z);
 const stats=()=>({max:100+S.up.hull*60,guns:2+S.up.gun*2,dmg:9+S.up.gun,spd:23+S.up.sail*3});
 function refit(){if(P)rm(P);const s=stats(),m=mkShip({hull:S.up.hull,masts:1+min(2,S.up.sail),guns:s.guns,sail:['#f6e8cc',CO[NET.idx]]});P={...(P||{x:S.x,z:S.z,h:S.h,v:0,vh:0,sail:0,hp:S.hp,rl:0,rr:0,team:'p'}),...m,...s}}
@@ -536,12 +540,15 @@ function foe(l,x,z){const d=LV[l],b=l===3,m=mkShip({...d,c:b?['#5d7a80','#2c4048
 const SP=[[0,150,-140],[0,-170,20],[0,40,250],[1,330,-10],[1,-330,20],[1,-60,-420],[2,560,120],[2,-230,420],[2,180,450]];
 const rm=o=>{sc.remove(o.g);if(o.wk){sc.remove(o.wk);o.wk.geometry.dispose();o.g.traverse(m=>m.geometry&&m.geometry.dispose())}};
 function spawnLoot(x,z,n=1,rich=0){for(let i=0;i<n;i++){const g=mesh(lootG);sc.add(g);loot.push({id:lid++,g,x:x+rnd(-7,7),z:z+rnd(-7,7),rich,ph:rnd(6)})}}
+const SHP=9,SBITE=16;
 const LN=()=>min(16,5+floor(S.isl/2));
-const lootGain=l=>({wood:3+floor(rnd(4)),cloth:1+floor(rnd(2))+min(2,l.rich),food:2+floor(rnd(4)),...(l.rich?{gold:4+l.rich*3+floor(rnd(5))}:{})}),refill=()=>{if(loot.length<LN())spawnLoot(...seaSpot(170,480))},bite=()=>{S.php-=12;hurt=.7;noise(2500,600,.15,.3)};
+const lootGain=l=>({wood:3+floor(rnd(4)),cloth:1+floor(rnd(2))+min(2,l.rich),food:2+floor(rnd(4)),...(l.rich?{gold:4+l.rich*3+floor(rnd(5))}:{})}),refill=()=>{if(loot.length<LN())spawnLoot(...seaSpot(170,480))},bite=(n=12)=>{S.php-=n;hurt=.7;noise(2500,600,.15,.3)};
 const seaSpot=(a,b)=>{for(let k=0;k<60;k++){const q=rnd(2*PI),d=rnd(a,b),x=pos().x+cos(q)*d,z=pos().z+sin(q)*d;if(near(x,z).d>1.35&&hypot(x,z)<WORLD)return[x,z]}return[pos().x+a,pos().z]};
 function addB(b){const g=mesh(BG[b.t]);g.position.set(b.x,land(b.x,b.z)-.1,b.z);g.rotation.y=b.r;sc.add(g);blds.push({...b,g,cd:0})}
-function reset(){setWorld(S.isl);[...foes,...loot,...crabs,...chests,...blds].forEach(rm);foes=[];loot=[];crabs=[];chests=[];blds=[];balls.forEach(b=>sc.remove(b.g));balls=[];foot=null;man.g.visible=false;if(P)rm(P);P=null;refit();
+function reset(){setWorld(S.isl);[...foes,...loot,...crabs,...sharks,...chests,...blds].forEach(rm);foes=[];loot=[];crabs=[];sharks=[];chests=[];blds=[];balls.forEach(b=>sc.remove(b.g));balls=[];foot=null;man.g.visible=false;if(P)rm(P);P=null;refit();
  SP.forEach(s=>foes.push(foe(...s)));IS.slice(IMIN).forEach((i,k)=>{if(k%2)return;for(let a=i.s,n=0;n<12;n++,a+=.6){const x=i.x+cos(a)*i.r*2,z=i.z+sin(a)*i.r*2;if(near(x,z).d>1.5){foes.push(foe(1+(k>>1)%2,x,z));break}}});if(!S.st.boss)foes.push(foe(3,470,460));S.bl.forEach(addB);
+ // Jede zweite Insel hat einen Hai, die Heimatinsel nie
+ IS.forEach((i,k)=>{if(k%2)for(let a=i.s*1.7,n=0;n<14;n++,a+=.45){const x=i.x+cos(a)*i.r*1.75,z=i.z+sin(a)*i.r*1.75;if(near(x,z).d<1.35)continue;const g=mesh(sharkG);sc.add(g);sharks.push({g,x,z,hx:x,hz:z,hp:SHP,cd:0,dead:0,ry:a,m:0});break}});
  IS.forEach((i,k)=>{for(let c=0;c<i.cr;c++){const a=c*2.1+i.s,g=mesh(crabG),d=i.r*.42;g.scale.setScalar(.9+.15*(c%3));sc.add(g);crabs.push({g,x:i.x+cos(a)*d,z:i.z+sin(a)*d,hx:i.x+cos(a)*d,hz:i.z+sin(a)*d,i,hp:6,cd:0,dead:0,ry:0})}
   if(i.ch){const a=i.s*2.3,x=i.x+cos(a)*i.r*.5,z=i.z+sin(a)*i.r*.5,g=mesh(chestG);g.position.set(x,ih(i,x,z),z);g.rotation.y=a;g.visible=!S.st.chest.includes(k);sc.add(g);chests.push({g,x,z,k})}});
  for(let k=0;k<LN();k++)spawnLoot(...seaSpot(50,480))}
@@ -689,27 +696,34 @@ function ai(f,dt,i){if(f.hp<=0){sinking(f,dt);
 /* ---------- An Land ---------- */
 let swing=0,strikeCd=-1;
 /* Schwimmen: ab SWIM_IN Wassertiefe trägt das Wasser, unter SWIM_OUT steht die Figur wieder */
+/* Ausdauer: Rennen, Schwimmen, Axt und Spitzhacke kosten Kraft, Ausruhen bringt sie zurück */
+let stam=100,stRest=0,tired=false;
+const useSt=n=>{stam=max(0,stam-n);stRest=.6;if(!stam&&!tired){tired=true;toast(swims()?'Keine Kraft mehr! Ruh dich aus oder klettere an Bord.':'Außer Puste. Kurz verschnaufen.',2.5)}};
+function stepSt(dt){if(!foot){stam=min(100,stam+dt*40);tired=false;return}stRest-=dt;if(stRest<=0)stam=min(100,stam+dt*(foot.sw?7:foot.st?11:20)*(S.sat<=0?.5:1));if(tired&&stam>=25)tired=false;
+ if(foot.sw&&tired&&foot.st)S.php-=dt*2}
 const SWIM_IN=1.15,SWIM_OUT=.95,swims=()=>!!foot&&!!foot.sw;
 // m Figur, x/z Ort, h Blickrichtung, ph Schrittphase (0 = steht), sw Schlag mit der Hand, swim schwimmt
 function poseMan(m,x,z,h,ph,sw,swim,dt){const k=1-Math.exp(-dt*7),mv=ph!==0;m.lean+=((swim?mv?1.32:.3:0)-m.lean)*k;m.g.rotation.x=m.lean;m.g.rotation.y=h;
  if(!swim){const s=sin(ph);m.g.position.set(x,land(x,z)+abs(s)*.08,z);m.l.rotation.x=s*.8;m.r.rotation.x=-s*.8;m.arm.rotation.x=-sin(sw*PI)*2.2-.2-s*.4*(sw?0:1);m.arm2.rotation.x=s*.4;m.arm.rotation.z=.12;m.arm2.rotation.z=-.2;return}
  // Der Körper dreht sich um die Füße, deshalb nach hinten versetzen: Brust bleibt am Ort, Kopf über Wasser
  const u=sin(m.lean),sf=wave(x,z);m.g.position.set(x-sin(h)*u*1.15,sf-1.42*cos(m.lean)-.02+sin(time*2.2+x)*.04,z-cos(h)*u*1.15);
- if(mv){m.l.rotation.x=sin(ph*1.6)*.42;m.r.rotation.x=-m.l.rotation.x;m.arm.rotation.x=-ph*.55;m.arm2.rotation.x=-ph*.55+PI;m.arm.rotation.z=.1;m.arm2.rotation.z=-.1}
- else{const s=sin(time*3);m.l.rotation.x=s*.5;m.r.rotation.x=-s*.5;m.arm.rotation.x=-1.1+sin(time*2.4)*.25;m.arm2.rotation.x=-1.1-sin(time*2.4)*.25;m.arm.rotation.z=.75+s*.25;m.arm2.rotation.z=-.75-s*.25}
+ if(mv){m.l.rotation.x=sin(ph*1.6)*.42;m.r.rotation.x=-m.l.rotation.x;m.arm.rotation.x=sw?-sin(sw*PI)*2.4-1:-ph*.55;m.arm2.rotation.x=-ph*.55+PI;m.arm.rotation.z=.1;m.arm2.rotation.z=-.1}
+ else{const s=sin(time*3);m.l.rotation.x=s*.5;m.r.rotation.x=-s*.5;m.arm.rotation.x=sw?-sin(sw*PI)*2.2-.4:-1.1+sin(time*2.4)*.25;m.arm2.rotation.x=-1.1-sin(time*2.4)*.25;m.arm.rotation.z=.75+s*.25;m.arm2.rotation.z=-.75-s*.25}
  if(mv&&rnd()<dt*7)puff(x+sin(h)*.5+rnd(-.4,.4),sf+.05,z+cos(h)*.5+rnd(-.4,.4),1,'#ffffff',{v:.7,up:1.3,s:.17,l:.5})}
 function overboard(){const s=-1,o=P.W*.5+1.7,x=P.x-cos(P.h)*o*s,z=P.z+sin(P.h)*o*s;P.v=0;P.sail=0;strikeCd=-1;foot={x,z,h:P.h+PI/2,y:wave(x,z)-1.2,st:0,sw:true};cy=foot.h+PI;cd=min(cd,11);man.g.visible=true;man.lean=0;puff(x,.2,z,16,'#ffffff',{v:2.4,up:6,s:.4,g:12});noise(1600,250,.5,.4);toast('Im Wasser. Schwimm ans Schiff, um wieder an Bord zu gehen.',3);save()}
 function ashore(){const n=near(P.x,P.z);let x=P.x,z=P.z;for(let k=0;k<200&&land(x,z)<.9;k++){x+=(n.i.x-x)*.01;z+=(n.i.z-z)*.01}P.v=0;P.sail=0;strikeCd=-1;foot={x,z,h:atan2(n.i.x-x,n.i.z-z),y:land(x,z),st:0,sw:false};cy=foot.h;cd=min(cd,11);man.g.visible=true;NET.cl?bump('land',1):S.st.land=1;toast('An Land: '+n.i.n);save()}
 function aboard(){foot=null;grass.at[0]=1e9;man.g.visible=false;cy=0;cd=36;toast('An Bord');save()}
 function action(){if(!foot){const e=eatA();if(e)return e;if(canFish())return{l:'Angeln',h:1,f:()=>fish(dtN)};const n=near(P.x,P.z);return n.d<1.62?P.v<5.5?{l:'An Land gehen',f:ashore}:{l:'Zum Landen Segel reffen'}:P.v<1.5&&P.sail<.05?{l:'Ins Wasser springen',f:overboard}:null}
- if(foot.sw)return dist(P)<P.L*.5+5?{l:'An Bord klettern',f:aboard}:null;
+ if(foot.sw){const bd=dist(P)<P.L*.5+5?{l:'An Bord klettern',f:aboard}:null,c=sharks.find(c=>c.dead<=0&&dist(c)<3.8);if(!c)return bd;
+  if(holds('saber'))return{l:'Hai schlagen',h:1,f:()=>hit(c,()=>{puff(c.x,.3,c.z,7,['#ffffff','#c8dfe2'],{v:2,up:3,s:.26,g:10});NET.cl?NET.up({t:'shark',i:sharks.indexOf(c)}):sharkHit(c);wear(S.sel)})};
+  const o=own('saber');return bd||{l:o<0?'Gegen Haie hilft nur ein Säbel':'Säbel '+(o<10?`auswählen: Taste ${(o+1)%10}`:'liegt im Inventar (Tab)')}}
  let hint=null;const c=crabs.find(c=>c.dead<=0&&dist(c)<3.6),fd=curI()&&IT[curI().t].f;if(c&&!fd)return{l:'Krabbe schlagen',h:1,f:()=>hit(c,()=>{const d=holds('saber')?3:heldT()&&heldT()!=='rod'?2:1;puff(c.x,c.g.position.y+1,c.z,5,'#ff7a59',{s:.3});NET.cl?NET.up({t:'crab',i:crabs.indexOf(c),d}):crabHit(c,null,d);if(d>1)wear(S.sel)})};
  const t=chests.find(c=>c.g.visible&&dist(c)<3.6);if(t)return{l:'Truhe öffnen',f:()=>NET.cl?NET.up({t:'chest',k:t.k}):chestOpen(t)};
  let b=null,m=3.4;for(const n of nodes)if(n.dead<=0&&dist(n)<m){m=dist(n);b=n}
  if(fd)return eatA();
  if(b){const nt={palm:'axe',rock:'pick'}[b.t],o=nt?own(nt):0,go=!nt||holds(nt),hand=nt&&o<0;
   if(go||hand)return{l:hand?{palm:'Äste sammeln (ohne Axt)',rock:'Steine sammeln (ohne Spitzhacke)'}[b.t]:{palm:'Palme fällen',rock:'Fels brechen',bush:'Beeren pflücken'}[b.t],h:1,f:()=>hit(b,()=>{const[r,k]=NODE[b.t];b.hp--;b.sh=.4;b.tc=time;if(NET.cl)NET.up({t:'node',i:nodes.indexOf(b),h:b.hp});
-   if(b.t==='bush'){addItem('berry',k);toast('+'+k+' Beeren',1.1)}else gain(r,hand?1:k);if(b.t==='palm'&&!hand&&rnd()<.3){addItem('coco',1);toast('Eine Kokosnuss fällt herunter',1.3)}if(nt&&!hand)wear(S.sel);if(hand)strikeCd=1.2;
+   if(b.t==='bush'){addItem('berry',k);toast('+'+k+' Beeren',1.1)}else gain(r,hand?1:k);if(b.t==='palm'&&!hand&&rnd()<.3){addItem('coco',1);toast('Eine Kokosnuss fällt herunter',1.3)}if(nt&&!hand){wear(S.sel);useSt(4);if(tired)strikeCd=max(strikeCd,1.1)}if(hand)strikeCd=1.2;
    puff(b.x,b.y+1.3,b.z,5,{palm:['#a9764a','#5d8a3a'],rock:'#b3a9a6',bush:['#ff5a5f','#48ab5e']}[b.t],{s:.25});if(b.hp<=0){b.dead=150;puff(b.x,b.y+2,b.z,10,{palm:'#4f7d34',rock:'#8f8a92',bush:'#48ab5e'}[b.t],{s:.5});setNode(b)}})};
   hint={l:IT[nt].n+(o<10?` auswählen: Taste ${(o+1)%10}`:' liegt im Inventar (Tab)')}}
  const hf=blds.some(q=>q.t==='fire'&&dist(q)<5);if(hf&&rawN())return{l:'Essen braten',f:cook};
@@ -721,12 +735,26 @@ function hit(o,f){if(strikeCd>0)return;strikeCd=.42;swing=1;foot.h=atan2(o.x-foo
 function walk(dt){let x=(held.has('KeyD')?1:0)-(held.has('KeyA')?1:0)+stick.x,y=(held.has('KeyW')?1:0)-(held.has('KeyS')?1:0)-stick.y,l=hypot(x,y);
  const g0=land(foot.x,foot.z),dp=wave(foot.x,foot.z)-g0,was=foot.sw;foot.sw=dp>(was?SWIM_OUT:SWIM_IN);
  if(foot.sw!==was){noise(1400,300,.35,.25);puff(foot.x,.1,foot.z,8,'#ffffff',{v:1.5,up:3,s:.28,g:10});if(foot.sw){fishP=0;swing=0}else if(!S.st.land)NET.cl?bump('land',1):S.st.land=1}
- if(l>.15){const a=cy+atan2(-x,y),sp=foot.sw?4.6:(held.has('Run')?15.5:10)*mix(1,.5,clamp((dp-.2)/.8,0,1)),v=sp*(S.sat<=0?.7:1)*min(1,l)*dt,
+ if(l>.15){const a=cy+atan2(-x,y),run=held.has('Run')&&!tired,sp=foot.sw?tired?2.6:run?6.6:4.6:(run?15.5:10)*mix(1,.5,clamp((dp-.2)/.8,0,1)),v=sp*(S.sat<=0?.7:1)*min(1,l)*dt,cost=foot.sw?run?13:3.5:run?11:0,
    go=(dx,dz)=>{const nx=foot.x+dx,nz=foot.z+dz,ny=land(nx,nz);if(hypot(nx,nz)<WORLD+80&&(ny<.05||ny-g0<v*2.2+.02)&&!nodes.some(n=>n.dead<=0&&n.t!=='bush'&&hypot(n.x-nx,n.z-nz)<1&&hypot(n.x-nx,n.z-nz)<dist(n))){foot.x=nx;foot.z=nz;return true}};
-  go(sin(a)*v,cos(a)*v)||go(sin(a)*v,0)||go(0,cos(a)*v);foot.h+=wrap(a-foot.h)*min(1,dt*(foot.sw?5:12));foot.st+=dt*(foot.sw?7:11)}else foot.st=0;
+  if(cost)useSt(cost*dt);go(sin(a)*v,cos(a)*v)||go(sin(a)*v,0)||go(0,cos(a)*v);foot.h+=wrap(a-foot.h)*min(1,dt*(foot.sw?5:12));foot.st+=dt*(foot.sw?7:11)}else foot.st=0;
  // Nicht durch den eigenen Rumpf
  {const dx=foot.x-P.x,dz=foot.z-P.z,al=dx*sin(P.h)+dz*cos(P.h),ac=dx*cos(P.h)-dz*sin(P.h),w=P.W*.5+.7;if(abs(al)<P.L*.5&&abs(ac)<w){const p=(ac<0?-w:w)-ac;foot.x+=cos(P.h)*p;foot.z-=sin(P.h)*p}}
  foot.y=foot.sw?wave(foot.x,foot.z)-1.2:land(foot.x,foot.z);swing=max(0,swing-dt*3);strikeCd-=dt;poseMan(man,foot.x,foot.z,foot.h,foot.st,swing,foot.sw,dt)}
+
+/* Haie: kreisen um ihr Revier, jagen Schwimmer, nach jedem Biss drehen sie ab. Der Gastgeber rechnet, Gäste zeigen nur an */
+const swimmers=()=>[...(foot&&foot.sw?[{x:foot.x,z:foot.z,me:1}]:[]),...mates().filter(r=>r.ft&&r.swim).map(r=>({x:r.fx,z:r.fz,r}))];
+let sharkT=0;
+function stepSharks(dt){const sw=swimmers();sharkT-=dt;sharks.forEach((c,i)=>{
+ if(NET.cl){if(c.dead>0||c.nx===undefined)return;const k=1-Math.exp(-dt*8);c.x+=(c.nx-c.x)*k;c.z+=(c.nz-c.z)*k;c.ry+=wrap(c.nr-c.ry)*k}
+ else{if(c.dead>0){c.dead-=dt;if(c.dead>0)return;Object.assign(c,{hp:SHP,x:c.hx,z:c.hz,cd:0});c.g.visible=true}
+  c.cd-=dt;let q=null,d=46;for(const w of sw){const e=hypot(w.x-c.x,w.z-c.z);if(e<d&&hypot(w.x-c.hx,w.z-c.hz)<110){d=e;q=w}}
+  const a0=time*.16+i*2;let gx=c.hx+cos(a0)*16,gz=c.hz+sin(a0)*16,v=3.2;c.m=q?1:0;if(q&&c.cd<=0){gx=q.x;gz=q.z;v=7.2}else if(q){gx=c.x+(c.x-q.x);gz=c.z+(c.z-q.z);v=5}
+  const w=wrap(atan2(gx-c.x,gz-c.z)-c.ry);c.ry+=clamp(w,-dt*2.6,dt*2.6);if(!(q&&c.cd<=0&&d<1.5)){const nx=c.x+sin(c.ry)*v*dt,nz=c.z+cos(c.ry)*v*dt;if(land(nx,nz)<-1.6){c.x=nx;c.z=nz}else c.ry+=dt*2.6}
+  if(q&&d<2.3&&c.cd<=0){c.cd=2.6;puff(q.x,.2,q.z,10,'#ffffff',{v:2.5,up:4,s:.3,g:11});if(q.me)bite(SBITE);else tx(q.r.c,{t:'bite',d:SBITE})}}
+ c.g.position.set(c.x,wave(c.x,c.z)-(c.m?.42:.62),c.z);c.g.rotation.set(0,c.ry+sin(time*(c.m?9:4)+i)*.13,0);
+ if(foot&&foot.sw&&c.m&&sharkT<=0&&dist(c)<46){sharkT=25;toast('Ein Hai! Raus aus dem Wasser oder zum Säbel greifen.',3);tone(147,139,147,139)}})}
+function sharkHit(c,who){if(c.dead>0)return;c.hp-=3;c.cd=max(c.cd,1.1);if(c.hp<=0){c.dead=150;c.g.visible=false;who?tx(who.c,{t:'grant',a:{fish:3},m:'Hai erlegt: '}):grant({fish:3},'Hai erlegt: ')}}
 
 /* ---------- Ablauf ---------- */
 let dtN=.016;function step(dt){dtN=dt;time+=dt;U.uT.value=time;S.day=(S.day+dt/420)%1;wind.a+=(sin(time*.021)*.018+sin(time*.007+2)*.012)*dt;wind.s=.92+.14*sin(time*.05);
@@ -735,10 +763,10 @@ let dtN=.016;function step(dt){dtN=dt;time+=dt;U.uT.value=time;S.day=(S.day+dt/4
   if(!foot){const s=(held.has('KeyW')?1:0)-(held.has('KeyS')?1:0)+(abs(stick.y)>.45?-stick.y:0);P.sail=clamp(P.sail+s*dt*.55,0,1);
    const v=S.res.food>0?1:.8;moveShip(P,dt,clamp(L-R-(abs(stick.x)>.15?stick.x:0),-1,1),effOf(P.h)*v*sailTrim(dt,held.has('TrimL')||ctl&&held.has('KeyA'),held.has('TrimR')||ctl&&(held.has('KeyD')||held.has('KeyE'))));patch(dt);const r=hypot(P.x,P.z);if(r>WORLD+80){P.x*=(WORLD+80)/r;P.z*=(WORLD+80)/r;if(tt<=0)toast('Dahinter liegt nur Sturm. Dreh um.')}
    if(once.has('KeyQ'))fire(P,-1,aim(-1));if(once.has('KeyE')&&!ctl)fire(P,1,aim(1));if(once.has('Space')){const a=aim(-1),b=aim(1);if(a||b)fire(P,!b||a&&dist(a)<dist(b)?-1:1,a&&b?(dist(a)<dist(b)?a:b):a||b);else toast('Kein Ziel in Schussweite',1)}
-  }else{if(once.has('Fix'))toast('Flicken geht nur an Bord',1.4);P.sail=0;P.v=0;moveShip(P,dt,0,0);walk(dt)}if(!foot)strikeCd=-1;
+  }else{if(once.has('Fix'))toast('Flicken geht nur an Bord',1.4);P.sail=0;P.v=0;moveShip(P,dt,0,0);walk(dt)}stepSt(dt);if(!foot)strikeCd=-1;
   P.rl-=dt;P.rr-=dt;const ac=action();const pr=$('prompt');pr.hidden=!ac;if(ac){const t=(document.body.classList.contains('touch')||!ac.f?'':ac.h?'Maustaste halten: ':'Klick: ')+ac.l;if(pr.textContent!==t)pr.textContent=t;if(ac.h&&mouse.hold)mouse.used=true;if(ac.f&&(ac.h?once.has('KeyF')||held.has('KeyF')||mouse.hold:once.has('KeyF')&&strikeCd<-.5))ac.f()}cv.style.cursor=lockOK?'default':'none';
   if(bobM.visible=bobM.on>time-.15,!bobM.visible)fishP=0;setHold(man,heldT());foodT+=dt;if(foodT>13){foodT=0;if(S.res.food>0){S.res.food--;hudRes();if(S.res.food===8)toast('Der Proviant wird knapp. Pflück Beeren.',3)}else toast('Kein Proviant mehr, die Mannschaft wird langsamer',3)}
-  {const o=S.sat;S.sat=max(0,S.sat-dt*(held.has('Run')&&foot?.4:.22));if(o>25&&S.sat<=25)toast('Du bekommst Hunger. G: essen',3.5);if(o>0&&S.sat<=0)toast('Du hast nichts im Magen und verlierst Leben. G: essen',4);if(S.sat<=0)S.php-=dt*1.1;else if(S.sat>15)S.php=min(100,S.php+dt*.8);
+  {const o=S.sat;S.sat=max(0,S.sat-dt*(held.has('Run')&&foot&&!tired?.4:.22));if(o>25&&S.sat<=25)toast('Du bekommst Hunger. G: essen',3.5);if(o>0&&S.sat<=0)toast('Du hast nichts im Magen und verlierst Leben. G: essen',4);if(S.sat<=0)S.php-=dt*1.1;else if(S.sat>15)S.php=min(100,S.php+dt*.8);
   if(S.php<=0){const st=S.sat<=0;S.php=60;S.sat=max(S.sat,40);S.res.food=max(0,S.res.food-8);if(foot)aboard();toast(st?'Du bist vor Hunger umgekippt. Die Mannschaft päppelt dich auf.':'Deine Leute haben dich an Bord gezogen.',4);hudRes()}}
   saveT+=dt;if(saveT>8){saveT=0;save()}
  }else moveShip(P,dt,0,0);
@@ -751,7 +779,7 @@ let dtN=.016;function step(dt){dtN=dt;time+=dt;U.uT.value=time;S.day=(S.day+dt/4
   if(!end&&b.y<wave(b.x,b.z)){puff(b.x,.3,b.z,8,'#f2fffb',{v:2,up:9,s:.5,l:.9,g:14});end=1}else if(!end&&b.y<20&&b.y<land(b.x,b.z)){puff(b.x,b.y,b.z,6,'#f7dfa6',{s:.5});end=1}
   if(end){sc.remove(b.g);balls.splice(i,1)}}
  for(const n of nodes){if(n.sh>0){n.sh-=dt;setNode(n)}if(n.dead>0&&!NET.cl){n.dead-=dt;if(n.dead<=0){if(dist(n)<12||blds.some(b=>hypot(b.x-n.x,b.z-n.z)<6))n.dead=20;else{n.hp=NODE[n.t][2];setNode(n)}}}}
- const wl=walkers();for(const c of crabs){if(NET.cl){if(c.dead<=0&&c.nx!==undefined){const k=1-Math.exp(-dt*8);c.x+=(c.nx-c.x)*k;c.z+=(c.nz-c.z)*k;c.ry+=wrap(c.nr-c.ry)*k;c.g.position.set(c.x,land(c.x,c.z)+abs(sin(time*6+c.hx))*.1,c.z);c.g.rotation.y=c.ry}continue}if(c.dead>0){c.dead-=dt;if(c.dead<=0){c.hp=6;c.x=c.hx;c.z=c.hz;c.g.visible=true}else continue}c.cd-=dt;let wk=null,d=99;for(const q of wl){const e=hypot(q.x-c.x,q.z-c.z);if(e<d){d=e;wk=q}}let tx=c.hx+sin(time*.3+c.hx)*5,tz=c.hz+cos(time*.27+c.hz)*5,v=1.6;if(d<15){tx=wk.x;tz=wk.z;v=5.2}
+ stepSharks(dt);const wl=walkers();for(const c of crabs){if(NET.cl){if(c.dead<=0&&c.nx!==undefined){const k=1-Math.exp(-dt*8);c.x+=(c.nx-c.x)*k;c.z+=(c.nz-c.z)*k;c.ry+=wrap(c.nr-c.ry)*k;c.g.position.set(c.x,land(c.x,c.z)+abs(sin(time*6+c.hx))*.1,c.z);c.g.rotation.y=c.ry}continue}if(c.dead>0){c.dead-=dt;if(c.dead<=0){c.hp=6;c.x=c.hx;c.z=c.hz;c.g.visible=true}else continue}c.cd-=dt;let wk=null,d=99;for(const q of wl){const e=hypot(q.x-c.x,q.z-c.z);if(e<d){d=e;wk=q}}let tx=c.hx+sin(time*.3+c.hx)*5,tz=c.hz+cos(time*.27+c.hz)*5,v=1.6;if(d<15){tx=wk.x;tz=wk.z;v=5.2}
   const dx=tx-c.x,dz=tz-c.z,l=hypot(dx,dz);if(l>1.9||v<2&&l>.3){const nx=c.x+dx/l*v*dt,nz=c.z+dz/l*v*dt;if(land(nx,nz)>.3){c.x=nx;c.z=nz}c.ry+=wrap(atan2(dx,dz)-c.ry)*dt*6}
   if(d<2.4&&c.cd<=0){c.cd=1.3;wk.me?bite():tx2(wk.r)}c.g.position.set(c.x,land(c.x,c.z)+abs(sin(time*v*3+c.hx))*.12,c.z);c.g.rotation.y=c.ry}
  for(const b of blds){if(b.t==='fire'&&rnd()<dt*22)puff(b.x+rnd(-.25,.25),b.g.position.y+.45,b.z,1,rnd()<.72?'#ff9a3d':'#8a8380',{v:.3,up:1.7,s:.42,l:1.1,g:-1,grow:0});
@@ -768,7 +796,7 @@ function view(dt){let yaw,p,d=cd,pt=cp;if(mode==='menu'){yaw=P.h+2.5+sin(time*.0
  const fb=blds.filter(b=>b.t==='fire').sort((a,b)=>dist(a)-dist(b))[0];if(fb&&dist(fb)<60){lamp.position.set(fb.x,fb.g.position.y+1.6,fb.z);lamp.intensity=(8+70*U.night.value)*(.85+.15*sin(time*11)*sin(time*7.3))}else{lamp.position.set(P.x-sin(P.h)*P.L*.42,P.g.position.y+P.H+3.4,P.z-cos(P.h)*P.L*.42);lamp.intensity=60*U.night.value}}
 let HL='',hT=0;function hud(dt){$('toast').style.opacity=clamp(tt*2,0,1);$('hurt').style.opacity=clamp(max(hurt,foot&&S.php<35?.35:0),0,.8);
  $('gl').style.width=clamp(1-P.rl/3,0,1)*100+'%';$('gr').style.width=clamp(1-P.rr/3,0,1)*100+'%';if((hT-=dt)>0)return;hT=.12;hudQ();drawMap();drawStrip();
- const hp=foot?S.php:P.hp,mxh=foot?100:P.max;{const w=foot?'Leben':P.hp<P.max&&S.res.wood>0?'Rumpf <kbd>F</kbd>':'Rumpf';if(HL!==w)$('hpl').innerHTML=HL=w}$('trow').hidden=!!foot;$('bar').classList.toggle('off',swims());if(!foot){const rl=wrap(wind.a-P.h),X=t=>(50-clamp(t,-TMAX,TMAX)/TMAX*50)+'%',q=tAuto?AUTO:trimQ(rl,trim);$('tbest').style.left=X(rl/2);$('tnow').style.left=X(trim);$('trt').textContent=(tAuto?'Auto ':'')+Math.round(q*100)+'%'}$('hpu').style.width=max(0,hp/mxh*100)+'%';$('hpt').textContent=Math.ceil(hp)+'/'+mxh;
+ const hp=foot?S.php:P.hp,mxh=foot?100:P.max;{const w=foot?'Leben':P.hp<P.max&&S.res.wood>0?'Rumpf <kbd>F</kbd>':'Rumpf';if(HL!==w)$('hpl').innerHTML=HL=w}$('trow').hidden=!!foot;$('strow').hidden=!foot;$('stu').style.width=stam+'%';$('stu').style.background=tired?'#ff6b4a':'#ffc24a';$('stt').textContent=tired?'erschöpft':Math.round(stam)+' %';$('bar').classList.toggle('off',swims());if(!foot){const rl=wrap(wind.a-P.h),X=t=>(50-clamp(t,-TMAX,TMAX)/TMAX*50)+'%',q=tAuto?AUTO:trimQ(rl,trim);$('tbest').style.left=X(rl/2);$('tnow').style.left=X(trim);$('trt').textContent=(tAuto?'Auto ':'')+Math.round(q*100)+'%'}$('hpu').style.width=max(0,hp/mxh*100)+'%';$('hpt').textContent=Math.ceil(hp)+'/'+mxh;
  $('sau').style.width=S.sat+'%';$('sau').style.background=S.sat>25?'#8fdc84':'#ff6b4a';$('sat').textContent=S.sat<=0||!foot&&S.php<60?'Leben '+Math.ceil(S.php):Math.round(S.sat)+' %';$('srow1').hidden=!!foot;const f=P.sail;$('slu').style.width=f*100+'%';$('slt').textContent=(P.v*.9).toFixed(1)+' kn';$('guns').hidden=!!foot;document.querySelectorAll('.sg').forEach(b=>b.hidden=!!foot);
  const a=abs(wrap(P.h-wind.a));$('wind').textContent=foot?near(foot.x,foot.z).i.n:a<.6?'Wind von hinten':a<1.9?'Halbwind, bester Kurs':a<2.45?'Hart am Wind':'Gegenwind, abfallen'}
 let last=0,pa=0,pn=0;function perf(d){if(!gAuto||!gq||document.hidden)return;if(d<.4){pa+=d;pn++}if(pn>=90){const m=pa/pn;pa=pn=0;if(m>.027){gq--;size();gLabel()}}}
@@ -792,7 +820,7 @@ crab:`<ellipse cx="24" cy="29" rx="14" ry="9" fill="#e2683f"/><path d="M10 25Q3 
 fish:`<path d="M5 25Q18 9 34 23l9-8-1 20-8-7Q18 40 5 25z" fill="#6fa9c4"/><path d="M5 25q14 10 29 3-15 12-29-3z" fill="#d6e8ee"/><circle cx="14" cy="22" r="2" fill="#12353c"/>`};
 IC.crabc=IC.crab.replace('#e2683f','#a8521f').replace(/#d9502f/g,'#8f3f16')+'<path d="M17 26l4 6M23 25l4 7M29 26l3 5" stroke="#5a2a10" stroke-width="2"/>';IC.fishc=IC.fish.replace('#6fa9c4','#b8742f').replace('#d6e8ee','#e0a860')+'<path d="M17 19l4 9M23 18l4 10" stroke="#6b3a14" stroke-width="2.5"/>';
 const ico2=t=>`<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">${IC[t]}</svg>`;
-const slot=(i,k)=>{const q=S.inv[i],d=q&&IT[q.t];return`<button type="button" class="slot${k&&i===S.sel?' on':''}${!k&&i===mark?' mk2':''}${q&&d.c&&!q.d?' bad':''}" data-i="${i}" aria-label="${i<10?'Platz '+(i+1)%10+': ':''}${q?d.n+(d.c?`, ${q.d} von ${MAXD}`:`, ${q.n} Stück`):'leer'}">${i<10?`<s>${(i+1)%10}</s>`:''}${q?ico2(q.t)+(d.c?`<i><u style="width:${q.d}%;background:${q.d>40?'#38c6bd':q.d>15?'#ffc24a':'#ff6b4a'}"></u></i>`:`<b>${q.n}</b>`):''}</button>`};
+const slot=(i,k)=>{const q=S.inv[i],d=q&&IT[q.t];return`<button type="button" class="slot${k&&i===S.sel?' on':''}${!k&&i===mark?' mk2':''}${q&&d.c&&!q.d?' bad':''}${q&&q.t==='saber'?' sab':''}" data-i="${i}" aria-label="${i<10?'Platz '+(i+1)%10+': ':''}${q?d.n+(d.c?`, ${q.d} von ${MAXD}`:`, ${q.n} Stück`):'leer'}">${i<10?`<s>${(i+1)%10}</s>`:''}${q?ico2(q.t)+(d.c?`<i><u style="width:${q.d}%;background:${q.d>40?'#38c6bd':q.d>15?'#ffc24a':'#ff6b4a'}"></u></i>`:`<b>${q.n}</b>`):''}</button>`};
 let mark=-1,bk='';
 function drawBar(){const k=JSON.stringify([S.inv.slice(0,10),S.sel]);if(k!==bk){bk=k;$('bar').innerHTML=S.inv.slice(0,10).map((_,i)=>slot(i,1)).join('')}if(!$('inv').hidden)drawInv()}
 const pickS=i=>{S.sel=S.sel===i?-1:i;fishP=0;drawBar();const c=curI();if(c)toast(IT[c.t].n+(c.d===0?' (kaputt)':''),.9)};
@@ -819,10 +847,10 @@ function fish(dt){const c=castAt();if(!fishP){fishG=rnd(3,6);noise(2500,500,.2,.
 const HG={axe:build([rod([0,-.55,-.2],[0,-.5,1],.035,'#8a5a35'),[box(.05,.42,.24),'#aab4bd',M4(0,-.36,.95)],[box(.07,.14,.2),'#6b7480',M4(0,-.52,.95)]]),pick:build([rod([0,-.55,-.2],[0,-.5,1.05],.035,'#8a5a35'),rod([0,-.5,1.08],[0,-.12,.94],.05,'#aab4bd'),rod([0,-.5,1.08],[0,-.88,.94],.05,'#aab4bd'),[box(.1,.16,.12),'#6b7480',M4(0,-.5,1.06)]]),
  saber:build([[box(.03,.1,.5),'#cfd8de',M4(0,-.53,.42)],[box(.03,.09,.42),'#cfd8de',M4(0,-.49,.84,-.18)],[box(.025,.06,.25),'#cfd8de',M4(0,-.42,1.13,-.34)],[new T.TorusGeometry(.12,.025,6,14),'#c99b3f',M4(0,-.55,.12,0,0,0,1,1.1,1)],rod([0,-.56,-.12],[0,-.55,.15],.04,'#5b2c22')]),hammer:build([rod([0,-.55,-.15],[0,-.52,.7],.035,'#8a5a35'),[box(.18,.42,.18),'#7f8b96',M4(0,-.5,.72)]]),rod:build([rod([0,-.6,-.35],[0,.55,2.5],.028,'#8a5a35'),[cyl(.07,.07,.1),'#6b7480',M4(0,-.6,-.02,0,0,PI/2)]])};
 function setHold(m,t){if(m.hold===t)return;m.hold=t;if(m.tool)m.arm.remove(m.tool);m.tool=HG[t]?mesh(HG[t]):null;if(m.tool)m.arm.add(m.tool)}
-const heldT=()=>{const c=curI();return c&&c.d>0&&!swims()?c.t:''};
+const heldT=()=>{const c=curI();return c&&c.d>0&&(!swims()||c.t==='saber')?c.t:''};
 
 /* ---------- Koop: Gastgeber rechnet die Welt, Gäste steuern eigenes Schiff und Figur ---------- */
-const NV=5,CO=['#d9503a','#1f8f9c','#dba02a','#7a5bb0'],r2=v=>Math.round(v*100)/100,nn=(v,lo=-5000,hi=5000,f=0)=>typeof v==='number'&&isFinite(v)?clamp(v,lo,hi):f,cleanN=v=>String(v??'').replace(/[^\p{L}\p{N} ._-]/gu,'').trim().slice(0,16);
+const NV=6,CO=['#d9503a','#1f8f9c','#dba02a','#7a5bb0'],r2=v=>Math.round(v*100)/100,nn=(v,lo=-5000,hi=5000,f=0)=>typeof v==='number'&&isFinite(v)?clamp(v,lo,hi):f,cleanN=v=>String(v??'').replace(/[^\p{L}\p{N} ._-]/gu,'').trim().slice(0,16);
 const canCoop=!window.claude?.use&&'RTCPeerConnection' in window;
 let myName='',uid='';try{myName=localStorage.getItem('salzwind-name')||'';uid=localStorage.getItem('salzwind-uid')||''}catch(e){}
 if(!/^[a-z0-9]{16}$/.test(uid)){uid=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]||'x').join('');try{localStorage.setItem('salzwind-uid',uid)}catch(e){}}
@@ -850,7 +878,7 @@ function stepMates(dt){for(const r of mates()){r.nx+=sin(r.nh)*r.v*dt;r.nz+=cos(
 function dropMate(r){REM.delete(r.id);if(r.g)rm(r);if(r.man){sc.remove(r.man.g);sc.remove(r.tag);r.tag.material.map.dispose();r.tag.material.dispose()}try{r.c?.close()}catch(e){}drawCoop()}
 /* Weltzustand */
 const worldMsg=()=>({t:'w',i:S.isl,tm:r2(time),d:Math.round(S.day*1e5)/1e5,w:[r2(wind.a),r2(wind.s)],l:loot.slice(0,60).map(l=>[l.id,r2(l.x),r2(l.z)]),b:blds.slice(0,200).map(b=>[b.t,r2(b.x),r2(b.z),r2(b.r)]),n:nodes.flatMap((n,i)=>n.dead>0?[[i,0]]:n.hp<NODE[n.t][2]?[[i,n.hp]]:[]),st:S.st,q:S.q});
-const fastMsg=()=>({t:'s',f:foes.map(f=>[f.id,f.lvl,r2(f.x),r2(f.z),r2(f.h),r2(f.v),r2(f.sail),r2(f.hp)]),c:crabs.map(c=>c.dead>0?0:[r2(c.x),r2(c.z),r2(c.ry)]),p:[[0,meState()],...mates().filter(r=>r.last).map(r=>[r.id,r.last])]});
+const fastMsg=()=>({t:'s',f:foes.map(f=>[f.id,f.lvl,r2(f.x),r2(f.z),r2(f.h),r2(f.v),r2(f.sail),r2(f.hp)]),c:crabs.map(c=>c.dead>0?0:[r2(c.x),r2(c.z),r2(c.ry)]),k:sharks.map(c=>c.dead>0?0:[r2(c.x),r2(c.z),r2(c.ry),c.m]),p:[[0,meState()],...mates().filter(r=>r.last).map(r=>[r.id,r.last])]});
 function applyWorld(m,first){const t=nn(m.tm,0,1e9);if(abs(t-time)>.6)time=t;else time+=(t-time)*.2;S.day=nn(m.d,0,.9999);wind.a=nn(m.w?.[0],-1e6,1e6);wind.s=nn(m.w?.[1],0,2,1);
  const L=new Map((Array.isArray(m.l)?m.l:[]).slice(0,60).map(l=>[l[0],l]));for(let i=loot.length-1;i>=0;i--)if(!L.has(loot[i].id)){rm(loot[i]);loot.splice(i,1)}else L.delete(loot[i].id);for(const[id,l]of L){spawnLoot(0,0,1);Object.assign(loot[loot.length-1],{id,x:nn(l[1]),z:nn(l[2])})}
  const B=(Array.isArray(m.b)?m.b:[]).slice(0,200).filter(b=>Object.hasOwn(BG,b[0])),k=JSON.stringify(B);if(k!==NET.bk){NET.bk=k;const same=b=>B.some(q=>q[0]===b.t&&abs(q[1]-b.x)<.02&&abs(q[2]-b.z)<.02);for(let i=blds.length-1;i>=0;i--)if(!same(blds[i])){rm(blds[i]);blds.splice(i,1)}for(const q of B)if(!blds.some(b=>b.t===q[0]&&abs(q[1]-b.x)<.02&&abs(q[2]-b.z)<.02))addB({t:q[0],x:nn(q[1]),z:nn(q[2]),r:nn(q[3])})}
@@ -860,6 +888,7 @@ function applyWorld(m,first){const t=nn(m.tm,0,1e9);if(abs(t-time)>.6)time=t;els
 function applyFast(m){const F=Array.isArray(m.f)?m.f.slice(0,30):[],ids=new Set(F.map(f=>f[0]));for(let i=foes.length-1;i>=0;i--)if(!ids.has(foes[i].id)){rm(foes[i]);foes.splice(i,1)}
  for(const a of F){let f=foes.find(f=>f.id===a[0]);if(!f){f=foe(floor(nn(a[1],0,3)),nn(a[2]),nn(a[3]));f.id=a[0];f.h=nn(a[4],-1e6,1e6);foes.push(f)}f.nx=nn(a[2]);f.nz=nn(a[3]);f.nh=nn(a[4],-1e6,1e6);f.v=nn(a[5],0,40);f.sail=nn(a[6],0,1);f.hp=nn(a[7],-999,999)}
  (Array.isArray(m.c)?m.c:[]).forEach((a,i)=>{const c=crabs[i];if(!c)return;if(!a){c.dead=1;c.g.visible=false;return}if(c.dead>0){c.x=nn(a[0]);c.z=nn(a[1])}c.dead=0;c.g.visible=true;c.nx=nn(a[0]);c.nz=nn(a[1]);c.nr=nn(a[2],-1e6,1e6)});
+ (Array.isArray(m.k)?m.k:[]).forEach((a,i)=>{const c=sharks[i];if(!c)return;if(!a){c.dead=1;c.g.visible=false;return}if(c.dead>0||c.nx===undefined){c.x=nn(a[0]);c.z=nn(a[1])}c.dead=0;c.g.visible=true;c.nx=nn(a[0]);c.nz=nn(a[1]);c.nr=nn(a[2],-1e6,1e6);c.m=a[3]?1:0});
  for(const p of(Array.isArray(m.p)?m.p:[])){const r=REM.get(p[0]);if(r&&p[0]!==NET.id)setMate(r,p[1])}}
 function glide(f,dt){if(f.hp<=0){sinking(f,dt);return}f.nx=(f.nx??f.x)+sin(f.nh??f.h)*f.v*dt;f.nz=(f.nz??f.z)+cos(f.nh??f.h)*f.v*dt;const k=1-Math.exp(-dt*7);if(hypot(f.nx-f.x,f.nz-f.z)>40){f.x=f.nx;f.z=f.nz}f.x+=(f.nx-f.x)*k;f.z+=(f.nz-f.z)*k;f.h+=wrap((f.nh??f.h)-f.h)*k;pose(f,dt);const dx=P.x-f.x,dz=P.z-f.z,d=hypot(dx,dz)||1;if(d<11&&!foot){P.x+=dx/d*(11-d)*.5;P.z+=dz/d*(11-d)*.5}}
 /* Nachrichten */
@@ -874,6 +903,7 @@ function fromGuest(r,m){if(!m||typeof m!=='object')return;r.seen=performance.now
  else if(m.t==='ball')takeBall(m.b,r.id);
  else if(m.t==='node'){const n=nodes[m.i];if(n&&n.dead<=0){n.hp=min(n.hp,nn(m.h,0,9,9));n.sh=.4;if(n.hp<=0)n.dead=150;setNode(n)}}
  else if(m.t==='crab'){const c=crabs[m.i];if(c)crabHit(c,r,floor(nn(m.d,1,3,1)))}
+ else if(m.t==='shark'){const c=sharks[m.i];if(c)sharkHit(c,r)}
  else if(m.t==='chest'){const t=chests.find(c=>c.k===m.k);if(t)chestOpen(t,r.name)}
  else if(m.t==='take'){const i=loot.findIndex(l=>l.id===m.i);if(i>=0){const a=lootGain(loot[i]);rm(loot[i]);loot.splice(i,1);refill();tx(r.c,{t:'grant',a,m:'Geborgen: '})}}
  else if(m.t==='bld'){const b=m.b;if(b&&Object.hasOwn(BG,b.t)&&blds.length<200){addB({t:b.t,x:nn(b.x),z:nn(b.z),r:nn(b.r)});toast(r.name+' hat gebaut: '+BN[b.t]);NET.slow=0}}
@@ -885,7 +915,7 @@ function fromHost(m){if(!m||typeof m!=='object')return;NET.seen=performance.now(
  if(m.t==='no'){leave(String(m.m).slice(0,120));return}
  if(m.t==='ok'&&!NET.cl){NET.on=NET.cl=true;NET.id=m.id;NET.idx=floor(nn(m.idx,1,3,1));NET.bk='';clearTimeout(NET.to);S=blank();S.isl=floor(nn(m.w?.i,IMIN,IMAX,IMIN));const p=prof(m.prof);if(p){S.res=p.res;S.up=p.up;S.inv=p.inv;S.hp=min(p.hp,100+p.up.hull*60)}S.x=28+NET.idx*20;S.z=-118-NET.idx*9;dress();reset();[...foes,...loot,...blds].forEach(rm);foes=[];loot=[];blds=[];applyWorld(m.w||{},true);grass.at[0]=1e9;shut();begin();first=true;ticker(true);toast('Willkommen an Bord, '+myName,3);drawCoop();return}
  if(!NET.cl)return;
- if(m.t==='s')applyFast(m);else if(m.t==='w')applyWorld(m);else if(m.t==='ball')takeBall(m.b);else if(m.t==='say')toast(String(m.m).slice(0,80),3);else if(m.t==='grant')grant(m.a,String(m.m||'').slice(0,60));else if(m.t==='bite')bite();
+ if(m.t==='s')applyFast(m);else if(m.t==='w')applyWorld(m);else if(m.t==='ball')takeBall(m.b);else if(m.t==='say')toast(String(m.m).slice(0,80),3);else if(m.t==='grant')grant(m.a,String(m.m||'').slice(0,60));else if(m.t==='bite')bite(nn(m.d,1,20,12));
  else if(m.t==='crew'){const l=(Array.isArray(m.l)?m.l:[]).slice(0,4).filter(c=>c[0]!==NET.id),ids=new Set(l.map(c=>c[0]));for(const r of[...REM.values()])if(!ids.has(r.id))dropMate(r);for(const c of l)if(!REM.has(c[0]))REM.set(c[0],{id:c[0],name:cleanN(c[1])||'Gast',idx:floor(nn(c[2],0,3))});drawCoop()}}
 function netTick(dt){if(!NET.on)return;const now=performance.now();NET.fast-=dt;NET.slow-=dt;NET.pr-=dt;
  if(NET.fast<=0){NET.fast=.08;NET.host?REM.size&&NET.all(fastMsg()):NET.up({t:'me',a:meState()})}
@@ -926,7 +956,7 @@ const hot=window.claude?.hot;
 const boot=(d={})=>{if(d?.l&&!readS().length&&okS(d.l).length)writeS(okS(d.l));had=load(d?.s);if(!had)try{had=load(JSON.parse(localStorage.getItem(KEY)))}catch(e){}reset();$('play').disabled=$('ssaves').disabled=$('scoop').disabled=$('shelp').disabled=false;$('play').textContent=had?'Weitersegeln':'In See stechen';$('fresh').hidden=!had;requestAnimationFrame(frame);const kc=/^#koop-([A-Z0-9]{6})$/i.exec(location.hash);if(kc&&canCoop){openC();$('ccode').value=kc[1].toUpperCase();cs('Du bist eingeladen. Gib deinen Namen ein und tritt bei.')}};
 hot?.snapshot?.(()=>({s:save(),l:readS()}));
 if(hot?.ready)hot.ready(boot);else boot(hot?.data??{});
-window.salzwind={get S(){return S},get P(){return P},get foot(){return foot},get foes(){return foes},get nodes(){return nodes},blds:()=>blds,chests:()=>chests,NET,REM,loot:()=>loot,crabs:()=>crabs,get mode(){return mode},snack,IS,setWorld,get WORLD(){return WORLD},flipMap,gl,nearY,get trim(){return [trim,tAuto]},trimQ,eat,wear,addItem,pickS,step,view,hud,held,once,near,land,wind,draw(){daylight(S.day);view(1);render()},q(n){gq=n;gAuto=false;size()},set cam(v){[cy,cp,cd]=v}};
+window.salzwind={get S(){return S},get P(){return P},get foot(){return foot},get foes(){return foes},get nodes(){return nodes},blds:()=>blds,chests:()=>chests,NET,REM,loot:()=>loot,crabs:()=>crabs,get mode(){return mode},sharks:()=>sharks,get stam(){return [stam,tired]},set stam(v){stam=v},snack,IS,setWorld,get WORLD(){return WORLD},flipMap,gl,nearY,get trim(){return [trim,tAuto]},trimQ,eat,wear,addItem,pickS,step,view,hud,held,once,near,land,wind,draw(){daylight(S.day);view(1);render()},q(n){gq=n;gAuto=false;size()},set cam(v){[cy,cp,cd]=v}};
 }
 }
 </script>
