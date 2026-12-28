@@ -65,6 +65,14 @@ Werkzeuge nutzen sich ab: Axt, Spitzhacke und Säbel sind nach 100 Schlägen kap
 
 Iss regelmäßig, sonst verlierst du Leben. `G` isst etwas aus dem Inventar oder eine Ration aus dem Proviant. Gebratenes sättigt am meisten. Rohen Fisch und Krabbenfleisch brätst du am Lagerfeuer.
 
+## Schwimmen, Haie und Ausdauer
+
+Steht das Schiff mit gerefften Segeln, springst du mit einem Klick ins Wasser. Neben dem Rumpf kletterst du mit einem Klick zurück. Im Wasser geht nur der Säbel.
+
+An manchen Inseln jagen Haie Schwimmer. Drei Säbelhiebe erlegen sie, dafür gibt es Fisch.
+
+Rennen, Schwimmen, Axt und Spitzhacke kosten Ausdauer. Ist sie leer, wirst du langsam, und im Wasser verlierst du Leben, solange du weiterschwimmst. Zum Erholen stehen bleiben.
+
 ## Inseln und Flicken
 
 In den Einstellungen (Hilfe, `H`) wählst du 8 bis 24 Inseln, voreingestellt sind 14. Mehr Inseln kommen sofort in die laufende Welt, weniger gelten erst für ein neues Spiel.
