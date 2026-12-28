@@ -1,4 +1,4 @@
-# Salzwind
+# Salzige Winde
 
 Ein Piraten-Survival-Spiel für den Browser: Segle mit dem Wind, plündere Inseln, bau dein Schiff aus und versenke die Nebelkrähe.
 
@@ -106,7 +106,7 @@ Das Spiel ist ein Prototyp für einen Spieler oder Koop mit bis zu vier Spielern
 - **Erlaubt:** nutzen, kopieren, verändern und weitergeben, solange es nicht kommerziell ist.
 - **Bedingung:** Nenne den Ausgangsautor, verlinke Original und Lizenz und gib an, ob du etwas verändert hast.
 
-Vorschlag für die Nennung: „Salzwind“ von Elpoka, https://github.com/Elpoka/salzwind, CC BY-NC 4.0
+Vorschlag für die Nennung: „Salzige Winde“ von Elpoka, https://github.com/Elpoka/salzwind, CC BY-NC 4.0
 
 Ausgenommen sind die oben genannten Bausteine. Für sie gelten die Lizenzen in `lib/` und `fonts/`.
 

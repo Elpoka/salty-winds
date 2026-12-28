@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Salzwind Prototyp</title>
+<title>Salzige Winde</title>
 <meta name="claude:search" content="Ein spielbarer 3D-Prototyp eines Piraten-Survival-Spiels im Browser. Man segelt mit dem Wind zwischen Inseln, sammelt Holz und Stein, baut eine Werft, verbessert das Schiff und kämpft mit Kanonen gegen Räuber. Türkises Meer mit Spiegelungen, Wolkenhimmel, wehendes Gras und Tag-Nacht-Wechsel. Mit Tastenhilfe und Spielständen zum Speichern und Laden. Auch: Segelspiel, Seeschlacht, Inselspiel, Sandbox.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -37,7 +37,7 @@ h1{font:700 clamp(56px,12vw,104px)/.9 "Grenze Gotisch",Georgia,serif;margin:0 0 
 .row{display:flex;flex-wrap:wrap;gap:10px}
 </style>
 <section id="start"><div class="in">
-<h1>Salzwind</h1>
+<h1>Salzige Winde</h1>
 <p id="intro">Lies den Wind, plündere Inseln, bau dein Schiff aus und versenke die Nebelkrähe.</p>
 <div class="row"><button class="go" id="play" disabled>Wird geladen …</button><button id="fresh" hidden>Neu beginnen</button><button id="scoop" disabled>Koop</button><button id="ssaves" disabled>Spielstände</button><button id="shelp" disabled>Steuerung und Hilfe</button></div>
 <ul id="keys">
@@ -639,9 +639,9 @@ const FAIL='Nur bis zum Schließen gemerkt: Dieser Browser erlaubt hier kein dau
 $('sform').onsubmit=e=>{e.preventDefault();const n=$('sname').value.trim()||nameNow(),l=readS();if(l.length>=20){say('Es sind schon 20 Spielstände. Lösche oder überschreibe einen.');return}l.push({id:Date.now().toString(36)+floor(rnd(1e6)).toString(36),n,t:Date.now(),s:snap()});say(writeS(l)?'Gespeichert: '+n:FAIL);listS()};
 $('snew').onclick=e=>sure(e.target,'Aktuelles Spiel verlassen?',()=>start(blank(),'Neues Spiel'));
 let DLS=window.claude?.use?null:{save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}};window.claude?.use?.('downloads')?.then?.(d=>{DLS=d;if(!$('saves').hidden)$('fsave').hidden=mode==='menu'||!d},()=>{});
-$('fsave').onclick=async()=>{const n=$('sname').value.trim()||nameNow(),d=new Date,p=v=>String(v).padStart(2,'0');try{await DLS.save({filename:`salzwind-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.json`,data:JSON.stringify({spiel:'salzwind',v:1,n,t:Date.now(),s:snap()},null,1)});say('Datei gesichert.')}catch(e){say('Die Datei wurde nicht gesichert.')}};
+$('fsave').onclick=async()=>{const n=$('sname').value.trim()||nameNow(),d=new Date,p=v=>String(v).padStart(2,'0');try{await DLS.save({filename:`salzige-winde-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.json`,data:JSON.stringify({spiel:'salzwind',v:1,n,t:Date.now(),s:snap()},null,1)});say('Datei gesichert.')}catch(e){say('Die Datei wurde nicht gesichert.')}};
 $('fopen').onclick=()=>$('ffile').click();
-$('ffile').onchange=async()=>{const f=$('ffile').files[0];$('ffile').value='';if(!f)return;try{if(f.size>3e5)throw 0;const d=JSON.parse(await f.text());if(d?.spiel!=='salzwind'||!d.s?.res)throw 0;const n=String(d.n||'Aus Datei').slice(0,40),l=readS();if(l.length<20&&!l.some(x=>x.n===n&&x.t===+d.t)){l.push({id:Date.now().toString(36)+'f',n,t:+d.t||Date.now(),s:d.s});writeS(l)}loadNow(d.s,n)}catch(e){say('Das ist keine gültige Salzwind-Datei.')}};
+$('ffile').onchange=async()=>{const f=$('ffile').files[0];$('ffile').value='';if(!f)return;try{if(f.size>3e5)throw 0;const d=JSON.parse(await f.text());if(d?.spiel!=='salzwind'||!d.s?.res)throw 0;const n=String(d.n||'Aus Datei').slice(0,40),l=readS();if(l.length<20&&!l.some(x=>x.n===n&&x.t===+d.t)){l.push({id:Date.now().toString(36)+'f',n,t:+d.t||Date.now(),s:d.s});writeS(l)}loadNow(d.s,n)}catch(e){say('Das ist keine gültige Spielstand-Datei.')}};
 $('bbtn').onclick=()=>{openP();$('bbtn').blur()};
 $('snd').onclick=()=>{snd=!snd;$('snd').textContent=snd?'Ton an':'Ton aus';$('snd').setAttribute('aria-pressed',snd);if(AC)snd?AC.resume():AC.suspend();};
 
