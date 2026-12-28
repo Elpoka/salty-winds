@@ -8,6 +8,18 @@ Ein Piraten-Survival-Spiel für den Browser: Segle mit dem Wind, plündere Insel
 
 > **Hinweis: Dieses Spiel ist KI-generiert.** Code, Grafik und Texte wurden von Claude (Anthropic) nach Vorgaben von Elpoka erstellt.
 
+## Eigene Schiffe bauen
+
+Stell dich neben eine Werft und klick (oder öffne das Baumenü mit <kbd>B</kbd>), dann erscheint der Bauplan. Dort setzt du dein Schiff Feld für Feld zusammen: Rumpf, Deck, Masten, Kanonen, Kajüten und Ruder, jeweils in mehreren Varianten. Eine Vorschau zeigt das Schiff in 3D, ein Seitenriss die Wasserlinie.
+
+Zu Wasser gelassen wird nur, was funktioniert:
+
+- **Dicht:** Wasser sucht sich im Plan seinen Weg. Fehlt eine Planke, ist die Stelle rot markiert.
+- **Stabil:** Decks brauchen Bordwände oder Stützen, schwere Kanonen starke Unterlagen, Masten einen Kiel. Lange Rümpfe brechen ohne durchgehenden Kiel.
+- **Schwimmfähig:** Aus Gewicht und Rumpfform entstehen Tiefgang, Freibord, Kippsicherheit und Schräglage. Zu schmale oder kopflastige Schiffe kentern, Ballast hilft.
+
+Tempo, Wendigkeit, Rumpfpunkte und Feuerkraft ergeben sich aus dem Bau. „Lücken schließen“ ergänzt fehlende Planken und Stützen, drei Vorlagen (Kutter, Brigg, Galeone) helfen beim Einstieg, und bis zu zwölf Pläne lassen sich speichern. Die Rechnung steht in [`werft.js`](werft.js).
+
 ## Sprachen
 
 Das Spiel gibt es auf Deutsch, Englisch, Französisch, Spanisch und Japanisch. Beim ersten Start richtet es sich nach dem Browser, umschalten kannst du auf dem Startbildschirm und in den Einstellungen. Im Koop spielt jeder in seiner eigenen Sprache.
