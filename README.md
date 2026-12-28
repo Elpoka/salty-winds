@@ -123,7 +123,6 @@ Das Spiel ist ein Prototyp für einen Spieler oder Koop mit bis zu vier Spielern
 - **Bedingung:** Nenne den Ausgangsautor, verlinke Original und Lizenz und gib an, ob du etwas verändert hast.
 
 Vorschlag für die Nennung: „Salzige Winde“ (Salty Winds) von Elpoka, https://github.com/Elpoka/salty-winds, CC BY-NC 4.0
-Vorschlag für die Nennung: „Salzige Winde“ von Elpoka, https://github.com/Elpoka/salzwind, CC BY-NC 4.0
 
 Ausgenommen sind die oben genannten Bausteine. Für sie gelten die Lizenzen in `lib/` und `fonts/`.
 
