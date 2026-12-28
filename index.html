@@ -495,6 +495,8 @@ function render(){cullWorld();sowGrass(cam.position.x*.35+pos().x*.65,cam.positi
 let AC=null,snd=true,nb;const initA=()=>{if(AC)return;try{AC=new(window.AudioContext||webkitAudioContext);nb=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=rnd(-1,1);
  const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain(),o=AC.createOscillator(),og=AC.createGain();s.buffer=nb;s.loop=true;f.type='lowpass';f.frequency.value=420;g.gain.value=.05;o.frequency.value=.13;og.gain.value=.025;o.connect(og).connect(g.gain);s.connect(f).connect(g).connect(AC.destination);s.start();o.start()}catch(e){AC=null}};
 const noise=(f0,f1,d,v)=>{if(!AC||!snd||v<.005)return;const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain(),t=AC.currentTime;s.buffer=nb;f.type='lowpass';f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f).connect(g).connect(AC.destination);s.start(t,rnd(1));s.stop(t+d)};
+// Weiches Plätschern: schwillt langsam an und ab, ohne harten Einsatz
+const splash=v=>{if(!AC||!snd)return;const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain(),t=AC.currentTime;s.buffer=nb;f.type='bandpass';f.Q.value=.6;f.frequency.setValueAtTime(500,t);f.frequency.linearRampToValueAtTime(900,t+.25);f.frequency.linearRampToValueAtTime(450,t+.8);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.22);g.gain.linearRampToValueAtTime(0,t+.85);s.connect(f).connect(g).connect(AC.destination);s.start(t,rnd(1));s.stop(t+.9)};
 const tone=(...fs)=>{if(!AC||!snd)return;fs.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.1;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.3)})};
 
 /* ---------- Spielstand ---------- */
@@ -701,7 +703,7 @@ let stam=100,stRest=0,tired=false;
 const useSt=n=>{stam=max(0,stam-n);stRest=.6;if(!stam&&!tired){tired=true;toast(swims()?'Keine Kraft mehr! Ruh dich aus oder klettere an Bord.':'Außer Puste. Kurz verschnaufen.',2.5)}};
 function stepSt(dt){if(!foot){stam=min(100,stam+dt*40);tired=false;return}stRest-=dt;if(stRest<=0)stam=min(100,stam+dt*(foot.sw?7:foot.st?11:20)*(S.sat<=0?.5:1));if(tired&&stam>=25)tired=false;
  if(foot.sw&&tired&&foot.st)S.php-=dt*2}
-const SWIM_IN=1.15,SWIM_OUT=.95,swims=()=>!!foot&&!!foot.sw;
+let wetT=-9;const SWIM_IN=1.15,SWIM_OUT=.95,swims=()=>!!foot&&!!foot.sw;
 // m Figur, x/z Ort, h Blickrichtung, ph Schrittphase (0 = steht), sw Schlag mit der Hand, swim schwimmt
 function poseMan(m,x,z,h,ph,sw,swim,dt){const k=1-Math.exp(-dt*7),mv=ph!==0;m.lean+=((swim?mv?1.32:.3:0)-m.lean)*k;m.g.rotation.x=m.lean;m.g.rotation.y=h;
  if(!swim){const s=sin(ph);m.g.position.set(x,land(x,z)+abs(s)*.08,z);m.l.rotation.x=s*.8;m.r.rotation.x=-s*.8;m.arm.rotation.x=-sin(sw*PI)*2.2-.2-s*.4*(sw?0:1);m.arm2.rotation.x=s*.4;m.arm.rotation.z=.12;m.arm2.rotation.z=-.2;return}
@@ -710,7 +712,7 @@ function poseMan(m,x,z,h,ph,sw,swim,dt){const k=1-Math.exp(-dt*7),mv=ph!==0;m.le
  if(mv){m.l.rotation.x=sin(ph*1.6)*.42;m.r.rotation.x=-m.l.rotation.x;m.arm.rotation.x=sw?-sin(sw*PI)*2.4-1:ph*.55;m.arm2.rotation.x=ph*.55+PI;m.arm.rotation.z=.1;m.arm2.rotation.z=-.1}
  else{const s=sin(time*3);m.l.rotation.x=s*.5;m.r.rotation.x=-s*.5;m.arm.rotation.x=sw?-sin(sw*PI)*2.2-.4:-1.1+sin(time*2.4)*.25;m.arm2.rotation.x=-1.1-sin(time*2.4)*.25;m.arm.rotation.z=.75+s*.25;m.arm2.rotation.z=-.75-s*.25}
  if(mv&&rnd()<dt*7)puff(x+sin(h)*.5+rnd(-.4,.4),sf+.05,z+cos(h)*.5+rnd(-.4,.4),1,'#ffffff',{v:.7,up:1.3,s:.17,l:.5})}
-function overboard(){const s=-1,o=P.W*.5+1.7,x=P.x-cos(P.h)*o*s,z=P.z+sin(P.h)*o*s;P.v=0;P.sail=0;strikeCd=-1;foot={x,z,h:P.h+PI/2,y:wave(x,z)-1.2,st:0,sw:true};cy=foot.h+PI;cd=min(cd,11);man.g.visible=true;man.lean=0;puff(x,.2,z,16,'#ffffff',{v:2.4,up:6,s:.4,g:12});noise(1600,250,.5,.4);toast('Im Wasser. Schwimm ans Schiff, um wieder an Bord zu gehen.',3);save()}
+function overboard(){const s=-1,o=P.W*.5+1.7,x=P.x-cos(P.h)*o*s,z=P.z+sin(P.h)*o*s;P.v=0;P.sail=0;strikeCd=-1;foot={x,z,h:P.h+PI/2,y:wave(x,z)-1.2,st:0,sw:true};cy=foot.h+PI;cd=min(cd,11);man.g.visible=true;man.lean=0;puff(x,.2,z,16,'#ffffff',{v:2.4,up:6,s:.4,g:12});wetT=time;splash(.09);toast('Im Wasser. Schwimm ans Schiff, um wieder an Bord zu gehen.',3);save()}
 function ashore(){const n=near(P.x,P.z);let x=P.x,z=P.z;for(let k=0;k<200&&land(x,z)<.9;k++){x+=(n.i.x-x)*.01;z+=(n.i.z-z)*.01}P.v=0;P.sail=0;strikeCd=-1;foot={x,z,h:atan2(n.i.x-x,n.i.z-z),y:land(x,z),st:0,sw:false};cy=foot.h;cd=min(cd,11);man.g.visible=true;NET.cl?bump('land',1):S.st.land=1;toast('An Land: '+n.i.n);save()}
 function aboard(){foot=null;grass.at[0]=1e9;man.g.visible=false;cy=0;cd=36;toast('An Bord');save()}
 function action(){if(!foot){const e=eatA();if(e)return e;if(canFish())return{l:'Angeln',h:1,f:()=>fish(dtN)};const n=near(P.x,P.z);return n.d<1.62?P.v<5.5?{l:'An Land gehen',f:ashore}:{l:'Zum Landen Segel reffen'}:P.v<1.5&&P.sail<.05?{l:'Ins Wasser springen',f:overboard}:null}
@@ -734,7 +736,7 @@ const eatA=()=>{const c=curI();return c&&IT[c.t].f?{l:IT[c.t].n+' essen',f:()=>e
 function hit(o,f){if(strikeCd>0)return;strikeCd=.42;swing=1;foot.h=atan2(o.x-foot.x,o.z-foot.z);noise(o.t==='rock'?3500:1300,200,.12,.4);f()}
 function walk(dt){let x=(held.has('KeyD')?1:0)-(held.has('KeyA')?1:0)+stick.x,y=(held.has('KeyW')?1:0)-(held.has('KeyS')?1:0)-stick.y,l=hypot(x,y);
  const g0=land(foot.x,foot.z),dp=wave(foot.x,foot.z)-g0,was=foot.sw;foot.sw=dp>(was?SWIM_OUT:SWIM_IN);
- if(foot.sw!==was){noise(1400,300,.35,.25);puff(foot.x,.1,foot.z,8,'#ffffff',{v:1.5,up:3,s:.28,g:10});if(foot.sw){fishP=0;swing=0}else if(!S.st.land)NET.cl?bump('land',1):S.st.land=1}
+ if(foot.sw!==was){if(l>.15&&(time-wetT>2||time<wetT)){wetT=time;splash(.045)}if(l>.15)puff(foot.x,.1,foot.z,8,'#ffffff',{v:1.5,up:3,s:.28,g:10});if(foot.sw){fishP=0;swing=0}else if(!S.st.land)NET.cl?bump('land',1):S.st.land=1}
  if(l>.15){const a=cy+atan2(-x,y),run=held.has('Run')&&!tired,sp=foot.sw?tired?2.6:run?6.6:4.6:(run?15.5:10)*mix(1,.5,clamp((dp-.2)/.8,0,1)),v=sp*(S.sat<=0?.7:1)*min(1,l)*dt,cost=foot.sw?run?13:3.5:run?11:0,
    go=(dx,dz)=>{const nx=foot.x+dx,nz=foot.z+dz,ny=land(nx,nz);if(hypot(nx,nz)<WORLD+80&&(ny<.05||ny-g0<v*2.2+.02)&&!nodes.some(n=>n.dead<=0&&n.t!=='bush'&&hypot(n.x-nx,n.z-nz)<1&&hypot(n.x-nx,n.z-nz)<dist(n))){foot.x=nx;foot.z=nz;return true}};
   if(cost)useSt(cost*dt);go(sin(a)*v,cos(a)*v)||go(sin(a)*v,0)||go(0,cos(a)*v);foot.h+=wrap(a-foot.h)*min(1,dt*(foot.sw?5:12));foot.st+=dt*(foot.sw?7:11)}else foot.st=0;
