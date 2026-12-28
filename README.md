@@ -67,7 +67,7 @@ Iss regelmäßig, sonst verlierst du Leben. `G` isst etwas aus dem Inventar oder
 
 ## Schwimmen, Haie und Ausdauer
 
-Steht das Schiff mit gerefften Segeln, springst du mit einem Klick ins Wasser. Neben dem Rumpf kletterst du mit einem Klick zurück. Im Wasser geht nur der Säbel.
+Steht das Schiff mit gerefften Segeln, springst du mit einem Klick ins Wasser. Neben dem Rumpf kletterst du mit einem Klick zurück. Im Wasser geht nur der Säbel. Treibgut sammelst du ein, wenn du hinschwimmst.
 
 An manchen Inseln jagen Haie Schwimmer. Drei Säbelhiebe erlegen sie, dafür gibt es Fisch.
 
