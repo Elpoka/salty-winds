@@ -707,7 +707,7 @@ function poseMan(m,x,z,h,ph,sw,swim,dt){const k=1-Math.exp(-dt*7),mv=ph!==0;m.le
  if(!swim){const s=sin(ph);m.g.position.set(x,land(x,z)+abs(s)*.08,z);m.l.rotation.x=s*.8;m.r.rotation.x=-s*.8;m.arm.rotation.x=-sin(sw*PI)*2.2-.2-s*.4*(sw?0:1);m.arm2.rotation.x=s*.4;m.arm.rotation.z=.12;m.arm2.rotation.z=-.2;return}
  // Der Körper dreht sich um die Füße, deshalb nach hinten versetzen: Brust bleibt am Ort, Kopf über Wasser
  const u=sin(m.lean),sf=wave(x,z);m.g.position.set(x-sin(h)*u*1.15,sf-1.42*cos(m.lean)-.02+sin(time*2.2+x)*.04,z-cos(h)*u*1.15);
- if(mv){m.l.rotation.x=sin(ph*1.6)*.42;m.r.rotation.x=-m.l.rotation.x;m.arm.rotation.x=sw?-sin(sw*PI)*2.4-1:-ph*.55;m.arm2.rotation.x=-ph*.55+PI;m.arm.rotation.z=.1;m.arm2.rotation.z=-.1}
+ if(mv){m.l.rotation.x=sin(ph*1.6)*.42;m.r.rotation.x=-m.l.rotation.x;m.arm.rotation.x=sw?-sin(sw*PI)*2.4-1:ph*.55;m.arm2.rotation.x=ph*.55+PI;m.arm.rotation.z=.1;m.arm2.rotation.z=-.1}
  else{const s=sin(time*3);m.l.rotation.x=s*.5;m.r.rotation.x=-s*.5;m.arm.rotation.x=sw?-sin(sw*PI)*2.2-.4:-1.1+sin(time*2.4)*.25;m.arm2.rotation.x=-1.1-sin(time*2.4)*.25;m.arm.rotation.z=.75+s*.25;m.arm2.rotation.z=-.75-s*.25}
  if(mv&&rnd()<dt*7)puff(x+sin(h)*.5+rnd(-.4,.4),sf+.05,z+cos(h)*.5+rnd(-.4,.4),1,'#ffffff',{v:.7,up:1.3,s:.17,l:.5})}
 function overboard(){const s=-1,o=P.W*.5+1.7,x=P.x-cos(P.h)*o*s,z=P.z+sin(P.h)*o*s;P.v=0;P.sail=0;strikeCd=-1;foot={x,z,h:P.h+PI/2,y:wave(x,z)-1.2,st:0,sw:true};cy=foot.h+PI;cd=min(cd,11);man.g.visible=true;man.lean=0;puff(x,.2,z,16,'#ffffff',{v:2.4,up:6,s:.4,g:12});noise(1600,250,.5,.4);toast('Im Wasser. Schwimm ans Schiff, um wieder an Bord zu gehen.',3);save()}
@@ -844,7 +844,9 @@ const castAt=()=>foot?{x:foot.x+sin(foot.h)*6,z:foot.z+cos(foot.h)*6}:{x:P.x-cos
 const canFish=()=>{if(!holds('rod')||!foot&&P.v>1.5)return false;const c=castAt();return land(c.x,c.z)<-.35};
 function fish(dt){const c=castAt();if(!fishP){fishG=rnd(3,6);noise(2500,500,.2,.15)}fishP+=dt;bobM.on=time;bobM.position.set(c.x,wave(c.x,c.z)+.08+(fishP>fishG-.6?sin(time*22)*.13-.1:0),c.z);if(rnd()<dt*2)puff(c.x,.1,c.z,2,'#ffffff',{v:.8,up:1,s:.14,l:.6});if(fishP>=fishG){fishP=0;puff(c.x,.2,c.z,10,'#ffffff',{v:1.5,up:4,s:.25,g:12});addItem('fish',1);toast('Ein Fisch!',1.5);tone(523,659);wear(S.sel,4)}}
 /* Werkzeug in der Hand */
-const HG={axe:build([rod([0,-.55,-.2],[0,-.5,1],.035,'#8a5a35'),[box(.05,.42,.24),'#aab4bd',M4(0,-.36,.95)],[box(.07,.14,.2),'#6b7480',M4(0,-.52,.95)]]),pick:build([rod([0,-.55,-.2],[0,-.5,1.05],.035,'#8a5a35'),rod([0,-.5,1.08],[0,-.12,.94],.05,'#aab4bd'),rod([0,-.5,1.08],[0,-.88,.94],.05,'#aab4bd'),[box(.1,.16,.12),'#6b7480',M4(0,-.5,1.06)]]),
+// Keil: am Stiel dick und schmal, an der Schneide dünn und breit
+const axeHead=(()=>{const a=[-.035,-.56,.86],b=[.035,-.56,.86],c=[.035,-.56,1],d=[-.035,-.56,1],e=[0,-.84,.76],m=[0,-.89,.93],f=[0,-.84,1.1];return[a,e,m,a,m,d,d,m,f,b,m,e,b,c,m,c,f,m,a,b,e,d,f,c].flat()})();
+const HG={axe:build([rod([0,-.55,-.2],[0,-.5,1],.035,'#8a5a35'),[box(.09,.17,.17),'#6b7480',M4(0,-.49,.93)],[raw(axeHead),'#c3ccd4']]),pick:build([rod([0,-.55,-.2],[0,-.5,1.05],.035,'#8a5a35'),rod([0,-.5,1.08],[0,-.12,.94],.05,'#aab4bd'),rod([0,-.5,1.08],[0,-.88,.94],.05,'#aab4bd'),[box(.1,.16,.12),'#6b7480',M4(0,-.5,1.06)]]),
  saber:build([[box(.03,.1,.5),'#cfd8de',M4(0,-.53,.42)],[box(.03,.09,.42),'#cfd8de',M4(0,-.49,.84,-.18)],[box(.025,.06,.25),'#cfd8de',M4(0,-.42,1.13,-.34)],[new T.TorusGeometry(.12,.025,6,14),'#c99b3f',M4(0,-.55,.12,0,0,0,1,1.1,1)],rod([0,-.56,-.12],[0,-.55,.15],.04,'#5b2c22')]),hammer:build([rod([0,-.55,-.15],[0,-.52,.7],.035,'#8a5a35'),[box(.18,.42,.18),'#7f8b96',M4(0,-.5,.72)]]),rod:build([rod([0,-.6,-.35],[0,.55,2.5],.028,'#8a5a35'),[cyl(.07,.07,.1),'#6b7480',M4(0,-.6,-.02,0,0,PI/2)]])};
 function setHold(m,t){if(m.hold===t)return;m.hold=t;if(m.tool)m.arm.remove(m.tool);m.tool=HG[t]?mesh(HG[t]):null;if(m.tool)m.arm.add(m.tool)}
 const heldT=()=>{const c=curI();return c&&c.d>0&&(!swims()||c.t==='saber')?c.t:''};
