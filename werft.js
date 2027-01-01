@@ -76,7 +76,7 @@ function check(d){const errs=[],E=(k,cells=[],a=[])=>errs.push({k,cells,a}),[a,b
   const z=ms.filter(i=>ms.some(j=>j!==i&&Math.abs(row(j)-row(i))<3));if(z.length)E('Die Masten stehen zu eng, die Segel stoßen aneinander.',at(3,z))}
  // Kanonen: ganz außen, sonst schießen sie ins eigene Schiff
  const HD=[...Array(N).keys()].filter(i=>dk[i]!=='.'||H.includes(i)),ext=r=>{const x=HD.filter(i=>row(i)===r).map(col);return x.length?[Math.min(...x),Math.max(...x)]:[0,0]},guns=[[],[]];
- {const bad=[[],[]];[o3,o4].forEach((g,k)=>all(g,q=>q.t==='gun').forEach(i=>{const[l,r]=ext(row(i)),c=col(i);if(c===l&&l!==r)guns[0].push([i,k,PT[g[i]].dmg]);else if(c===r)guns[1].push([i,k,PT[g[i]].dmg]);else bad[k].push(i)}));if(bad[0].length+bad[1].length)E('Kanonen gehören an die Bordwand, sonst treffen sie das eigene Schiff.',[...at(3,bad[0]),...at(4,bad[1])])}
+ {const bad=[[],[]];[o3,o4].forEach((g,k)=>all(g,q=>q.t==='gun').forEach(i=>{const[l,r]=ext(row(i)),c=col(i);if(c===l&&(l!==r||guns[0].length<=guns[1].length))guns[0].push([i,k,PT[g[i]].dmg]);else if(c===r)guns[1].push([i,k,PT[g[i]].dmg]);else bad[k].push(i)}));if(bad[0].length+bad[1].length)E('Kanonen gehören an die Bordwand, sonst treffen sie das eigene Schiff.',[...at(3,bad[0]),...at(4,bad[1])])}
  if(Math.max(guns[0].length,guns[1].length)>12)E('Höchstens 12 Kanonen je Seite.');
  // Ruder
  const hl=[...all(o3,q=>q.t==='helm').map(i=>[3,i]),...all(o4,q=>q.t==='helm').map(i=>[4,i])];if(!hl.length)E('Es fehlt eine Pinne oder ein Steuerrad.');else if(hl.length>1)E('Ein Schiff braucht genau ein Ruder.',hl);
